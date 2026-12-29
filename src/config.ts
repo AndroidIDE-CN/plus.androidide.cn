@@ -1,6 +1,5 @@
-/** AIDE+ 主站与本站使用文档地址 */
+/** AIDE+ 主站 */
 export const SITE_URL = 'https://aide.eu.org/'
-export const DOCS_SITE_URL = 'https://androidide-cn.github.io/plus.androidide.cn/'
 
 /** 社区入口 */
 export interface CommunityLink {

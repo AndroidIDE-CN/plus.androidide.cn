@@ -61,7 +61,7 @@ An `.aplug` file is a zip with these files at its root:
 | `descriptions` | Optional descriptions by language tag, such as `zh-CN`, `de`, `pt`. When the UI language is missing, the plugin page offers to translate |
 | `entry` | Java entry class. It implements `io.github.greglee.aide.plugin.AidePlugin` and has a no-argument constructor |
 | `lua` | Lua entry script. With it, `entry` and `classes.dex` are not needed |
-| `minHostApi` | Required host API version. AIDE Plus currently provides 33. Set the level required by your features; a simple Lua preview plugin can use 2 |
+| `minHostApi` | Required host API version. AIDE Plus currently provides 33. Set the level required by your features: 2 is enough for a simple Lua preview plugin, Java plugins with `entry` need at least 16, and packages with only `classes.jar` need at least 30 |
 
 ## Lua plugins
 

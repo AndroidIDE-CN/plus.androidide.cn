@@ -312,7 +312,7 @@ export default {
         how: "“更多”菜单可中断任务、导出文本、查看会话诊断和链接列表"
       },
       {
-        t: "运行环境：Linux 发行版（Ubuntu、Debian、Arch）、已安装的 Termux 环境与系统 Shell",
+        t: "运行环境：Linux 发行版（Ubuntu、Debian、Arch）、以前装过的 Termux 环境与系统 Shell",
         where: "设置 → 构建与运行 → 运行 → 终端环境",
         how: "后台下载 Linux 镜像，可暂停、断点续传和安全重置；不再提供 Termux 环境下载"
       },

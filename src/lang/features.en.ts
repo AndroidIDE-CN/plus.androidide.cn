@@ -312,7 +312,7 @@ export default {
         how: '“More” can interrupt tasks, export text, show session diagnostics and a link list'
       },
       {
-        t: 'Environments: Linux distros (Ubuntu, Debian, Arch), existing Termux environments and the system shell',
+        t: 'Environments: Linux distros (Ubuntu, Debian, Arch), previously installed Termux environments and the system shell',
         where: 'Settings → Build & run → Run → Terminal environments',
         how: 'Background downloads with pause, resume, offline install and safe reset'
       },

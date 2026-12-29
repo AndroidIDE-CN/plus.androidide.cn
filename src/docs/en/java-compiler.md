@@ -4,7 +4,7 @@
 
 The default analyzer already understands part of the Java 8, 9 and 11 syntax, so everyday code needs no extra setup.
 
-For newer Java, enable **ECJ** (the Eclipse Java compiler). Follow the version labels shown in the app:
+For newer Java, enable **ECJ** (the Eclipse Java compiler):
 
 1. Open **Settings → Code & compiler → Compiler** and turn on **Enable Eclipse Compiler for Java [ecj]**.
 2. Restart AIDE Plus. You can now compile up to **Java 26**, including lambdas. If a project specifies a newer release, AIDE Plus uses the highest level supported by ECJ.

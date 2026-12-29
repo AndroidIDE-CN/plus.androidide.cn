@@ -61,7 +61,7 @@ AIDE Plus 支持导入第三方插件（`.aplug` 插件包），可以添加文�
 | `descriptions` | 可选，按语言标签给出说明，例如 `zh-CN`、`de`、`pt`。缺少当前界面语言时，插件页会提供“翻译成界面语言” |
 | `entry` | Java 插件的入口类，实现 `io.github.greglee.aide.plugin.AidePlugin`，需要无参构造 |
 | `lua` | Lua 插件的入口脚本。有它时不需要 `entry` 和 `classes.dex` |
-| `minHostApi` | 需要的宿主 API 版本。当前 AIDE Plus 提供 33；按实际使用的功能填写，Lua 预览插件可写 2 |
+| `minHostApi` | 需要的宿主 API 版本。当前 AIDE Plus 提供 33；按实际使用的功能填写：Lua 预览插件可写 2，带 `entry` 的 Java 插件至少写 16，只带 `classes.jar` 的至少写 30 |
 
 ## Lua 插件
 

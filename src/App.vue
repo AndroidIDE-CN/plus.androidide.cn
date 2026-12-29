@@ -7,7 +7,7 @@ import {changeLanguage} from "@/lang/i18n"
 import {applyThemeMode, MONO, savedThemeMode, themeColor} from "@/plugins/vuetify"
 import type {ThemeMode} from "@/plugins/vuetify"
 import ColorPicker from "@/components/ColorPicker.vue"
-import {DOCS_SITE_URL, LOGO_URL, REPO_URL, SITE_URL} from "@/config"
+import {LOGO_URL, REPO_URL, SITE_URL} from "@/config"
 
 /** 侧边栏导航项 */
 const NAV_ITEMS = [
@@ -79,7 +79,7 @@ watch(mdAndUp, v => drawer.value = v)
   <v-app>
     <v-app-bar :color="barColor" elevation="2" density="comfortable">
       <template #prepend>
-        <v-app-bar-nav-icon :aria-label="$t('menu.sites')" @click="drawer = !drawer"></v-app-bar-nav-icon>
+        <v-app-bar-nav-icon :aria-label="$t('menu.navigation')" @click="drawer = !drawer"></v-app-bar-nav-icon>
       </template>
       <v-app-bar-title>{{ title }}</v-app-bar-title>
 
@@ -132,10 +132,6 @@ watch(mdAndUp, v => drawer.value = v)
         <v-list-item prepend-icon="open_in_new" :title="$t('menu.mainSite')" :href="SITE_URL"
                      target="_blank" rel="noopener"></v-list-item>
       </v-list>
-      <div class="drawer-sites">
-        <a :href="SITE_URL" target="_blank" rel="noopener">{{ $t('menu.mainSite') }} · aide.eu.org</a>
-        <a :href="DOCS_SITE_URL" target="_blank" rel="noopener">{{ $t('menu.docs') }} · plus.androidide.cn</a>
-      </div>
     </v-navigation-drawer>
 
     <v-main>
@@ -146,7 +142,6 @@ watch(mdAndUp, v => drawer.value = v)
         <span>{{ $t('footer.copyright', {year}) }}</span>
         <span>{{ $t('footer.madeWith') }}</span>
         <a :href="SITE_URL" target="_blank" rel="noopener">{{ $t('menu.mainSite') }} · aide.eu.org</a>
-        <a :href="DOCS_SITE_URL" target="_blank" rel="noopener">{{ $t('menu.docs') }} · plus.androidide.cn</a>
       </footer>
     </v-main>
   </v-app>

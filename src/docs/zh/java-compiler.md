@@ -4,7 +4,7 @@
 
 默认的语法分析器已经支持部分 Java 8、9、11 语法，日常写代码不需要额外设置。
 
-需要更高版本时可以启用 **ECJ**（Eclipse Java 编译器）。以下界面以应用内实际选项为准：
+需要更高版本时可以启用 **ECJ**（Eclipse Java 编译器）：
 
 1. 打开 **设置 → 代码与编译 → 编译器实现**，开启 **启用Eclipse Compiler For Java[ecj]**。
 2. 重启 AIDE Plus。内置 ECJ 可编译到 **Java 26**，包括 Lambda 等特性；项目写了更高版本时使用 ECJ 支持的最高级别。

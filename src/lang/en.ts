@@ -8,7 +8,7 @@ export default {
     download: 'Download',
     about: 'About Us',
     mainSite: 'AIDE+ website',
-    sites: 'Websites',
+    navigation: 'Toggle navigation',
     siteDesc: {
       home: 'AIDE Plus website and documentation: features, guides and downloads.',
       feature: 'Explore AIDE Plus features for builds, debugging, terminals, AI and plugins, with where to find each one.',

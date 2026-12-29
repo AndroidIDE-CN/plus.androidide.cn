@@ -8,7 +8,7 @@ export default {
     download: "下载",
     about: "关于我们",
     mainSite: "AIDE+ 主站",
-    sites: "网站",
+    navigation: "打开或收起导航",
     siteDesc: {
       home: "AIDE Plus 官网与使用文档：功能说明、使用文档和下载入口。",
       feature: "按分类查看 AIDE Plus 的构建、调试、终端、AI 助手与插件功能，以及每项功能的打开位置。",
