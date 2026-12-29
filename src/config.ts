@@ -121,4 +121,4 @@ export const REPO_URL = `https://github.com/${REPO_OWNER}/${REPO_NAME}`
 export const PLUGINS_REPO_URL = `https://github.com/${REPO_OWNER}/AIDE-Plus-Plugins`
 
 /** 站点 Logo 地址，带上部署子路径 */
-export const LOGO_URL = `${import.meta.env.BASE_URL}favicon.png`
+export const LOGO_URL = `${import.meta.env.BASE_URL}favicon.svg`

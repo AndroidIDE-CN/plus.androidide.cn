@@ -31,7 +31,7 @@ async function load(file, official) {
             versionCode: m.versionCode || 0,
             author: m.author || '',
             description: m.description || '',
-            descriptionZh: m.descriptions?.['zh-CN'] || '',
+            descriptions: {'zh-CN': m.descriptions?.['zh-CN'], de: m.descriptions?.de},
             minHostApi: m.minHostApi || 0,
             languageServer: !!m.languageServers,
             official,

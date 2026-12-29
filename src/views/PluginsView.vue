@@ -8,6 +8,9 @@ import {formatDate, formatSize} from "@/utils/format"
 
 const {locale} = useI18n()
 
+/** 界面语言在插件清单里的语言标签 */
+const tag = computed(() => locale.value === 'zh' ? 'zh-CN' : locale.value)
+
 const plugins = ref<Plugin[]>([])
 const loading = ref(true)
 const failed = ref(false)
@@ -20,7 +23,7 @@ const shown = computed(() => {
   const words = (keyword.value ?? '').trim().toLowerCase()
   return plugins.value.filter(p =>
       (category.value === 'all' || pluginCategory(p) === category.value)
-      && (!words || `${p.name} ${displayName(p)} ${p.description} ${p.descriptionZh}`.toLowerCase().includes(words)))
+      && (!words || `${p.name} ${displayName(p)} ${p.description} ${description(p)}`.toLowerCase().includes(words)))
 })
 
 /**
@@ -28,15 +31,15 @@ const shown = computed(() => {
  * @param p 插件
  */
 function displayName(p: Plugin): string {
-  return (locale.value === 'zh' && p.names['zh-CN']) || p.name
+  return p.names[tag.value] || p.name
 }
 
 /**
- * 当前语言下的介绍，没有中文时用英文。
+ * 当前语言下的介绍，没有时用英文。
  * @param p 插件
  */
 function description(p: Plugin): string {
-  return (locale.value === 'zh' && p.descriptionZh) || p.description
+  return p.descriptions[tag.value] || p.description
 }
 
 /**

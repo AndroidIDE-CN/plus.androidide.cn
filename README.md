@@ -2,7 +2,7 @@
 
 AIDE+ 官网源码：首页、功能介绍、使用文档、插件和下载页，支持手机与电脑。计划部署到 <https://aide.eu.org/>，GitHub Pages 上的 <https://androidide-cn.github.io/plus.androidide.cn/> 同时作为预览和数据快照来源。
 
-技术栈：Node.js 20+、Vue 3、Vite、Vuetify 4（Material Design 2 蓝图）、vue-i18n（中文 / English）。
+技术栈：Node.js 20+、Vue 3、Vite、Vuetify 4（Material Design 2 蓝图）、vue-i18n（中文 / English / Deutsch）。
 
 ## 页面
 
@@ -33,12 +33,12 @@ npm run preview    # 预览构建结果
 
 ## 修改内容
 
-- 文案：`src/lang/zh.ts`、`src/lang/en.ts`；功能列表（含打开位置、使用方式）在 `src/lang/features.zh.ts`、`src/lang/features.en.ts`
+- 文案：`src/lang/{zh,en,de}.ts`；功能列表（含打开位置、使用方式）在 `src/lang/features.{zh,en,de}.ts`
 - 功能分类与首页亮点：`src/data/features.ts`
-- 截图：放在 `public/shots/<id>.webp`，标题在 i18n 的 `shots`；文档里写 `![标题](/shots/<id>.webp)`，读者可以用右上角的开关隐藏，选择会记住
+- 截图：放在 `public/shots/<id>.webp`，标题在 i18n 的 `shots`；文档里写 `![标题](/shots/<id>.webp)`，读者可以用顶栏的图片按钮（窄屏在正文右上角）隐藏，选择会记住
 - 插件页：构建时由 `scripts/fetch-plugins.mjs` 从 AIDE-Plus-Plugins 的目录生成，分类在 `src/api/plugins.ts`
 - 致谢：`src/data/thanks.ts`，与公开仓库 AIDE-Plus 的 README 保持一致
-- 文档：在 `src/docs/zh/` 与 `src/docs/en/` 新建同名 `.md`，再在 `src/docs/index.ts` 中登记顺序和图标，并在 i18n 的 `docs.items` 中加标题
+- 文档：在 `src/docs/zh/`、`src/docs/en/` 与 `src/docs/de/` 新建同名 `.md`，再在 `src/docs/index.ts` 中登记顺序和图标，并在 i18n 的 `docs.items` 中加标题
 - 社区链接、相关仓库、成员、下载线路：`src/config.ts`
 
 功能页的打开位置按 2.3.5.8-alpha8 界面核对；插件文档按当前公开的宿主 API（33）维护。新增内容只描述用户可见、可用的行为，不公开内部实现。

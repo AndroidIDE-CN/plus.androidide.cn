@@ -10,7 +10,8 @@ export interface Plugin {
     versionCode: number
     author: string
     description: string
-    descriptionZh: string
+    /** 按语言标签的介绍，缺少的语言用 description（英文） */
+    descriptions: Record<string, string | undefined>
     /** 需要的宿主 API 版本 */
     minHostApi: number
     languageServer: boolean
@@ -43,11 +44,22 @@ export function pluginCategory(plugin: Plugin): PluginCategory {
     return PLUGIN_CATEGORIES.find(c => CATEGORY_IDS[c]?.includes(key)) ?? 'tools'
 }
 
+/** 本次访问中已加载的目录，再次进入插件页时直接使用 */
+let cached: Promise<Plugin[] | null> | null = null
+
 /**
- * 加载插件目录。
+ * 加载插件目录，成功后本次访问内不再重复请求。
  * @returns 按名称排序的插件，加载失败时返回 null
  */
-export async function fetchPlugins(): Promise<Plugin[] | null> {
+export function fetchPlugins(): Promise<Plugin[] | null> {
+    cached ??= loadPlugins().then(list => {
+        if (!list) cached = null
+        return list
+    })
+    return cached
+}
+
+async function loadPlugins(): Promise<Plugin[] | null> {
     const data = await loadSnapshot<Snapshot & { plugins: Plugin[] }>('plugins.json')
     if (!data?.plugins?.length) return null
     return [...data.plugins].sort((a, b) => a.name.localeCompare(b.name, 'en'))

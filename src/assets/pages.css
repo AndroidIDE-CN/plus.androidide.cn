@@ -64,10 +64,6 @@
   text-decoration: none;
 }
 
-.bar-brand img {
-  border-radius: 8px;
-}
-
 .bar-nav {
   display: flex;
   align-self: stretch;
@@ -497,6 +493,11 @@ input:focus-visible,
   top: 88px;
 }
 
+/* 德语等较长的标题换行显示，不截断 */
+.docs-list .v-list-item-title {
+  white-space: normal;
+}
+
 .docs-select {
   display: none;
 }
@@ -518,6 +519,13 @@ input:focus-visible,
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
+}
+
+/* 顶栏已有图片开关时，正文里的不再显示 */
+@media (min-width: 960px) {
+  .docs-images {
+    display: none;
+  }
 }
 
 .no-shots .doc-shots {

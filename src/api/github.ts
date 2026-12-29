@@ -123,14 +123,18 @@ export async function fetchReleases(force = false): Promise<ReleaseResult> {
     }
 }
 
+/** 本次访问中已取到的仓库统计 */
+let repoStats: RepoStats | null = null
+
 /**
  * 获取仓库的 Star、Fork 与 Issue 数量，失败时返回 null，不影响页面其他部分。
  * @returns 统计信息或 null
  */
 export async function fetchRepoStats(): Promise<RepoStats | null> {
+    if (repoStats) return repoStats
     try {
         const res = await axios.get(API, {timeout: 10000})
-        return {
+        return repoStats = {
             stars: res.data.stargazers_count,
             forks: res.data.forks_count,
             issues: res.data.open_issues_count

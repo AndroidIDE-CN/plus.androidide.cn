@@ -17,6 +17,18 @@ export function formatSize(bytes: number): string {
     return `${value.toFixed(i === 0 ? 0 : 1)} ${units[i]}`
 }
 
+/** 界面语言对应的地区格式 */
+const REGIONS: Record<string, string> = {zh: 'zh-CN', en: 'en-US', de: 'de-DE'}
+
+/**
+ * 按当前语言格式化日期和时间。
+ * @param iso ISO 时间字符串
+ * @param locale 语言，例如 zh、en
+ */
+export function formatDateTime(iso: string, locale: string): string {
+    return new Date(iso).toLocaleString(REGIONS[locale])
+}
+
 /**
  * 按当前语言格式化日期。
  * @param iso ISO 时间字符串
@@ -24,7 +36,7 @@ export function formatSize(bytes: number): string {
  * @returns 本地化后的日期
  */
 export function formatDate(iso: string, locale: string): string {
-    return new Date(iso).toLocaleDateString(locale === 'zh' ? 'zh-CN' : 'en-US', {
+    return new Date(iso).toLocaleDateString(REGIONS[locale], {
         year: 'numeric',
         month: 'short',
         day: 'numeric'

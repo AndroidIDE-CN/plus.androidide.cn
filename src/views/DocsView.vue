@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import {computed, nextTick, ref, watch} from "vue"
+import {computed, ref, watch} from "vue"
 import {useRoute, useRouter} from "vue-router"
 import {useI18n} from "vue-i18n"
-import {DOCS, loadDoc} from "@/docs"
+import {cachedDoc, DOCS, loadDoc} from "@/docs"
 import {REPO_URL} from "@/config"
 import {renderMarkdown} from "@/utils/format"
+import {showImages, toggleImages} from "@/utils/images"
 import {shotUrl} from "@/data/shots"
 import ImageViewer from "@/components/ImageViewer.vue"
 import type {ViewerImage} from "@/components/ImageViewer.vue"
@@ -26,8 +27,6 @@ const notFound = ref(false)
 const content = ref<HTMLElement | null>(null)
 /** 当前文档是否带截图，没有时不显示开关 */
 const hasImages = ref(false)
-/** 图片模式：默认显示截图，选择会记住 */
-const showImages = ref(localStorage.getItem('docsImages') !== 'off')
 /** 正在放大查看的截图 */
 const viewing = ref<ViewerImage | null>(null)
 
@@ -56,7 +55,7 @@ function buildToc(raw: string): { html: string, toc: TocItem[] } {
 
 /**
  * 把正文里的 ![标题](/shots/<id>.webp) 换成带标题、可点开放大的截图。
- * 隐藏时靠样式去掉，懒加载的图片此时不会下载。
+ * 隐藏时靠样式去掉；懒加载的图片在隐藏时不会下载，打开后已提前加载过，直接显示。
  * @param raw 已过滤的 HTML
  * @returns 处理后的 HTML 与是否含有截图
  */
@@ -73,6 +72,7 @@ function buildShots(raw: string): { html: string, found: boolean } {
     button.className = wide ? 'shot wide' : 'shot'
     button.dataset.shot = id
     img.setAttribute('loading', 'lazy')
+    img.setAttribute('decoding', 'sync')
     img.setAttribute('width', wide ? '1920' : '720')
     img.setAttribute('height', wide ? '1200' : '1600')
     img.setAttribute('src', shotUrl(id))
@@ -86,34 +86,30 @@ function buildShots(raw: string): { html: string, found: boolean } {
 }
 
 /**
- * 切换图片模式并记住选择。
+ * 显示一篇文档。
+ * @param md 原文，null 表示文档不存在
  */
-function toggleImages() {
-  showImages.value = !showImages.value
-  localStorage.setItem('docsImages', showImages.value ? 'on' : 'off')
+function show(md: string | null) {
+  notFound.value = md === null
+  loading.value = false
+  const result = buildToc(md === null ? '' : renderMarkdown(md))
+  const shots = buildShots(result.html)
+  html.value = shots.html
+  hasImages.value = shots.found
+  toc.value = result.toc
 }
 
 /**
- * 加载并渲染当前文档。
+ * 切换到当前文档。加载过的立即换上；没加载过的先保留原来的内容，到了再换，页面不会变空。
  */
 async function load() {
-  loading.value = true
-  notFound.value = false
-  const md = index.value >= 0 ? await loadDoc(currentId.value, locale.value) : null
-  if (md === null) {
-    notFound.value = true
-    html.value = ''
-    toc.value = []
-  } else {
-    const result = buildToc(renderMarkdown(md))
-    const shots = buildShots(result.html)
-    html.value = shots.html
-    hasImages.value = shots.found
-    toc.value = result.toc
-  }
-  loading.value = false
-  await nextTick()
-  window.scrollTo({top: 0})
+  const id = currentId.value
+  const lang = locale.value
+  const ready = cachedDoc(id, lang)
+  if (ready !== undefined) return show(ready)
+  const md = index.value >= 0 ? await loadDoc(id, lang).catch(() => null) : null
+  // 等待期间又切到别的文档时，丢弃这次结果
+  if (id === currentId.value && lang === locale.value) show(md)
 }
 
 /**

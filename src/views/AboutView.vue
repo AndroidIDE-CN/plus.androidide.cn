@@ -15,6 +15,11 @@ const GROUPS = ROLES.map(role => ({role, members: MEMBERS.filter(m => m.roleKey 
   </header>
 
   <section class="section">
+    <h2 class="section-title">{{ $t('about.noticeTitle') }}</h2>
+    <p class="section-desc">{{ $t('about.notice') }}</p>
+  </section>
+
+  <section class="section">
     <h2 class="section-title">{{ $t('about.membersTitle') }}</h2>
     <template v-for="g in GROUPS" :key="g.role">
       <h3 class="group-title">{{ $t(`about.roles.${g.role}`) }}</h3>
@@ -73,10 +78,5 @@ const GROUPS = ROLES.map(role => ({role, members: MEMBERS.filter(m => m.roleKey 
                 :href="repo && `https://github.com/${repo}`" :target="repo && '_blank'" rel="noopener">{{ name }}</v-chip>
       </div>
     </template>
-  </section>
-
-  <section class="section">
-    <h2 class="section-title">{{ $t('about.noticeTitle') }}</h2>
-    <p class="section-desc">{{ $t('about.notice') }}</p>
   </section>
 </template>

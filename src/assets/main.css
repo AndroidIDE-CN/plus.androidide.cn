@@ -3,6 +3,11 @@ html, body {
   padding: 0;
 }
 
+/* 始终留出滚动条的位置，页面长短变化时内容不会左右移动 */
+html {
+  scrollbar-gutter: stable;
+}
+
 /* 本地 Material Icons 字体，Vuetify 的 md 图标集使用 .material-icons 连字 */
 @font-face {
   font-family: 'Material Icons';

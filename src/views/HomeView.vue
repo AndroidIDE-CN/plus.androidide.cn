@@ -8,6 +8,7 @@ import {SHOTS, shotUrl} from "@/data/shots"
 import ImageViewer from "@/components/ImageViewer.vue"
 import type {ViewerImage} from "@/components/ImageViewer.vue"
 import {formatCount} from "@/utils/format"
+import {showImages} from "@/utils/images"
 import {MONO, themeColor} from "@/plugins/vuetify"
 
 const latest = ref<Release | null>(null)
@@ -16,6 +17,8 @@ const downloads = ref<number | null>(null)
 /** 正在放大查看的截图 */
 const viewing = ref<ViewerImage | null>(null)
 const releaseCount = ref<number | null>(null)
+/** 统计是否还在加载：先显示占位，数字到了直接换上，下面的内容不会被顶下去 */
+const pending = ref(true)
 /** 黑白配色时横幅用白底、深色按钮；选了主题色时横幅用主题色、白色按钮 */
 const mono = computed(() => themeColor.value === MONO)
 
@@ -30,6 +33,7 @@ async function loadStats() {
     releaseCount.value = releases.value.releases.length
   }
   if (repo.status === 'fulfilled') stats.value = repo.value
+  pending.value = false
 }
 
 onMounted(loadStats)
@@ -54,27 +58,27 @@ onMounted(loadStats)
       </p>
       <p class="hero-version">{{ $t('home.alpha') }}</p>
     </div>
-    <div class="hero-shots" aria-hidden="true">
+    <div v-if="showImages" class="hero-shots" aria-hidden="true">
       <img :src="shotUrl('editor')" alt="" width="720" height="1600">
       <img :src="shotUrl('designer')" alt="" width="720" height="1600">
     </div>
   </v-sheet>
 
-  <div class="stats-grid" v-if="stats || downloads !== null">
-    <v-card v-if="stats" class="stat" elevation="1">
-      <div class="stat-value">{{ formatCount(stats.stars) }}</div>
+  <div class="stats-grid" v-if="pending || stats || downloads !== null">
+    <v-card v-if="pending || stats" class="stat" elevation="1">
+      <div class="stat-value">{{ stats ? formatCount(stats.stars) : '–' }}</div>
       <div class="stat-label">{{ $t('home.stats.stars') }}</div>
     </v-card>
-    <v-card v-if="stats" class="stat" elevation="1">
-      <div class="stat-value">{{ formatCount(stats.forks) }}</div>
+    <v-card v-if="pending || stats" class="stat" elevation="1">
+      <div class="stat-value">{{ stats ? formatCount(stats.forks) : '–' }}</div>
       <div class="stat-label">{{ $t('home.stats.forks') }}</div>
     </v-card>
-    <v-card v-if="downloads !== null" class="stat" elevation="1">
-      <div class="stat-value">{{ formatCount(downloads) }}</div>
+    <v-card v-if="pending || downloads !== null" class="stat" elevation="1">
+      <div class="stat-value">{{ downloads !== null ? formatCount(downloads) : '–' }}</div>
       <div class="stat-label">{{ $t('home.stats.downloads') }}</div>
     </v-card>
-    <v-card v-if="releaseCount !== null" class="stat" elevation="1">
-      <div class="stat-value">{{ releaseCount }}</div>
+    <v-card v-if="pending || releaseCount !== null" class="stat" elevation="1">
+      <div class="stat-value">{{ releaseCount ?? '–' }}</div>
       <div class="stat-label">{{ $t('home.stats.releases') }}</div>
     </v-card>
   </div>
@@ -96,12 +100,12 @@ onMounted(loadStats)
     </div>
   </section>
 
-  <section class="section">
+  <section v-if="showImages" class="section">
     <h2 class="section-title">{{ $t('home.shotsTitle') }}</h2>
     <p class="section-desc">{{ $t('home.shotsDesc') }}</p>
     <div class="shot-strip" tabindex="0" :aria-label="$t('home.shotsTitle')">
       <button v-for="id in SHOTS" :key="id" type="button" class="shot" @click="viewing = {src: shotUrl(id), title: $t(`shots.${id}`)}">
-        <img :src="shotUrl(id)" :alt="$t(`shots.${id}`)" loading="lazy" width="720" height="1600">
+        <img :src="shotUrl(id)" :alt="$t(`shots.${id}`)" decoding="sync" width="720" height="1600">
         <span>{{ $t(`shots.${id}`) }}</span>
       </button>
     </div>

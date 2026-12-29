@@ -4,7 +4,7 @@ import {useI18n} from "vue-i18n"
 import {fetchReleases} from "@/api/github"
 import type {Release, ReleaseAsset, ReleaseResult} from "@/api/github"
 import {DOWNLOAD_MIRRORS, REPO_URL} from "@/config"
-import {assetPackage, formatDate, formatSize, MAIN_PACKAGE, renderMarkdown} from "@/utils/format"
+import {assetPackage, formatDate, formatDateTime, formatSize, MAIN_PACKAGE, renderMarkdown} from "@/utils/format"
 
 const {t, tm, rt, locale} = useI18n()
 
@@ -29,7 +29,7 @@ const tips = computed(() => (tm('download.tips') as unknown as any[]).map(item =
 /** 数据来源提示文字 */
 const sourceText = computed(() => {
   if (!result.value) return ''
-  const time = new Date(result.value.fetchedAt).toLocaleString(locale.value === 'zh' ? 'zh-CN' : 'en-US')
+  const time = formatDateTime(result.value.fetchedAt, locale.value)
   return t(`download.source.${result.value.source}`, {time})
 })
 
