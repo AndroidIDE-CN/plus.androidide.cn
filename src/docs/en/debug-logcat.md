@@ -25,7 +25,8 @@ The default source is “Automatic”, trying su → Shizuku → ADRT:
 | Shizuku | Reads logs through Shizuku |
 | ADRT | Reads logs from debug apps run from AIDE Plus, no root needed |
 
-- Filters cover minimum level, tag, process, “only this project’s app” and rules. One rule per line, e.g. `tag:MyApp level:W,E`; prefix with `-` to exclude.
+- Filters cover minimum level, tag, process, “only this project’s app” and rules. One rule per line, e.g. `tag:MyApp level:W,E`; prefix with `-` to exclude. Search also accepts `tag:`, `package:mine`, `level:` and `is:crash`.
+- Logcat follows new entries when at the end and stays put when you scroll up. Reopening it fills in logs from while it was closed, and long-press copies a log entry.
 - Process and tag filters have editors with searchable value lists.
 - The floating window needs the “Display over other apps” permission and works on Android 12 and later.
 
@@ -40,7 +41,7 @@ ADRT is the AIDE runtime debugging component:
 
 ### Breakpoints
 
-Long-press a line and choose **Breakpoint**. Run the `debug-aide` variant, and the main menu offers step over, step into, step out and stop.
+On Android 9 or later you can debug any debuggable variant, in Java and Kotlin. Long-press code and choose **Breakpoint**; conditional and exception breakpoints are supported. Step over, step into and step out are in the main menu, and you can view or change variables and evaluate expressions while debugging. Enable log injection to see app logs in Logcat; `debug-aide` remains available for breakpoints. Lua breakpoint debugging is also supported.
 
 ## Cached logs
 

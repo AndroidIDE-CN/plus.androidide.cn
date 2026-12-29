@@ -7,6 +7,15 @@ export default {
     docs: "使用文档",
     download: "下载",
     about: "关于我们",
+    mainSite: "AIDE+ 主站",
+    sites: "网站",
+    siteDesc: {
+      home: "AIDE Plus 官网与使用文档：功能说明、使用文档和下载入口。",
+      feature: "按分类查看 AIDE Plus 的构建、调试、终端、AI 助手与插件功能，以及每项功能的打开位置。",
+      docs: "AIDE Plus 使用文档：快速开始、插件开发、构建、调试、终端和常见问题。",
+      download: "下载 AIDE Plus 正式版、Beta 版与共存版，查看更新说明与 SHA-256。",
+      about: "了解 AIDE Plus 项目成员、社区入口与开源说明。"
+    },
     color: {
       preset: "预设颜色",
       custom: "自选颜色",
@@ -50,10 +59,10 @@ export default {
     highlightsTitle: "为什么选择 AIDE Plus",
     highlights: {
       build: {title: "重写的构建系统", desc: "aapt2 + D8，参照 AGP 重写 R 类与 DEX 合并，大项目不再内存不足。"},
-      java: {title: "高版本 Java", desc: "默认支持 Java 8/9/11 语法分析，开启 ECJ 后可编译 Java 23。"},
-      kotlin: {title: "Kotlin 自有引擎", desc: "基于 Kotlin 2.4.20 官方解析器的补全、实时错误和跳转。"},
-      native: {title: "NDK 与 CMake", desc: "内置工具链管理器，NDK r17c 到 r29、CMake 3.10.2 到 3.31.4 一键安装。"},
-      terminal: {title: "内置终端", desc: "Termux 终端与 Linux 发行版环境，可在容器中直接跑 Gradle。"},
+      java: {title: "高版本 Java", desc: "默认支持 Java 8/9/11 语法分析，开启 ECJ 后可编译 Java 26。"},
+      kotlin: {title: "Kotlin 自有引擎", desc: "支持 Kotlin 2.5 的补全、实时错误和跳转。"},
+      native: {title: "NDK 与 CMake", desc: "内置工具链管理器，可安装 NDK r17 到 r31（含 Beta）、CMake 与 Kotlin 编译器。"},
+      terminal: {title: "内置终端", desc: "系统 Shell 与 Linux 发行版环境，默认用 uProot 运行，可在容器中直接跑 Gradle。"},
       ai: {title: "AI 助手", desc: "与模型讨论当前项目，读取、搜索、修改文件，修改前可看差异。"}
     },
     stepsTitle: "三步开始",
@@ -67,12 +76,9 @@ export default {
   },
   features: {
     title: "功能特性",
-    intro: "AIDE Plus 在 AIDE 的基础上重写了构建、语言支持和工具链。下面按模块列出已经实现的功能，并注明每项功能的打开位置和使用方式（按 2.3.5.0 版本界面整理）。",
+    intro: "AIDE Plus 在 AIDE 的基础上重写了构建、语言支持和工具链。下面按模块列出已经实现的功能，并注明每项功能的打开位置和使用方式（按 2.3.5.8-alpha8 版本界面整理）。",
     plannedTitle: "计划实现",
-    planned: [
-      "更多补全（LSP）",
-      "Apks / AAB 的生成"
-    ],
+    planned: [],
     filterAll: "全部",
     search: "搜索功能",
     noMatch: "没有匹配的功能",
@@ -91,7 +97,7 @@ export default {
     items: {
       "getting-started": "快速开始",
       "home-plugins": "首页、插件与共享",
-      "plugin-dev": "插件开发",
+      "plugin-dev": "插件开发与仓库",
       "project-build": "项目与构建",
       "java-compiler": "Java 与 Kotlin",
       "ndk-cmake": "NDK 与 CMake",

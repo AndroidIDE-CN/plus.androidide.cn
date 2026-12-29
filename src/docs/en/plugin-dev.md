@@ -1,21 +1,28 @@
-# Plugin development
+# Plugin development and repository
 
-AIDE Plus can import third-party plugins (`.aplug` packages). A plugin can add file previews, editor previews, Markdown syntax and styles, and `.class` decompiler engines. There are two kinds:
+AIDE Plus can import third-party plugins (`.aplug` packages). They can add file and editor previews, Markdown syntax and styles, decompiler engines, language servers, project templates, build steps, editor actions and AI/MCP tools. The current host API is **33**. Set `minHostApi` to the API level needed by the features you use; it must not exceed the host API. There are three kinds:
 
 | Kind | Good for | Needs compiling | Host API |
 |---|---|---|---|
-| **Lua plugin** | File previews, editor previews, Markdown styles and scripts | No, just zip it | 2 |
-| **Java plugin** | All of the above, plus new Markdown syntax, decompilers and native views | Yes (javac + d8) | 1 and up |
+| **Lua plugin** | File previews, editor previews, Markdown styles and scripts | No, just zip it | 2 and up |
+| **Java plugin** | All of the above, plus new Markdown syntax, decompilers and native views | javac + d8, or class files only | 16 and up (entry plugins) |
+| **Declarative plugin** | Project templates, project types, indentation/formatting and file icons | No entry class required | Depends on features used |
 
-Use Lua for a quick preview or style. Use Java when you need commonmark syntax extensions or native Android views.
+Use Lua for a quick preview or style. Use Java when you need commonmark syntax extensions or native Android views. Inside the app, create a Lua plugin with **Home → Plugins → menu → New plugin project**, or create a Java plugin Gradle project and tap Run to package it and open the import confirmation. The Plugins menu also offers Plugin development docs and Package and import plugin.
 
 ## Installing and managing
 
 - Import: **Home → Plugins → Import plugin**, then pick the `.aplug` file. AIDE Plus shows the plugin details and the file's SHA-256 before you confirm.
-- Manage: tap a plugin under **Installed** to open its details. You can disable or uninstall it, read its log, and see what it provides (every item it registered).
+- Manage: the Plugins page has **Local** and **Repository** tabs. Tap an installed plugin under Local to open its details: disable or uninstall it, read its log, and see what it provides (every item it registered).
 - Upgrade: import a package with the same `id`. The dialog shows the version change, and the old version is disabled before it is replaced.
 
-> Plugins run inside the AIDE Plus process with all of its permissions, so they can read and change your projects and files. Only install plugins from sources you trust.
+> Plugins run in a separate process by default with all of AIDE Plus's permissions, so they can read and change your projects and files. Only install plugins from sources you trust. A conflicting registration ID skips only that item and logs a warning; a plugin that crashes while loading is disabled automatically.
+
+## Publishing to the repository
+
+The Repository tab lists plugins available to install or update and shows source verification, features, requirements, license and status. The community repository accepts packaged `.aplug` files, not source code. It is not an official release channel, and the app explains this before installation.
+
+Submit your packaged `.aplug` and an `info.json` to the public [AIDE-Plus-Plugins](https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins) repository under `plugins/<plugin id>/`. After it is merged, the plugin is published automatically under Plugins → Repository → Community. Follow that repository's README for steps, `info.json` fields and checks.
 
 ## Package format
 
@@ -25,6 +32,7 @@ An `.aplug` file is a zip with these files at its root:
 |---|---|
 | `aide-plugin.json` | The manifest, at most 64 KB |
 | `classes.dex` | Java plugin code (built with d8, `--min-api 26`). Not needed for Lua plugins |
+| `classes.jar` | Alternative to `classes.dex` since host API 30; compiled by the app on import. Not needed for Lua or declarative plugins |
 | `*.lua` | Lua plugin scripts. The manifest's `lua` field names the entry script; others load with `require` |
 
 ## The manifest: aide-plugin.json
@@ -51,9 +59,9 @@ An `.aplug` file is a zip with these files at its root:
 | `author`, `homepage` | Author and home page. The home page must use `https://` |
 | `description` | Default (English) description |
 | `descriptions` | Optional descriptions by language tag, such as `zh-CN`, `de`, `pt`. When the UI language is missing, the plugin page offers to translate |
-| `entry` | Java entry class. It implements `io.github.zeroaicy.aide.plugin.AidePlugin` and has a no-argument constructor |
+| `entry` | Java entry class. It implements `io.github.greglee.aide.plugin.AidePlugin` and has a no-argument constructor |
 | `lua` | Lua entry script. With it, `entry` and `classes.dex` are not needed |
-| `minHostApi` | Required host API version. AIDE Plus currently provides 2; Lua plugins use 2 |
+| `minHostApi` | Required host API version. AIDE Plus currently provides 33. Set the level required by your features; a simple Lua preview plugin can use 2 |
 
 ## Lua plugins
 
@@ -177,18 +185,22 @@ public final class HelloPlugin implements AidePlugin {
 ```
 
 - `onLoad` runs on the main thread (when Home or the editor starts, or right after import or enable). Move slow work to your own thread.
-- Registered ids must not clash with existing ones, built-ins included, or loading fails.
+- A registration ID that conflicts with an existing entry (including built-ins) skips only that item and logs a warning; the rest of the plugin still loads. Conflicts are listed in plugin details.
 - `context.getDataDir()` is the plugin's own data folder, deleted on uninstall. `context.getContext()` is the application Context; don't hold on to an Activity.
 - `context.log(message)` and `context.log(message, error)` write to the plugin log.
+
+### AI assistant and MCP tools
+
+Call `context.registerMcpTool(tool)` in `onLoad`; the built-in AI assistant and local MCP server share the tool. The interface is `io.github.greglee.aide.plugin.McpTool`, with `id()`, `description()`, `kind()` and `call(argumentsJson, projectRoot)`. `kind()` returns `READ_ONLY`, `WRITE` or `EXECUTION`, which determines the file or execution permission required. The registration entry is available since API 25 and `kind` since API 27. Lua plugins can use `aide.mcpTool{ id, kind, description, inputSchema, call }` after checking `aide.hasFeature("mcpTool")`.
 
 ### Extension points
 
 | Method | Interface | Purpose |
 |---|---|---|
-| `registerMarkdownExtension` | `io.github.zeroaicy.aide.markdown.MarkdownExtension` | New syntax through commonmark extensions, plus styles and scripts per document |
-| `registerEditorPreview` | `io.github.zeroaicy.aide.editorpreview.EditorPreviewProvider` | The preview at the top right of the editor, read-only or writing edits back |
-| `registerFilePreview` | `io.github.zeroaicy.aide.viewer.PreviewProvider` | Inline previews for non-code files and archive entries |
-| `registerDecompiler` | `io.github.zeroaicy.aide.decompiler.Decompiler` | Decompiles .class files; listed under **Settings → Code & compiler → Navigation & sources** |
+| `registerMarkdownExtension` | `io.github.greglee.aide.markdown.MarkdownExtension` | New syntax through commonmark extensions, plus styles and scripts per document |
+| `registerEditorPreview` | `io.github.greglee.aide.editorpreview.EditorPreviewProvider` | The preview at the top right of the editor, read-only or writing edits back |
+| `registerFilePreview` | `io.github.greglee.aide.viewer.PreviewProvider` | Inline previews for non-code files and archive entries |
+| `registerDecompiler` | `io.github.greglee.aide.decompiler.Decompiler` | Decompiles .class files; listed under **Settings → Code & compiler → Navigation & sources** |
 
 If you only need HTML output, Java plugins can use the same HTML previews as Lua: `viewer.HtmlPreviewContent` and `editorpreview.HtmlEditorPreview`.
 
@@ -212,13 +224,15 @@ If you only need HTML output, Java plugins can use the same HTML previews as Lua
 
 3. Zip `aide-plugin.json` (with `entry` set) and `classes.dex`, and rename the file to `.aplug`.
 
+Alternatively, skip d8: package ordinary class files into `classes.jar` with `jar`, then zip it with the manifest. The app compiles it during import (since host API 30).
+
 > Don't put AIDE Plus or commonmark classes into `classes.dex`. They would clash with the host.
 
 The official sample adds `==highlight==` syntax to the Markdown preview. It registers a `MarkdownExtension` in `onLoad`, parses `==` with a commonmark custom delimiter, renders it as `<mark>`, and adds light and dark styles in `contribute`.
 
 ## Lifecycle and safety
 
-- Plugins are installed read-only at `files/plugins/<id>/plugin.aplug` in the app's private storage (Android 14 requires dynamically loaded dex files to be read-only). Dex plugins load through a `DexClassLoader` whose parent is AIDE Plus.
+- Plugins are installed read-only at `files/plugins/<id>/plugin.aplug` in the app's private storage (Android 14 requires dynamically loaded dex files to be read-only). They run by default in their own process and class loader; use the app process only when a feature requires a host object that cannot be isolated.
 - A "loading" marker is written before a plugin loads and cleared afterwards. If the app crashes while loading a plugin, that plugin is disabled on the next start and the reason is shown.
 - Load errors, such as a missing entry class or an exception in `onLoad`, are recorded on the details page. Anything the plugin had registered is rolled back, and the rest of the app keeps working.
 - When a plugin is disabled or uninstalled, the host removes each registration and then calls `onUnload`.

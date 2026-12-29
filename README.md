@@ -1,6 +1,6 @@
 # plus.androidide.cn
 
-AIDE Plus 官网源码：功能介绍、使用文档和下载页，支持手机与电脑。
+AIDE Plus 使用文档站源码：功能介绍、使用文档和下载页，支持手机与电脑。主站是 <https://aide.eu.org/>，本站部署在 <https://androidide-cn.github.io/plus.androidide.cn/>。
 
 技术栈：Node.js 20+、Vue 3、Vite、Vuetify 4（Material Design 2 蓝图）、vue-i18n（中文 / English）。
 
@@ -37,6 +37,8 @@ npm run preview    # 预览构建结果
 - 功能分类与首页亮点：`src/data/features.ts`
 - 文档：在 `src/docs/zh/` 与 `src/docs/en/` 新建同名 `.md`，再在 `src/docs/index.ts` 中登记顺序和图标，并在 i18n 的 `docs.items` 中加标题
 - 社区链接、成员、下载线路：`src/config.ts`
+
+功能页的打开位置按 2.3.5.8-alpha8 界面核对；插件文档按当前公开的宿主 API（33）维护。新增内容只描述用户可见、可用的行为，不公开内部实现。
 
 ## 自动部署
 

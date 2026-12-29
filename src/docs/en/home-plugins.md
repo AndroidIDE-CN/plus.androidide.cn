@@ -8,25 +8,27 @@ The Projects tab merges your history and the projects in `AppProjects` into one 
 
 - Grouped by folder with pinned projects first; sort by last opened, last modified, name or path, or search.
 - Each project shows its icon (`.idea/icon.svg`, launcher icon and so on), type, module count, Git branch and package name.
-- **Long-press** a project or tap its more button for details, share as a zip without build output, rename and delete. The detail page can search local and remote-tracking branches.
+- **Long-press** a project or tap its more button for details, share as a zip without build output, copy, rename and delete. Copying creates a new project name, app name and package name without changing the original. The detail page can search local and remote-tracking branches.
+- A deleted project can be undone immediately or recovered from **Recently deleted** in the Home menu for 7 days. Deleting removes the project contents, so check the confirmation first.
 
 The round button at the bottom right has three actions:
 
 | Action | Notes |
 | --- | --- |
-| New project | Pick a template; Gradle templates use AGP 8.13 style (`plugins`, `namespace`, compileSdk 36) |
-| Open project | Browse to a folder; when opened through the system file picker, the project is imported as a local working copy that does not sync back |
+| New project | Pick a template; Gradle templates use AGP 8.13 style (`plugins`, `namespace`, compileSdk 36). The Console category includes a Kotlin console project |
+| Open project | Browse and open a folder in place inside the app without copying the whole project; cloud folders opened through Other locations show copied file counts |
 | Clone Git repository | Enter the repository URL |
 
 > If you downloaded the old “More” templates, reinstall the built-in ones under “More” in the new project dialog.
 
 ## Plugins
 
-Common tools such as the icon library sit at the top, followed by **Installed** and **Built-in**:
+The Plugins page has **Local** and **Repository** tabs. Common tools such as the icon library, Import plugin and Plugin development docs sit at the top. Local contains installed plugins and built-in components:
 
 - Each plugin and each built-in category has its own entry. Tap it to toggle individual components (editor previews, file previews, Markdown extensions, decompilers), adjust related settings and see its ID, source and description.
-- **Import plugin**: install a `.aplug` package. Java and Lua plugins are supported; Lua plugins can add file previews, editor previews and Markdown styles without compiling. Descriptions can be translated in one tap. To write your own, see [Plugin development](/docs/plugin-dev).
-- Plugins run with all AIDE Plus permissions and can read and change your projects, so only install trusted ones. Uninstall from the plugin’s detail page.
+- **Import plugin**: install a `.aplug` package, or open one from a file manager with AIDE Plus. Java and Lua plugins are supported; pure declarative plugins need no code, and Java packages can contain only class files for compilation on import. Descriptions can be translated in one tap.
+- **Repository**: browse plugins to install or update and see their provider, source verification, features, requirements, license and status. A separate community group is not officially released; the app explains this before installation. See [Plugin development and repository](/docs/plugin-dev).
+- Plugins run in a separate process by default; a crash disables the plugin without taking down the app, and features that cannot run isolated are shown as requiring the app process. Plugins have all AIDE Plus permissions, so only install trusted ones. Uninstall from the detail page.
 
 ## Share
 

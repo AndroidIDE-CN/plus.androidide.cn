@@ -11,26 +11,27 @@
 
 ## 运行环境
 
-在 **设置 → 构建与运行 → 运行 → 终端环境** 中管理运行环境，可选 Termux 软件包、Linux 发行版（Ubuntu 22.04 / 20.04、Debian 12、Arch Linux）和系统 Shell：
+在 **设置 → 构建与运行 → 运行 → 终端环境** 中管理运行环境。可以下载 Ubuntu、Debian、Arch Linux 等 Linux 发行版镜像，也可以使用系统中已安装的 Termux 环境或系统 Shell：
 
-- 可以下载 Termux bootstrap 或 Linux 发行版，后台下载，可暂停并断点续传。
+- 当前版本不再提供 Termux 环境下载，已有环境仍可导入和管理。Linux 镜像在后台下载，可暂停并断点续传。
 - 同一个发行版可以安装多个实例，例如 `ubuntu1`、`ubuntu2`。
 - 在环境右侧的“更多”中可以 **重命名环境**、**备份环境**（`.aide-env.tar.gz`）、**恢复环境备份** 和编辑 **软件源**（APT 或 pacman）。
-- 试验后端：**使用 Cortex 运行 Linux（试验）** 和需要 su 授权的 Root chroot，默认仍使用 PRoot，开关只影响新启动的 Linux。
+- 默认使用 **使用 uProot 运行终端环境**，装包、编译等大量文件操作更快。遇到程序异常时关闭此开关，改用 PRoot；只影响新启动的命令。
+- 试验后端：**使用 Cortex 运行 Linux（试验）** 和需要 su 授权的 Root chroot。Cortex 需要适配的运行包，chroot 需要可用的挂载与 PID 命名空间；两者都不是安全沙箱。
 
 > 备份未加密，可能包含私钥、密码和令牌，请只导出到可信位置。
 
 ### 一键配置 Gradle 环境
 
-终端环境页可以为 Termux 或 Linux 容器一键配置 Gradle 构建环境，包括 JDK 17、Android SDK 与兼容新版 AGP 的 aapt2。配置完成后即可配合 [Gradle 命令构建](/docs/project-build) 使用。
+终端环境页可以为 Linux 容器一键配置 Gradle 构建环境，包括 JDK 17、Android SDK 与兼容新版 AGP 的 aapt2。配置完成后即可配合 [Gradle 命令构建](/docs/project-build) 使用。
 
 ## AI 助手
 
 打开方式：**菜单 → 工具 → AI 助手**，或点编辑区右边缘的 **AI** 手柄（手柄可在 **设置 → AI 与翻译 → 显示 AI 手柄** 开关，可上下拖动）。选中代码后也可以选 **询问 AI 助手**。
 
-1. 第一次打开时点 **配置模型**，选择接口类型（OpenAI 兼容、Anthropic 或 OpenAI Responses），填写 API Key 和模型名称。
-2. 在输入框中提问或让它修改代码。修改前会显示差异，可以撤销上一轮修改。
-3. 页面菜单中可以查看历史、新建对话，管理技能、远程 MCP、子代理、长期记忆与联网搜索。
+1. 第一次打开时点 **配置模型**，选择接口类型（OpenAI 兼容、OpenAI Responses、Anthropic 或 Gemini），填写接口地址、API Key 和模型名称。可以保存多份配置，轮流使用或在失败时切换。
+2. 在输入框中提问或让它修改代码，也可以添加图片和文档附件。修改前会显示差异，可以撤销上一轮修改；写入文件和执行命令默认先征得同意。
+3. 页面菜单中可以查看历史、新建对话、导出对话，管理技能、远程 MCP、子代理、长期记忆与联网搜索。
 
 ## 本机 MCP 服务
 

@@ -7,7 +7,7 @@ import {changeLanguage} from "@/lang/i18n"
 import {applyThemeMode, MONO, savedThemeMode, themeColor} from "@/plugins/vuetify"
 import type {ThemeMode} from "@/plugins/vuetify"
 import ColorPicker from "@/components/ColorPicker.vue"
-import {LOGO_URL, REPO_URL} from "@/config"
+import {DOCS_SITE_URL, LOGO_URL, REPO_URL, SITE_URL} from "@/config"
 
 /** 侧边栏导航项 */
 const NAV_ITEMS = [
@@ -68,6 +68,10 @@ function setThemeMode(mode: ThemeMode) {
 
 // 网页标题跟随路由；跨过断点时自动展开或收起抽屉
 watch(title, v => document.title = `${v} - AIDE Plus`, {immediate: true})
+watch(() => route.meta.descKey, key => {
+  const desc = document.querySelector<HTMLMetaElement>('meta[name="description"]')
+  if (desc && key) desc.content = t(key as string)
+}, {immediate: true})
 watch(mdAndUp, v => drawer.value = v)
 </script>
 
@@ -75,14 +79,14 @@ watch(mdAndUp, v => drawer.value = v)
   <v-app>
     <v-app-bar :color="barColor" elevation="2" density="comfortable">
       <template #prepend>
-        <v-app-bar-nav-icon @click="drawer = !drawer"></v-app-bar-nav-icon>
+        <v-app-bar-nav-icon :aria-label="$t('menu.sites')" @click="drawer = !drawer"></v-app-bar-nav-icon>
       </template>
       <v-app-bar-title>{{ title }}</v-app-bar-title>
 
       <template #append>
         <v-menu>
           <template #activator="{ props }">
-            <v-btn icon="translate" v-bind="props" :title="$t('menu.submenu.language')"></v-btn>
+            <v-btn icon="translate" v-bind="props" :aria-label="$t('menu.submenu.language')" :title="$t('menu.submenu.language')"></v-btn>
           </template>
           <v-list density="compact" :selected="[locale]">
             <v-list-item value="zh" title="简体中文" @click="changeLanguage('zh')"></v-list-item>
@@ -92,7 +96,7 @@ watch(mdAndUp, v => drawer.value = v)
 
         <v-menu>
           <template #activator="{ props }">
-            <v-btn :icon="themeIcon" v-bind="props" :title="$t('menu.submenu.theme')"></v-btn>
+            <v-btn :icon="themeIcon" v-bind="props" :aria-label="$t('menu.submenu.theme')" :title="$t('menu.submenu.theme')"></v-btn>
           </template>
           <v-list density="compact" :selected="[themeMode]">
             <v-list-item v-for="m in THEME_MODES" :key="m.mode" :value="m.mode" :prepend-icon="m.icon"
@@ -102,13 +106,13 @@ watch(mdAndUp, v => drawer.value = v)
 
         <v-menu :close-on-content-click="false">
           <template #activator="{ props }">
-            <v-btn icon="palette" v-bind="props" :title="$t('menu.submenu.color')"></v-btn>
+            <v-btn icon="palette" v-bind="props" :aria-label="$t('menu.submenu.color')" :title="$t('menu.submenu.color')"></v-btn>
           </template>
           <ColorPicker/>
         </v-menu>
 
         <v-btn class="d-none d-sm-flex" icon="code" :href="REPO_URL" target="_blank" rel="noopener"
-               :title="$t('common.viewOnGithub')"></v-btn>
+               :aria-label="$t('common.viewOnGithub')" :title="$t('common.viewOnGithub')"></v-btn>
       </template>
     </v-app-bar>
 
@@ -125,7 +129,13 @@ watch(mdAndUp, v => drawer.value = v)
         <v-list-item v-for="item in NAV_ITEMS" :key="item.path" :prepend-icon="item.icon"
                      :title="$t(item.titleKey)" :active="isActive(item.path)" @click="navigate(item.path)">
         </v-list-item>
+        <v-list-item prepend-icon="open_in_new" :title="$t('menu.mainSite')" :href="SITE_URL"
+                     target="_blank" rel="noopener"></v-list-item>
       </v-list>
+      <div class="drawer-sites">
+        <a :href="SITE_URL" target="_blank" rel="noopener">{{ $t('menu.mainSite') }} · aide.eu.org</a>
+        <a :href="DOCS_SITE_URL" target="_blank" rel="noopener">{{ $t('menu.docs') }} · plus.androidide.cn</a>
+      </div>
     </v-navigation-drawer>
 
     <v-main>
@@ -135,6 +145,8 @@ watch(mdAndUp, v => drawer.value = v)
       <footer class="site-footer">
         <span>{{ $t('footer.copyright', {year}) }}</span>
         <span>{{ $t('footer.madeWith') }}</span>
+        <a :href="SITE_URL" target="_blank" rel="noopener">{{ $t('menu.mainSite') }} · aide.eu.org</a>
+        <a :href="DOCS_SITE_URL" target="_blank" rel="noopener">{{ $t('menu.docs') }} · plus.androidide.cn</a>
       </footer>
     </v-main>
   </v-app>

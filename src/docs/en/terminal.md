@@ -11,26 +11,27 @@ Open it with **Menu → Tools → Show terminal**, or long-press a folder in the
 
 ## Environments
 
-Manage environments in **Settings → Build & run → Run → Terminal environments**: Termux packages, Linux distros (Ubuntu 22.04 / 20.04, Debian 12, Arch Linux) and the system shell.
+Manage environments in **Settings → Build & run → Run → Terminal environments**. Download Linux distro images such as Ubuntu, Debian and Arch Linux, or use an installed Termux environment or the system shell.
 
-- Downloads run in the background with pause and resume.
+- Termux environment downloads are no longer offered; existing environments can still be managed. Linux image downloads run in the background with pause and resume.
 - Install several instances of the same distro, such as `ubuntu1` and `ubuntu2`.
 - “More” next to an environment can **Rename**, **Back up** (`.aide-env.tar.gz`), **Restore a backup** and edit **Software sources** (APT or pacman).
-- Experimental backends: **Use Cortex to run Linux** and a root chroot (needs su). PRoot stays the default, and the switch only affects newly started Linux sessions.
+- **Run terminal environments with uProot** is the default and speeds up package installation, compilation and other heavy file operations. Turn it off to use PRoot if a program misbehaves; it only affects newly started commands.
+- Experimental backends: **Use Cortex to run Linux** and a root chroot (needs su). Cortex requires a compatible runtime package and chroot requires usable mount and PID namespaces; neither is a security sandbox.
 
 > Backups are not encrypted and may contain private keys, passwords and tokens. Only export them to a trusted location.
 
 ### One-tap Gradle environment
 
-The environment page can set up a Gradle build environment in a Termux or Linux container, including JDK 17, the Android SDK and an aapt2 that works with newer AGP. Use it with [Gradle command builds](/docs/project-build).
+The environment page can set up a Gradle build environment in a Linux container, including JDK 17, the Android SDK and an aapt2 that works with newer AGP. Use it with [Gradle command builds](/docs/project-build).
 
 ## AI assistant
 
 Open it with **Menu → Tools → AI assistant**, or tap the **AI** handle on the right edge of the editor (toggle it in **Settings → AI & translation → Show AI handle**; drag to move it). With code selected you can also choose **Ask AI assistant**.
 
-1. On first use, tap **Configure model**, choose an API type (OpenAI-compatible, Anthropic or OpenAI Responses) and enter your API key and model name.
-2. Ask questions or ask it to change code. Changes show a diff first, and the last round can be undone.
-3. The page menu has history, new chat, and settings for skills, remote MCP, sub-agents, long-term memory and web search.
+1. On first use, tap **Configure model**, choose an API type (OpenAI-compatible, OpenAI Responses, Anthropic or Gemini) and enter the endpoint, API key and model name. You can save several configurations and switch between them manually or on failure.
+2. Ask questions or ask it to change code, and attach images or documents. Changes show a diff first, and the last round can be undone; writing files and running commands ask for permission by default.
+3. The page menu has history, new chat, export, and settings for skills, remote MCP, sub-agents, long-term memory and web search.
 
 ## Local MCP server
 

@@ -9,6 +9,9 @@ AIDE Plus rewrites the AIDE build service and follows the Android Gradle Plugin 
 - R class generation and DEX grouping are rewritten after AGP, so large projects no longer run out of memory.
 - ViewBinding, DataBinding, annotation processors, core library desugaring, `androidResources` and full `BuildConfig`.
 - APK resource alignment and v1, v2 and v3 signatures.
+- Produce APK, AAR and JAR files; install the App Bundle plugin to produce AAB files. Builds continue in the background with progress in a notification, and the download manager can pause, resume and retry.
+
+> AIDE Plus uses its own build pipeline and does not run Gradle plugins; skipped plugins are reported. Use Gradle command builds when you need full Gradle.
 
 ## Gradle files
 
@@ -31,6 +34,7 @@ dependencies {
 - Version ranges resolve to the highest matching version, timestamped SNAPSHOTs work, and downloads are verified with sha1.
 - `gradle/libs.versions.toml` version catalogs can be edited visually, with update checks.
 - Multiplatform libraries resolve to their Android variant automatically.
+- Gradle script editing reports invalid properties, modules, plugins and version references, with completion based on the Gradle and plugins actually used by the project. A dependency tree, dependency search and version catalog update checks are available.
 
 ## Project properties
 
@@ -43,6 +47,8 @@ Open the project properties dialog in the file browser and tap **Visual editor**
 ## Build panel
 
 Pressing Run shows a separate Build page with per-module steps, progress and output, which you can stop or copy. After a failure, it also opens from the error list.
+
+Long-press Run to see this project's default build configuration. Open **Build configurations** to copy a plugin preset or arrange code generation, custom commands, Gradle tasks and native builds as ordered steps, run them once or make them the default. Pre-build tasks run on every launch, and build notifications switch to artifact verification when packaging finishes.
 
 ## Other build options
 

@@ -75,7 +75,7 @@ const planned = computed(() => (tm('features.planned') as unknown as any[]).map(
   </header>
 
   <v-card class="feature-filter" elevation="1">
-    <v-text-field v-model="keyword" class="feature-search" prepend-inner-icon="search"
+    <v-text-field v-model="keyword" class="feature-search" :aria-label="$t('features.search')" prepend-inner-icon="search"
                   :placeholder="$t('features.search')" clearable hide-details single-line flat
                   variant="solo" density="comfortable"></v-text-field>
     <v-divider></v-divider>
@@ -112,7 +112,7 @@ const planned = computed(() => (tm('features.planned') as unknown as any[]).map(
   </section>
   <p v-if="!categories.length" class="empty-state">{{ $t('features.noMatch') }}</p>
 
-  <section class="section" v-if="active === 'all' && !keyword">
+  <section class="section" v-if="planned.length && active === 'all' && !keyword">
     <h2 class="section-title">{{ $t('features.plannedTitle') }}</h2>
     <v-card elevation="1">
       <v-list density="compact">

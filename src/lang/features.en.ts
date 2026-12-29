@@ -1,5 +1,5 @@
 // Feature page copy: t is the feature, where is where to open it, how is how to use it (both optional).
-// Paths follow the 2.3.5.0 UI; "Menu" means the main menu at the top right of the editor.
+// Paths follow the 2.3.5.8-alpha8 UI; "Menu" means the main menu at the top right of the editor.
 // Menu names are given in English; the app may show them in your interface language.
 export default {
   home: {
@@ -18,16 +18,16 @@ export default {
       {
         t: 'Create, open or clone a project',
         where: 'Home → Projects → round button at the bottom right',
-        how: 'Projects opened through the system file picker are imported as a local working copy and do not sync back'
+        how: 'Choose a folder inside the app to open it in place; cloud folders opened through Other locations are copied with progress shown. Kotlin console projects are available'
       },
       {
         t: 'First-run setup wizard: terms, permissions, build tools, basic settings',
         where: 'Opens on first launch; rerun it from Home menu → Setup wizard'
       },
       {
-        t: 'Plugins page: grouped toggles for built-in features, per-component switches on the detail page',
+        t: 'Plugins page: Local and Repository tabs, grouped toggles for built-in features, per-component switches on the detail page',
         where: 'Home → Plugins',
-        how: 'Tap a plugin to turn off individual Markdown extensions, file previews or decompilers'
+        how: 'Tap a plugin to turn off individual Markdown extensions, file previews or decompilers; repository entries show source and updates'
       },
       {
         t: 'Third-party plugins (.aplug, Java or Lua) with one-tap translation of their descriptions',
@@ -82,7 +82,7 @@ export default {
     items: [
       {t: 'Part of the Java 8, 9 and 11 syntax in the default analyzer; Java projects can use the Android API'},
       {
-        t: 'Java 23 compilation through ECJ, including lambdas',
+        t: 'Java 26 compilation through ECJ, including lambdas',
         where: 'Settings → Code & compiler → Compiler → Enable Eclipse Compiler for Java [ecj]',
         how: 'Takes effect after a restart; affects analysis and compilation only'
       },
@@ -111,7 +111,7 @@ export default {
     title: 'Kotlin',
     items: [
       {
-        t: 'Completion, live errors, import fixes and navigation from the AIDE Plus engine (official Kotlin 2.4.20 parser)',
+        t: 'Completion, live errors, import fixes and navigation from the AIDE Plus engine (Kotlin 2.5 support)',
         where: 'Settings → Code & compiler → Completion → Kotlin semantic completion; Error checking → Kotlin live errors'
       },
       {
@@ -159,7 +159,7 @@ export default {
     title: 'NDK and CMake',
     items: [
       {
-        t: 'Toolchain manager for Android SDK platforms, NDK r17c to r29, CMake 3.10.2 to 3.31.4 and the Kotlin compiler',
+        t: 'Toolchain manager for Android SDK platforms, NDK r17 to r31 (including Beta), CMake and the Kotlin compiler',
         where: 'Settings → Build & run → Native code → Toolchain manager',
         how: 'Pick a version and tap “Download and install” (SHA-256 checked, resumable); for ndk-build projects also tap “Use for ndk-build”'
       },
@@ -220,6 +220,11 @@ export default {
       {
         t: 'Visual layout designer and manifest editor',
         where: 'With a layout XML open: Menu → Designer; manifest: Menu → Manifest editor'
+      },
+      {
+        t: 'Change signature, extract method, inline, surround with and override methods; scoped and regex project search',
+        where: 'Long-press code or choose from Menu → Code',
+        how: 'Only actions supported by the current language are listed; refactorings touching other files list them for confirmation'
       }
     ]
   },
@@ -302,12 +307,12 @@ export default {
     title: 'Terminal and environments',
     items: [
       {
-        t: 'Built-in Termux terminal: full-width tabs, selection handles, 8 color schemes, extra keys, search and ~/.termux',
+        t: 'Built-in terminal: full-width tabs, selection handles, 8 color schemes, extra keys, search and ~/.termux',
         where: 'Menu → Tools → Show terminal; or long-press a folder → Open in terminal',
         how: '“More” can interrupt tasks, export text, show session diagnostics and a link list'
       },
       {
-        t: 'Environments: Termux packages, Linux distros (Ubuntu, Debian, Arch) and the system shell',
+        t: 'Environments: Linux distros (Ubuntu, Debian, Arch), existing Termux environments and the system shell',
         where: 'Settings → Build & run → Run → Terminal environments',
         how: 'Background downloads with pause, resume, offline install and safe reset'
       },
@@ -321,9 +326,17 @@ export default {
         where: 'Environment page'
       },
       {
-        t: 'Experimental Cortex backend and a root chroot backend (needs su); PRoot stays the default',
-        where: 'Environment page → Use Cortex to run Linux (experimental)',
-        how: 'Only affects newly started Linux sessions; turn it off if something breaks'
+        t: 'uProot runs terminal environments by default and can be switched to PRoot; experimental Cortex and root chroot backends are also available',
+        where: 'Settings → Build & run → Run → Terminal environment',
+        how: 'Turn off uProot to use PRoot if a program misbehaves; experimental backends only affect newly started Linux sessions'
+      },
+      {
+        t: 'Open and run Python, Node.js, Go, Rust, PHP, Dart / Flutter and Swift projects directly; preview web pages from a running development server in the editor',
+        where: 'Home → Projects → create or open a project; install language servers from the plugin repository'
+      },
+      {
+        t: 'The SSH plugin connects to external environments such as Termux on the device for terminals, builds and language servers; SwiftUI supports live previews',
+        where: 'Home → Plugins → Repository'
       }
     ]
   },
@@ -356,6 +369,10 @@ export default {
         t: 'Show or hide the AI handle',
         where: 'Settings → AI & translation → Show AI handle',
         how: 'Drag the handle up or down to move it'
+      },
+      {
+        t: 'Gemini support, multiple saved model configurations with manual or failure fallback, image and document attachments, and chat export',
+        where: 'AI assistant → top-right menu / Configure model'
       }
     ]
   },

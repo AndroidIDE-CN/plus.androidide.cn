@@ -7,6 +7,15 @@ export default {
     docs: 'Docs',
     download: 'Download',
     about: 'About Us',
+    mainSite: 'AIDE+ website',
+    sites: 'Websites',
+    siteDesc: {
+      home: 'AIDE Plus website and documentation: features, guides and downloads.',
+      feature: 'Explore AIDE Plus features for builds, debugging, terminals, AI and plugins, with where to find each one.',
+      docs: 'AIDE Plus user documentation: quick start, plugin development, builds, debugging, terminals and FAQ.',
+      download: 'Download AIDE Plus stable, Beta and side-by-side packages, read release notes and check SHA-256.',
+      about: 'AIDE Plus project members, community links and open-source notice.'
+    },
     color: {
       preset: "Preset Colors",
       custom: "Custom Color",
@@ -50,10 +59,10 @@ export default {
     highlightsTitle: 'Why AIDE Plus',
     highlights: {
       build: {title: 'Rewritten build system', desc: 'aapt2 and D8, with R class generation and DEX merging rewritten after AGP, so large projects no longer run out of memory.'},
-      java: {title: 'Modern Java', desc: 'Java 8/9/11 syntax analysis by default, and Java 23 compilation with ECJ enabled.'},
-      kotlin: {title: 'Kotlin engine', desc: 'Completion, live errors and navigation built on the official Kotlin 2.4.20 parser.'},
-      native: {title: 'NDK and CMake', desc: 'A built-in toolchain manager installs NDK r17c to r29 and CMake 3.10.2 to 3.31.4.'},
-      terminal: {title: 'Built-in terminal', desc: 'A Termux terminal and Linux distro environments that can run Gradle directly.'},
+      java: {title: 'Modern Java', desc: 'Java 8/9/11 syntax analysis by default, and Java 26 compilation with ECJ enabled.'},
+      kotlin: {title: 'Kotlin engine', desc: 'Completion, live errors and navigation with Kotlin 2.5 support.'},
+      native: {title: 'NDK and CMake', desc: 'A built-in toolchain manager installs NDK r17 to r31 (including Beta), CMake and the Kotlin compiler.'},
+      terminal: {title: 'Built-in terminal', desc: 'A system shell and Linux distro environments running on uProot by default, with Gradle builds inside the container.'},
       ai: {title: 'AI assistant', desc: 'Discuss the open project with a model that can read, search and edit files, with a diff before every change.'}
     },
     stepsTitle: 'Get started in three steps',
@@ -67,12 +76,9 @@ export default {
   },
   features: {
     title: 'Features',
-    intro: 'AIDE Plus rewrites the build system, language support and toolchains of AIDE. Implemented features by area, with where to open each one and how to use it (based on the 2.3.5.0 UI).',
+    intro: 'AIDE Plus rewrites the build system, language support and toolchains of AIDE. Implemented features by area, with where to open each one and how to use it (based on the 2.3.5.8-alpha8 UI).',
     plannedTitle: 'Planned',
-    planned: [
-      'More completion (LSP)',
-      'Apks / AAB generation'
-    ],
+    planned: [],
     filterAll: 'All',
     search: 'Search features',
     noMatch: 'No matching features',
@@ -91,7 +97,7 @@ export default {
     items: {
       'getting-started': 'Getting started',
       'home-plugins': 'Home, plugins and sharing',
-      'plugin-dev': 'Plugin development',
+      'plugin-dev': 'Plugin development and repository',
       'project-build': 'Projects and builds',
       'java-compiler': 'Java and Kotlin',
       'ndk-cmake': 'NDK and CMake',

@@ -42,7 +42,7 @@ function onCustom(event: Event) {
     </div>
     <v-card-subtitle>{{ $t('menu.color.custom') }}</v-card-subtitle>
     <div class="color-custom-row">
-      <input type="color" class="color-custom" :value="current === MONO ? '#212121' : current" @input="onCustom">
+      <input type="color" class="color-custom" :aria-label="$t('menu.color.custom')" :value="current === MONO ? '#212121' : current" @input="onCustom">
       <code>{{ current === MONO ? $t('menu.color.mono') : current }}</code>
     </div>
   </v-card>

@@ -101,7 +101,7 @@ watch(currentId, load, {immediate: true})
 <template>
   <div class="docs-layout">
     <aside class="docs-nav">
-      <v-select class="docs-select" :model-value="currentId" :items="DOCS" item-value="id"
+      <v-select class="docs-select" :aria-label="$t('docs.title')" :model-value="currentId" :items="DOCS" item-value="id"
                 :item-title="d => $t(`docs.items.${d.id}`)" prepend-inner-icon="menu_book" hide-details
                 @update:model-value="open"></v-select>
       <v-card class="docs-list" elevation="1">

@@ -1,21 +1,28 @@
-# 插件开发
+# 插件开发与仓库
 
-AIDE Plus 支持导入第三方插件（`.aplug` 插件包），用来增加文件预览、编辑器预览、Markdown 语法与样式，以及 .class 反编译引擎。插件有两种写法：
+AIDE Plus 支持导入第三方插件（`.aplug` 插件包），可以添加文件与编辑器预览、Markdown 语法与样式、反编译引擎、语言服务、项目模板、构建步骤、编辑器动作和 AI/MCP 工具。当前宿主 API 为 **33**；插件按需要的功能填写 `minHostApi`，不要高于当前宿主。插件有三种写法：
 
 | 类型 | 适合 | 需要编译 | 宿主 API |
 |---|---|---|---|
-| **Lua 插件** | 文件预览、编辑器预览、Markdown 样式与脚本 | 不需要，直接打包 | 2 |
-| **Java 插件** | 以上全部，外加 Markdown 新语法、反编译引擎、自定义原生界面 | 需要（javac + d8） | 1 起 |
+| **Lua 插件** | 文件预览、编辑器预览、Markdown 样式与脚本 | 不需要，直接打包 | 2 起 |
+| **Java 插件** | 以上全部，外加 Markdown 新语法、反编译引擎、自定义原生界面 | javac + d8，或只提供 class | 16 起（入口插件） |
+| **纯声明插件** | 新建项目模板、工程类型、输入与格式化、文件图标 | 不需要写入口类 | 按所用功能填写 |
 
-想快速做一个预览或样式，推荐用 Lua；需要接入 commonmark 语法或原生视图时再用 Java。
+想快速做一个预览或样式，推荐用 Lua；需要接入 commonmark 语法或原生视图时再用 Java。在应用内可以从 **首页 → 插件 → 菜单 →“新建插件项目”** 创建 Lua 插件项目，也可以新建 Java 插件 Gradle 项目，点运行会打包并进入导入确认。插件页菜单还提供“插件开发文档”和“打包并导入插件”。
 
 ## 安装与管理
 
 - 导入：**首页 → 插件 → 导入插件**，选择 `.aplug` 文件。安装前会显示插件信息和文件的 SHA-256，确认后安装。
-- 管理：在插件页 **已安装** 中点按插件进入详情，可以停用、卸载，查看日志和“提供的功能”（插件注册的每一项）。
+- 管理：插件页分为 **本地** 与 **仓库**。在本地页点按已安装插件进入详情，可以停用、卸载，查看日志和“提供的功能”（插件注册的每一项）。
 - 升级：再次导入相同 `id` 的插件即升级或降级，确认框会显示版本变化，旧版本先停用再替换。
 
-> 插件运行在 AIDE Plus 进程内，拥有 AIDE Plus 的全部权限，可以读取和修改你的项目与文件。只安装来自可信来源的插件。
+> 插件默认在独立进程运行，拥有 AIDE Plus 的全部权限，可以读取和修改你的项目与文件。只安装来自可信来源的插件。注册的 id 与已有项冲突时只跳过冲突项并记录；插件加载崩溃会被自动停用。
+
+## 发布到仓库
+
+仓库页展示可安装、已安装与可更新的插件，并显示来源核对、功能、环境、许可证和运行状态。社区仓库主要收录打包好的 `.aplug`，不含源代码，不是官方发布，安装前会说明。
+
+把打包好的 `.aplug` 与一份 `info.json` 提交到公开的 [AIDE-Plus-Plugins](https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins) 仓库（放到 `plugins/<插件 id>/`），合并后自动发布，可在应用的“插件 → 仓库 → 社区”看到。步骤、`info.json` 字段与检查项以该仓库 README 为准。
 
 ## 插件包格式
 
@@ -25,6 +32,7 @@ AIDE Plus 支持导入第三方插件（`.aplug` 插件包），用来增加文�
 |---|---|
 | `aide-plugin.json` | 插件清单，不超过 64 KB |
 | `classes.dex` | Java 插件的代码（d8 编译，`--min-api 26`）。Lua 插件不需要 |
+| `classes.jar` | 宿主 API 30 起可替代 `classes.dex`，导入时由应用编译；Lua 与纯声明插件不需要 |
 | `*.lua` | Lua 插件的脚本。入口由清单的 `lua` 指定，其余脚本可用 `require` 加载 |
 
 ## 插件清单 aide-plugin.json
@@ -51,9 +59,9 @@ AIDE Plus 支持导入第三方插件（`.aplug` 插件包），用来增加文�
 | `author`、`homepage` | 作者与主页，主页必须是 `https://` |
 | `description` | 默认（英文）说明 |
 | `descriptions` | 可选，按语言标签给出说明，例如 `zh-CN`、`de`、`pt`。缺少当前界面语言时，插件页会提供“翻译成界面语言” |
-| `entry` | Java 插件的入口类，实现 `io.github.zeroaicy.aide.plugin.AidePlugin`，需要无参构造 |
+| `entry` | Java 插件的入口类，实现 `io.github.greglee.aide.plugin.AidePlugin`，需要无参构造 |
 | `lua` | Lua 插件的入口脚本。有它时不需要 `entry` 和 `classes.dex` |
-| `minHostApi` | 需要的宿主 API 版本。当前 AIDE Plus 提供 2；Lua 插件写 2 |
+| `minHostApi` | 需要的宿主 API 版本。当前 AIDE Plus 提供 33；按实际使用的功能填写，Lua 预览插件可写 2 |
 
 ## Lua 插件
 
@@ -178,18 +186,22 @@ public final class HelloPlugin implements AidePlugin {
 ```
 
 - `onLoad` 在主线程调用（首页或编辑器启动时，或导入、启用后立即调用），耗时工作放到自己的线程。
-- 注册的 id 不能与已有项（含内置项）相同，否则会抛出异常、插件加载失败。
+- 注册的 id 与已有项（含内置项）冲突时只跳过该项并记录日志，插件其余功能照常加载；在插件详情中可查看冲突。
 - `context.getDataDir()` 是插件自己的数据目录，卸载时删除；`context.getContext()` 是应用 Context，不要长期持有 Activity。
 - `context.log(message)` / `context.log(message, error)` 写入插件日志。
+
+### AI 助手与 MCP 工具
+
+在 `onLoad` 中调用 `context.registerMcpTool(tool)`，内置 AI 助手和本机 MCP 服务会共用这项工具。工具接口为 `io.github.greglee.aide.plugin.McpTool`：实现 `id()`、`description()`、`kind()` 与 `call(argumentsJson, projectRoot)`。`kind()` 返回 `READ_ONLY`、`WRITE` 或 `EXECUTION`，决定是否需要文件修改或执行授权。登记入口自 API 25 起可用，`kind` 自 API 27 起可用。Lua 插件可用 `aide.mcpTool{ id, kind, description, inputSchema, call }`，调用前先用 `aide.hasFeature("mcpTool")` 判断。
 
 ### 可注册的扩展
 
 | 方法 | 接口 | 用途 |
 |---|---|---|
-| `registerMarkdownExtension` | `io.github.zeroaicy.aide.markdown.MarkdownExtension` | 用 commonmark 扩展增加新语法，并按文档加入样式和脚本 |
-| `registerEditorPreview` | `io.github.zeroaicy.aide.editorpreview.EditorPreviewProvider` | 编辑区右上角的预览，可只读，也可编辑后写回编辑器 |
-| `registerFilePreview` | `io.github.zeroaicy.aide.viewer.PreviewProvider` | 非代码文件与压缩包条目的内嵌预览 |
-| `registerDecompiler` | `io.github.zeroaicy.aide.decompiler.Decompiler` | 反编译 .class，出现在 **设置 → 代码与编译 → 跳转与源码** 的反编译引擎列表中 |
+| `registerMarkdownExtension` | `io.github.greglee.aide.markdown.MarkdownExtension` | 用 commonmark 扩展增加新语法，并按文档加入样式和脚本 |
+| `registerEditorPreview` | `io.github.greglee.aide.editorpreview.EditorPreviewProvider` | 编辑区右上角的预览，可只读，也可编辑后写回编辑器 |
+| `registerFilePreview` | `io.github.greglee.aide.viewer.PreviewProvider` | 非代码文件与压缩包条目的内嵌预览 |
+| `registerDecompiler` | `io.github.greglee.aide.decompiler.Decompiler` | 反编译 .class，出现在 **设置 → 代码与编译 → 跳转与源码** 的反编译引擎列表中 |
 
 只想输出 HTML 时，Java 插件也可以直接使用与 Lua 插件相同的 HTML 预览：`viewer.HtmlPreviewContent`、`editorpreview.HtmlEditorPreview`。
 
@@ -213,13 +225,15 @@ public final class HelloPlugin implements AidePlugin {
 
 3. 把 `aide-plugin.json`（写明 `entry`）和 `classes.dex` 打成 zip，扩展名改为 `.aplug`。
 
+也可以不生成 dex：用 `jar` 把普通 class 文件打成 `classes.jar`，与清单一起打成 `.aplug`，应用会在导入时编译（宿主 API 30 起）。
+
 > 不要把 AIDE Plus 或 commonmark 的类打进 `classes.dex`，否则会与宿主冲突。
 
 官方示例插件为 Markdown 预览增加 `==高亮==` 语法：在 `onLoad` 中注册一个 `MarkdownExtension`，用 commonmark 的自定义分隔符解析 `==`，渲染成 `<mark>`，并在 `contribute` 中按明暗主题加入样式。
 
 ## 生命周期与安全
 
-- 安装位置为应用私有目录 `files/plugins/<id>/plugin.aplug`，文件只读（Android 14 起动态加载的 dex 必须只读）。dex 插件用 `DexClassLoader` 加载，父加载器为 AIDE Plus。
+- 安装位置为应用私有目录 `files/plugins/<id>/plugin.aplug`，文件只读（Android 14 起动态加载的 dex 必须只读）。默认在插件自己的独立进程和类加载器运行；需要不能隔离的宿主对象时才改为在应用进程加载。
 - 加载插件前会写入“加载中”标记，加载完成后清除。如果应用在加载某个插件时崩溃，下次启动会自动停用该插件并显示原因。
 - 找不到入口类、`onLoad` 抛出异常等加载错误会记录在插件详情中，已注册的功能会被撤销，不影响应用其它部分。
 - 停用或卸载时，宿主按记录逐一移除插件注册的功能，再调用 `onUnload`。

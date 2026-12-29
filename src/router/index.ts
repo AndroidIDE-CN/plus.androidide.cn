@@ -11,31 +11,31 @@ const router = createRouter({
       path: '/',
       name: 'home',
       component: HomeView,
-      meta: { titleKey: 'menu.home' }
+      meta: { titleKey: 'menu.home', descKey: 'menu.siteDesc.home' }
     },
     {
       path: '/feature',
       name: 'feature',
       component: () => import('@/views/FeatureView.vue'),
-      meta: { titleKey: 'menu.feature' }
+      meta: { titleKey: 'menu.feature', descKey: 'menu.siteDesc.feature' }
     },
     {
       path: '/docs/:id?',
       name: 'docs',
       component: () => import('@/views/DocsView.vue'),
-      meta: { titleKey: 'menu.docs' }
+      meta: { titleKey: 'menu.docs', descKey: 'menu.siteDesc.docs' }
     },
     {
       path: '/download',
       name: 'download',
       component: () => import('@/views/DownloadView.vue'),
-      meta: { titleKey: 'menu.download' }
+      meta: { titleKey: 'menu.download', descKey: 'menu.siteDesc.download' }
     },
     {
       path: '/about',
       name: 'about',
       component: () => import('@/views/AboutView.vue'),
-      meta: { titleKey: 'menu.about' }
+      meta: { titleKey: 'menu.about', descKey: 'menu.siteDesc.about' }
     },
     {
       path: '/:pathMatch(.*)*',

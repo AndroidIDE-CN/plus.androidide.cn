@@ -74,6 +74,28 @@
   color: var(--text-medium);
 }
 
+.drawer-sites {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 16px;
+  font-size: .75rem;
+  color: var(--text-medium);
+}
+
+.drawer-sites a,
+.site-footer a {
+  color: rgb(var(--v-theme-primary));
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid rgb(var(--v-theme-primary));
+  outline-offset: 3px;
+}
+
 /* ---------- 页脚 ---------- */
 .site-footer {
   display: flex;
@@ -168,7 +190,7 @@
 .hero-version {
   margin: 12px 0 0;
   font-size: .875rem;
-  opacity: .8;
+  opacity: 1;
 }
 
 @media (max-width: 599.98px) {
@@ -302,6 +324,7 @@
   border-radius: 4px;
   font-size: .8125rem;
   background: rgba(var(--v-theme-on-surface), .06);
+  overflow-wrap: anywhere;
 }
 
 .feature-path-sep {
@@ -363,6 +386,11 @@
 }
 
 .toc-item:hover {
+  color: rgb(var(--v-theme-primary));
+  border-left-color: rgb(var(--v-theme-primary));
+}
+
+.toc-item:focus-visible {
   color: rgb(var(--v-theme-primary));
   border-left-color: rgb(var(--v-theme-primary));
 }
@@ -630,10 +658,10 @@
 }
 
 .asset-digest code {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  flex: 1;
   min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-all;
   font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 

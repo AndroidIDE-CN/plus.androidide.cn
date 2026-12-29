@@ -9,6 +9,9 @@ AIDE Plus 重写了 AIDE 的构建服务，参考 Android Gradle Plugin（AGP）
 - 参照 AGP 重写了 R 类生成与 DEX 分组合并，大项目不再内存不足。
 - 支持 ViewBinding、DataBinding、注解处理器、核心库脱糖、`androidResources` 与完整的 `BuildConfig`。
 - APK 资源对齐，签名支持 v1、v2、v3。
+- 可以生成 APK、AAR 和 JAR；安装 App Bundle 插件后可以生成 AAB。构建切到后台会继续，通知栏显示进度，下载管理可以暂停、继续和重试。
+
+> AIDE Plus 使用自己的构建流程，不执行 Gradle 插件；遇到跳过的插件会给出提示。需要完整的 Gradle 时，请使用下文的 Gradle 命令构建。
 
 ## Gradle 文件支持
 
@@ -31,6 +34,7 @@ dependencies {
 - 版本范围取满足条件的最高版本，支持带时间戳的 SNAPSHOT，下载后校验 sha1。
 - 支持版本目录 `gradle/libs.versions.toml`，可以在应用内可视化编辑并检查更新。
 - 多平台库会自动选择 Android 变体。
+- 编辑 Gradle 脚本时会检查写错的属性、模块、插件和版本引用，补全依据项目实际使用的 Gradle 与插件；提供依赖树、依赖搜索和版本目录更新检查。
 
 ## 项目属性
 
@@ -43,6 +47,8 @@ dependencies {
 ## 构建流程页
 
 点运行后会显示独立的“构建”页，列出各模块的构建步骤、进度和输出，可以停止或复制。构建失败时也可以从错误列表打开它。
+
+长按运行按钮可以看到本工程的默认构建配置。进入“构建配置”可以复制插件预设，或把代码生成、自定义命令、Gradle 任务和原生构建排成步骤，单次执行或设为默认。构建前任务每次运行都会执行；APK 打包后会做产物校验。
 
 ## 其它构建选项
 

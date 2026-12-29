@@ -1,5 +1,5 @@
 // 功能页文案：每个分类的 items 为功能列表，t 为功能，where 为打开位置，how 为使用方式（后两项可省略）
-// 打开位置按 2.3.5.0 版本的界面整理，“菜单”指编辑器右上角的主菜单
+// 打开位置按 2.3.5.8-alpha8 版本的界面整理，“菜单”指编辑器右上角的主菜单
 export default {
   home: {
     title: "首页、插件与共享",
@@ -17,16 +17,16 @@ export default {
       {
         t: "新建项目、打开项目、克隆 Git 仓库",
         where: "首页 → 项目 → 右下角圆形按钮",
-        how: "用系统文件选择器打开的项目会先确认导入为本地工作副本，修改不会自动同步回来源"
+        how: "应用内选择目录会原地打开项目；云盘等经“其他位置”导入时会复制并显示进度。可新建 Kotlin 控制台项目"
       },
       {
         t: "首次启动初始设置向导：条款、权限、构建工具、基础设置",
         where: "首次启动自动打开；以后可在首页菜单 → 初始设置向导 重新进入"
       },
       {
-        t: "插件页：内置功能分组开关、详情页逐项开关组件",
+        t: "插件页：本地插件与仓库；内置功能分组开关、详情页逐项开关组件",
         where: "首页 → 插件",
-        how: "点按某个插件进入详情，可单独关闭 Markdown 扩展、文件预览、反编译等组件"
+        how: "点按某个插件进入详情，可单独关闭 Markdown 扩展、文件预览、反编译等组件；仓库插件可查看来源与更新"
       },
       {
         t: "导入第三方插件（.aplug，支持 Java 与 Lua 插件），说明可一键翻译",
@@ -82,7 +82,7 @@ export default {
     items: [
       {t: "默认语法分析支持部分 Java 8、9、11 语法，Java 项目可以使用 Android API"},
       {
-        t: "通过 ECJ 编译 Java 23（含 Lambda）",
+        t: "通过 ECJ 编译 Java 26（含 Lambda）",
         where: "设置 → 代码与编译 → 编译器实现 → 启用Eclipse Compiler For Java[ecj]",
         how: "重启后生效；只影响代码分析与编译"
       },
@@ -111,7 +111,7 @@ export default {
     title: "Kotlin",
     items: [
       {
-        t: "补全、实时错误、导入修复与跳转使用自有引擎（Kotlin 2.4.20 官方解析器），改善 Compose 补全与大项目速度",
+        t: "补全、实时错误、导入修复与跳转使用自有引擎（支持 Kotlin 2.5），改善 Compose 补全与大项目速度",
         where: "设置 → 代码与编译 → 代码补全 → 启用 Kotlin 语义补全；错误检查 → Kotlin 实时错误检查"
       },
       {
@@ -159,7 +159,7 @@ export default {
     title: "NDK 与 CMake",
     items: [
       {
-        t: "工具链管理：Android SDK 平台、NDK r17c 到 r29、CMake 3.10.2 到 3.31.4、Kotlin 编译器集中管理",
+        t: "工具链管理：Android SDK 平台、NDK r17 到 r31（含 Beta）、CMake 与 Kotlin 编译器集中管理",
         where: "设置 → 构建与运行 → Native代码支持 → 工具链管理",
         how: "选择版本后点“下载并安装”，支持 SHA-256 校验与断点续传；传统 ndk-build 项目再点“设为 ndk-build 使用版本”"
       },
@@ -220,6 +220,11 @@ export default {
       {
         t: "可视化布局设计器与清单编辑",
         where: "打开布局 XML 后：菜单 → 设计器；清单：菜单 → 清单编辑"
+      },
+      {
+        t: "修改签名、提取方法、内联、使用代码包围与重写方法；项目内查找支持正则与范围",
+        where: "长按代码或在 菜单 → 代码 中选择",
+        how: "只列出当前语言支持的操作；重构需要改其他文件时先列出并确认"
       }
     ]
   },
@@ -302,14 +307,14 @@ export default {
     title: "终端与运行环境",
     items: [
       {
-        t: "内置 Termux 终端：全宽标签、选择手柄、8 套配色、额外按键、查找与 ~/.termux 配置",
+        t: "内置终端：全宽标签、选择手柄、8 套配色、额外按键、查找与 ~/.termux 配置",
         where: "菜单 → 工具 → 显示终端；或文件浏览器长按目录 → 在终端中打开",
         how: "“更多”菜单可中断任务、导出文本、查看会话诊断和链接列表"
       },
       {
-        t: "运行环境：Termux 软件包、Linux 发行版（Ubuntu、Debian、Arch）与系统 Shell",
+        t: "运行环境：Linux 发行版（Ubuntu、Debian、Arch）、已安装的 Termux 环境与系统 Shell",
         where: "设置 → 构建与运行 → 运行 → 终端环境",
-        how: "后台下载，可暂停、断点续传、离线安装和安全重置"
+        how: "后台下载 Linux 镜像，可暂停、断点续传和安全重置；不再提供 Termux 环境下载"
       },
       {
         t: "同一发行版安装多个实例，环境可改名、备份为 .aide-env.tar.gz 并恢复，编辑 APT / pacman 软件源",
@@ -321,9 +326,17 @@ export default {
         where: "终端环境页"
       },
       {
-        t: "Cortex 试验后端与需要 su 授权的 Root chroot 试验后端，默认仍用 PRoot",
-        where: "终端环境页 → 使用 Cortex 运行 Linux（试验）",
-        how: "只影响新启动的 Linux，遇到问题关闭即可"
+        t: "默认使用 uProot 运行终端环境，可改用 PRoot；另有 Cortex 与需要 su 的 Root chroot 试验后端",
+        where: "设置 → 构建与运行 → 运行 → 终端环境",
+        how: "uProot 遇到运行异常时关闭开关改用 PRoot；试验后端只影响新启动的 Linux"
+      },
+      {
+        t: "Python、Node.js、Go、Rust、PHP、Dart / Flutter 与 Swift 工程可直接打开运行；开发服务器可在编辑器里预览网页",
+        where: "首页 → 项目 → 新建或打开项目；语言服务从插件仓库安装"
+      },
+      {
+        t: "SSH 插件可连接本机上的 Termux 等外部环境，共用终端、构建与语言服务器；SwiftUI 支持实时预览",
+        where: "首页 → 插件 → 仓库"
       }
     ]
   },
@@ -356,6 +369,10 @@ export default {
         t: "AI 手柄显示与位置",
         where: "设置 → AI 与翻译 → 显示 AI 手柄",
         how: "手柄可上下拖动调整位置"
+      },
+      {
+        t: "支持 Gemini 接口，可保存多份模型配置并轮流或在失败时切换；图片、文档附件与对话导出",
+        where: "AI 助手 → 右上角菜单 / 配置模型"
       }
     ]
   },

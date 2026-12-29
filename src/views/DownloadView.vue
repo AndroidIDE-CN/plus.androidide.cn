@@ -172,7 +172,7 @@ onMounted(() => load())
           <v-chip v-if="latest.prerelease" size="small" color="warning">{{ $t('download.prerelease') }}</v-chip>
         </div>
         <template #append>
-          <v-btn icon="open_in_new" variant="text" :href="latest.url" target="_blank" rel="noopener"
+          <v-btn icon="open_in_new" variant="text" :href="latest.url" target="_blank" rel="noopener" :aria-label="$t('common.viewOnGithub')"
                  :title="$t('common.viewOnGithub')"></v-btn>
         </template>
       </v-card-item>
@@ -250,7 +250,7 @@ onMounted(() => load())
             <v-chip v-if="r.prerelease" size="small" color="warning">{{ $t('download.prerelease') }}</v-chip>
           </div>
           <template #append>
-            <v-btn icon="open_in_new" variant="text" :href="r.url" target="_blank" rel="noopener"></v-btn>
+            <v-btn icon="open_in_new" variant="text" :href="r.url" target="_blank" rel="noopener" :aria-label="$t('common.viewOnGithub')"></v-btn>
           </template>
         </v-card-item>
         <v-card-text class="asset-chips">

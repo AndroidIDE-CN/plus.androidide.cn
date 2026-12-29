@@ -18,6 +18,7 @@ On first launch, the setup wizard walks you through:
 | --- | --- |
 | Terms | Read and accept the terms of use |
 | Permissions | Grant storage and other required permissions |
+| Usage statistics | Sends only a random ID, app version and device model; turn it off in setup or Settings. No code or project names are sent |
 | Build tools | Install the tools needed to build |
 | Basic settings | Pick a theme, editor options and more |
 

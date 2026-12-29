@@ -1,13 +1,13 @@
-# Java 与 Kotlin
+# Java、Kotlin 与其他语言
 
 ## Java 语法支持
 
 默认的语法分析器已经支持部分 Java 8、9、11 语法，日常写代码不需要额外设置。
 
-需要更高版本时可以启用 **ECJ**（Eclipse Java 编译器）：
+需要更高版本时可以启用 **ECJ**（Eclipse Java 编译器）。以下界面以应用内实际选项为准：
 
 1. 打开 **设置 → 代码与编译 → 编译器实现**，开启 **启用Eclipse Compiler For Java[ecj]**。
-2. 重启 AIDE Plus。之后可以编译到 **Java 23**，包括 Lambda 等特性。
+2. 重启 AIDE Plus。内置 ECJ 可编译到 **Java 26**，包括 Lambda 等特性；项目写了更高版本时使用 ECJ 支持的最高级别。
 
 ECJ 只接管代码分析与编译。补全和跳转可以另外开启实验性的 JDT 引擎：
 
@@ -30,7 +30,7 @@ Java 项目也可以引用 Android API，适合编写不需要界面的工具类
 
 ## Kotlin
 
-Kotlin 的补全、实时错误、导入修复与跳转使用 AIDE Plus 自有的引擎，基于 Kotlin 2.4.20 官方解析器。
+Kotlin 的补全、实时错误、导入修复与跳转使用 AIDE Plus 自有的引擎，支持到 Kotlin 2.5。Kotlin 与 Java 之间可以互相跳转、查找用法和重命名；支持查找实现、调用层次、类型层次，以及修改签名、提取方法、内联变量、内联方法和移动类等重构。重构前会检查是否能继续编译，做不了时说明原因。
 
 1. 在 **设置 → 构建与运行 → Native代码支持 → 工具链管理** 中安装 Kotlin 编译器。
 2. 在 **设置 → 代码与编译 → 编译器实现** 中开启 **启用 Kotlin 编译**，按需开启 **自动打包 Kotlin 标准库**。
@@ -45,7 +45,15 @@ Kotlin 的补全、实时错误、导入修复与跳转使用 AIDE Plus 自有�
 
 **快速修复**：在报错的代码上长按，选择 **修复 (Kotlin)**。支持导入、拼写、初始化、类型、open/override、`@Composable`、`@OptIn` 等 30 余种修复。错误列表右侧的信息按钮可以查看处理建议和完整诊断。
 
-**代码风格**：**菜单 → 更多 → 格式 → 配置代码风格**。
+**代码风格**：**设置 → 格式化与代码风格**。
+
+## 语言服务器与其他语言
+
+Python、TypeScript / JavaScript、Go、Rust、PHP、Dart / Flutter、Swift 与 Lua 的语言服务由插件提供，在 **首页 → 插件 → 仓库** 安装对应插件后使用。语言服务器的补全、诊断、跳转、快速修复、重构与整理导入会出现在编辑器菜单和“代码”菜单中。
+
+Swift 插件使用 SourceKit-LSP，需要 Linux 终端环境；Swift 工程可以运行控制台程序，SwiftUI 支持编辑器实时预览与全屏运行。这里提供的是兼容实现，不是苹果的 SwiftUI，不支持 UIKit。
+
+Python、Node.js、Go、Rust、PHP、Dart / Flutter 工程可以直接打开，点运行会在所选终端环境执行。运行 Vite、Flutter Web、PHP 等开发服务器后，可以在编辑器里打开网页预览。
 
 ## 跳转到源代码
 
