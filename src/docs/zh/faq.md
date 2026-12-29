@@ -25,7 +25,7 @@
 ## 怎么反馈问题？
 
 - [GitHub Issues](https://github.com/AndroidIDE-CN/AIDE-Plus/issues)
-- QQ 群 487145957、1002980489
+- QQ 群 487145957
 - [QQ 频道](https://pd.qq.com/s/auq589py2)
 
 反馈时请附上 AIDE+ 版本号、设备型号、Android 版本和复现步骤。

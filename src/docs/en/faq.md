@@ -25,7 +25,7 @@ Newer releases rewrote R class generation and DEX merging after AGP, which fixes
 ## How do I report a problem?
 
 - [GitHub Issues](https://github.com/AndroidIDE-CN/AIDE-Plus/issues)
-- QQ groups 487145957 and 1002980489
+- QQ group 487145957
 - [QQ channel](https://pd.qq.com/s/auq589py2)
 
 Include your AIDE+ version, device model, Android version and steps to reproduce.

@@ -213,7 +213,6 @@ export default {
       issues: "问题反馈",
       discussions: "使用讨论",
       qqGroup: "QQ 群",
-      qqGroup2: "QQ 群（搜索群号加入）",
       qqChannel: "QQ 频道"
     },
     reposTitle: "相关仓库",

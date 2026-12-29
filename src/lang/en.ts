@@ -213,7 +213,6 @@ export default {
       issues: 'Issues',
       discussions: 'Discussions',
       qqGroup: 'QQ group',
-      qqGroup2: 'QQ group (search by number)',
       qqChannel: 'QQ channel'
     },
     reposTitle: 'Related repositories',

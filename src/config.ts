@@ -71,8 +71,6 @@ const config: Config = {
         {icon: 'bug_report', nameKey: 'issues', url: 'https://github.com/AndroidIDE-CN/AIDE-Plus/issues'},
         {icon: 'forum', nameKey: 'discussions', url: 'https://github.com/AndroidIDE-CN/AIDE-Plus/discussions'},
         {icon: 'group', nameKey: 'qqGroup', url: 'https://qm.qq.com/q/W0WJq5qne2', extra: '487145957'},
-        // 没有这个群的加群链接，只展示群号
-        {icon: 'group', nameKey: 'qqGroup2', extra: '1002980489'},
         {icon: 'chat', nameKey: 'qqChannel', url: 'https://pd.qq.com/s/auq589py2'}
     ],
     REPOS: [
