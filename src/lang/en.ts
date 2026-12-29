@@ -232,7 +232,7 @@ export default {
     title: 'About AIDE+',
     intro: 'AIDE+ is an Android IDE that continues from AIDE. It is maintained by the AndroidIDE-CN community and runs directly on phones and tablets.',
     noticeTitle: 'About the source code',
-    notice: 'This project used to be open source under AGPLv3. Some people and organizations used the code without following the license and hid their DEX files behind VMP to avoid publishing source, so the source is no longer public and the GitHub repository only hosts releases and feedback. Any derivative of the historical AGPL versions must still publish its modified source, credit the original and keep the AGPLv3 license.',
+    notice: 'This project used to be open source under AGPLv3. Some people and organizations used the code without following the license and hid their DEX files behind VMP to avoid publishing source, so the source was closed on August 3, 2025, and the GitHub repository now only hosts releases and feedback. Any derivative of the AGPL versions published before that date must still publish its modified source, credit the original and keep the AGPLv3 license.',
     membersTitle: 'Team',
     roles: {
       founder: 'Founder',

@@ -2,7 +2,7 @@
 
 ## Why is the source code no longer public?
 
-Some parties used this code in violation of AGPLv3 and hardened their DEX files with VMP to avoid publishing source. The project stopped publishing source code, and the GitHub repository now only hosts APK releases. Derivatives of the historical AGPL versions must still publish their source, credit the original and keep the AGPLv3 license.
+Some parties used this code in violation of AGPLv3 and hardened their DEX files with VMP to avoid publishing source. The project stopped publishing source code on August 3, 2025, and the GitHub repository now only hosts APK releases. Derivatives of the historical AGPL versions must still publish their source, credit the original and keep the AGPLv3 license.
 
 ## What’s the difference between the APKs on the download page?
 

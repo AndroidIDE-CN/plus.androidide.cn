@@ -1,6 +1,6 @@
 // 构建前从插件仓库 AIDE-Plus-Plugins 拉取官方与社区目录，精简后写入 public/plugins.json，供插件页使用。
 // 拉取失败不会让构建失败：保留已有快照，没有则写入空列表。
-import {existsSync, mkdirSync, writeFileSync} from 'node:fs'
+import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs'
 import {dirname, resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 
@@ -26,7 +26,7 @@ function pick(text) {
 
 /**
  * 读取插件仓库的全部发布，按插件 id 汇总下载次数与历史版本。标签形如 <id>-<versionCode>。
- * 失败时返回 null，页面不显示这两项。
+ * 失败时（例如匿名请求被限流）沿用上次快照里的数据，没有则返回 null，页面不显示这两项。
  */
 async function loadReleases() {
     const headers = {Accept: 'application/vnd.github+json', 'User-Agent': 'plus.androidide.cn-build'}
@@ -54,7 +54,9 @@ async function loadReleases() {
         return byId
     } catch (err) {
         console.warn(`[fetch-plugins] releases skipped: ${err.message}`)
-        return null
+        if (!existsSync(output)) return null
+        const old = JSON.parse(readFileSync(output, 'utf8')).plugins.filter(p => p.downloads != null)
+        return new Map(old.map(p => [p.id, {downloads: p.downloads, versions: [...p.history, {versionCode: p.versionCode, version: p.version, published: p.published, url: p.url}]}]))
     }
 }
 

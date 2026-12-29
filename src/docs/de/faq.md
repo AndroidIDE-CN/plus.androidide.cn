@@ -2,7 +2,7 @@
 
 ## Warum ist der Quellcode nicht mehr öffentlich?
 
-Einige haben den Code unter Verstoß gegen die AGPLv3 genutzt und ihre DEX-Dateien mit VMP geschützt, um den Quellcode nicht veröffentlichen zu müssen. Deshalb veröffentlicht das Projekt keinen Quellcode mehr; im GitHub-Repository stehen nur noch APK-Versionen. Wer auf den früheren AGPL-Versionen aufbaut, muss weiterhin den Quellcode veröffentlichen, das Original nennen und die Lizenz AGPLv3 beibehalten.
+Einige haben den Code unter Verstoß gegen die AGPLv3 genutzt und ihre DEX-Dateien mit VMP geschützt, um den Quellcode nicht veröffentlichen zu müssen. Deshalb veröffentlicht das Projekt seit dem 3. August 2025 keinen Quellcode mehr; im GitHub-Repository stehen nur noch APK-Versionen. Wer auf den früheren AGPL-Versionen aufbaut, muss weiterhin den Quellcode veröffentlichen, das Original nennen und die Lizenz AGPLv3 beibehalten.
 
 ## Worin unterscheiden sich die APKs auf der Download-Seite?
 

@@ -232,7 +232,7 @@ export default {
     title: 'Über AIDE+',
     intro: 'AIDE+ ist eine Android-IDE, die AIDE weiterführt. Sie wird von der Community AndroidIDE-CN gepflegt und läuft direkt auf Smartphone und Tablet.',
     noticeTitle: 'Zum Quellcode',
-    notice: 'Das Projekt war früher unter der AGPLv3 quelloffen. Einige Personen und Organisationen nutzten den Code, ohne die Lizenz einzuhalten, und versteckten ihre DEX-Dateien hinter VMP, um den Quellcode nicht veröffentlichen zu müssen. Deshalb ist der Quellcode nicht mehr öffentlich; das GitHub-Repository dient nur noch für Veröffentlichungen und Feedback. Wer auf den früheren AGPL-Versionen aufbaut, muss weiterhin den geänderten Quellcode veröffentlichen, das Original nennen und die Lizenz AGPLv3 beibehalten.',
+    notice: 'Das Projekt war früher unter der AGPLv3 quelloffen. Einige Personen und Organisationen nutzten den Code, ohne die Lizenz einzuhalten, und versteckten ihre DEX-Dateien hinter VMP, um den Quellcode nicht veröffentlichen zu müssen. Deshalb ist der Quellcode seit dem 3. August 2025 nicht mehr öffentlich; das GitHub-Repository dient nur noch für Veröffentlichungen und Feedback. Wer auf den davor veröffentlichten AGPL-Versionen aufbaut, muss weiterhin den geänderten Quellcode veröffentlichen, das Original nennen und die Lizenz AGPLv3 beibehalten.',
     membersTitle: 'Team',
     roles: {
       founder: 'Gründung',

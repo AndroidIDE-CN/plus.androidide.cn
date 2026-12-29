@@ -232,7 +232,7 @@ export default {
     title: "关于 AIDE+",
     intro: "AIDE+ 是在 AIDE 基础上继续开发的 Android IDE，由 AndroidIDE-CN 社区维护，直接运行在手机和平板上。",
     noticeTitle: "关于源代码",
-    notice: "本项目曾以 AGPLv3 协议开源。后来有个人和组织未遵守协议使用代码，并用虚拟机保护（VMP）等手段加固 DEX 规避公开义务，因此源代码不再公开，GitHub 仓库只发布安装包和收集反馈。任何基于历史 AGPL 版本的衍生作品，仍须公开修改后的源代码、注明来源并保持 AGPLv3 协议。",
+    notice: "本项目曾以 AGPLv3 协议开源。后来有个人和组织未遵守协议使用代码，并用虚拟机保护（VMP）等手段加固 DEX 规避公开义务，因此项目于 2025 年 8 月 3 日闭源，GitHub 仓库此后只发布安装包和收集反馈。任何基于此前公开的 AGPL 版本的衍生作品，仍须公开修改后的源代码、注明来源并保持 AGPLv3 协议。",
     membersTitle: "项目成员",
     roles: {
       founder: "项目创始人",
