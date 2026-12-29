@@ -958,8 +958,24 @@ input:focus-visible,
   margin-top: 16px;
 }
 
+.plugin-count {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.plugin-count .v-select {
+  flex: 0 0 180px;
+}
+
 .plugin-card {
-  padding: 16px 16px 8px;
+  position: relative;
+  padding: 16px;
+}
+
+.plugin-card:hover {
+  background: color-mix(in srgb, rgb(var(--v-theme-on-surface)) 4%, rgb(var(--v-theme-surface)));
 }
 
 .plugin-head {
@@ -974,10 +990,23 @@ input:focus-visible,
   line-height: 1.4;
 }
 
-.plugin-name strong {
+.plugin-name a {
   display: block;
   font-weight: 500;
+  color: inherit;
+  text-decoration: none;
   overflow-wrap: anywhere;
+}
+
+/* 整张卡片都能点开详情，下载按钮在它上面 */
+.plugin-name a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.plugin-download {
+  z-index: 1;
 }
 
 .plugin-name span,
@@ -989,7 +1018,7 @@ input:focus-visible,
 .plugin-desc {
   display: -webkit-box;
   height: 4.8em;
-  margin: 12px 0 4px;
+  margin: 12px 0 10px;
   overflow: hidden;
   font-size: .875rem;
   line-height: 1.6;
@@ -997,19 +1026,216 @@ input:focus-visible,
   -webkit-line-clamp: 3;
 }
 
-.plugin-desc.open {
-  display: block;
-  height: auto;
-}
-
 .plugin-meta {
   display: flex;
-  flex-direction: column;
-  margin: 8px 0;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  margin: 0;
 }
 
-.plugin-more {
-  margin-inline-start: -12px;
+/* ---------- 插件详情 ---------- */
+/* 弹窗打开时焦点落在外框上，不画框；里面的按钮和链接照常显示焦点 */
+.v-overlay__content:focus-visible {
+  outline: none;
+}
+
+/* .aplug 不转成大写 */
+.plugin-dialog .v-btn {
+  text-transform: none;
+}
+
+.pd-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 16px 16px 24px;
+}
+
+.pd-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.pd-title h2 {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.pd-title span {
+  font-size: .8125rem;
+  color: var(--text-medium);
+}
+
+.pd-hint {
+  margin: 0;
+  padding: 8px 16px;
+  font-size: .75rem;
+  line-height: 1.5;
+  color: var(--text-medium);
+}
+
+.plugin-dialog .pd-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 256px;
+  gap: 32px;
+  padding: 20px 24px 28px;
+  font-size: .9375rem;
+  line-height: 1.7;
+}
+
+.pd-body h3 {
+  margin: 24px 0 8px;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.pd-body p {
+  margin: 0;
+}
+
+.pd-body .pd-state {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 4px 4px 4px 12px;
+  border-radius: 4px;
+  font-size: .8125rem;
+  background: rgba(var(--v-theme-on-surface), .06);
+}
+
+.pd-quick {
+  margin-top: 12px;
+}
+
+.pd-language {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.pd-language strong {
+  margin-inline-end: 4px;
+  font-weight: 500;
+}
+
+.pd-body code {
+  font-size: .8125rem;
+  overflow-wrap: anywhere;
+}
+
+.pd-language code {
+  padding: 0 6px;
+  border-radius: 4px;
+  background: rgba(var(--v-theme-on-surface), .06);
+}
+
+.pd-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pd-list li + li {
+  margin-top: 10px;
+}
+
+.pd-list strong {
+  display: block;
+  font-weight: 500;
+}
+
+.pd-list span {
+  font-size: .875rem;
+  color: var(--text-medium);
+}
+
+.pd-info {
+  margin: 0;
+  font-size: .875rem;
+}
+
+.pd-info div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+}
+
+.pd-info dt {
+  flex: none;
+  color: var(--text-medium);
+}
+
+.pd-info dd {
+  margin: 0;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+.pd-info .wide {
+  display: block;
+}
+
+.pd-info .wide dd {
+  line-height: 1.5;
+  text-align: start;
+}
+
+.pd-link {
+  display: block;
+  padding: 4px 0;
+  font-size: .875rem;
+  color: rgb(var(--v-theme-primary));
+}
+
+.pd-footer {
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--divider);
+}
+
+/* 手机：占满屏幕，单栏 */
+.plugin-dialog.full .pd-bar {
+  gap: 10px;
+  padding: 8px 4px;
+}
+
+.plugin-dialog.full .pd-title h2 {
+  font-size: 1.125rem;
+}
+
+.plugin-dialog.full .pd-body {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 0;
+  padding: 16px 16px 24px;
+}
+
+.plugin-dialog.full .pd-link {
+  padding: 10px 0;
+}
+
+/* 手机上的插件列表：一行一个，介绍两行 */
+@media (max-width: 599.98px) {
+  .plugin-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .plugin-card {
+    padding: 12px;
+  }
+
+  .plugin-desc {
+    height: auto;
+    margin: 8px 0 6px;
+    -webkit-line-clamp: 2;
+  }
 }
 
 /* ---------- 关于页 ---------- */

@@ -9,6 +9,55 @@ const DOWNLOAD_PREFIX = 'https://github.com/AndroidIDE-CN/AIDE-Plus-Plugins/rele
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const output = resolve(root, 'public/plugins.json')
 
+const RELEASES = 'https://api.github.com/repos/AndroidIDE-CN/AIDE-Plus-Plugins/releases'
+
+/** 站点支持的语言，按清单里的语言标签 */
+const TAGS = ['en', 'zh-CN', 'de']
+
+/**
+ * 只留站点用得到的语言，减小快照。
+ * @param text 字符串，或按语言标签的对象
+ */
+function pick(text) {
+    if (!text) return {}
+    if (typeof text === 'string') return {en: text}
+    return Object.fromEntries(TAGS.filter(t => text[t]).map(t => [t, text[t]]))
+}
+
+/**
+ * 读取插件仓库的全部发布，按插件 id 汇总下载次数与历史版本。标签形如 <id>-<versionCode>。
+ * 失败时返回 null，页面不显示这两项。
+ */
+async function loadReleases() {
+    const headers = {Accept: 'application/vnd.github+json', 'User-Agent': 'plus.androidide.cn-build'}
+    const token = process.env.GITHUB_TOKEN
+    if (token) headers.Authorization = `Bearer ${token}`
+    const byId = new Map()
+    try {
+        for (let page = 1; page <= 10; page++) {
+            const res = await fetch(`${RELEASES}?per_page=100&page=${page}`, {headers})
+            if (!res.ok) throw new Error(`${res.status} ${res.statusText}`)
+            const list = await res.json()
+            for (const r of list) {
+                const [, id, code] = r.tag_name.match(/^(.+)-(\d+)$/) || []
+                const asset = r.assets.find(a => a.name.endsWith('.aplug'))
+                if (!id || !asset || r.draft) continue
+                const item = byId.get(id) || {downloads: 0, versions: []}
+                item.downloads += asset.download_count
+                // 发布说明第一行形如 “YAML 1.0，AIDE+ 的官方插件”
+                const version = r.body?.split('\n')[0].match(/ (\d[\w.-]*)，/)?.[1] || code
+                item.versions.push({versionCode: Number(code), version, published: r.published_at, url: asset.browser_download_url})
+                byId.set(id, item)
+            }
+            if (list.length < 100) break
+        }
+        return byId
+    } catch (err) {
+        console.warn(`[fetch-plugins] releases skipped: ${err.message}`)
+        return null
+    }
+}
+
 /**
  * 读取一份目录，每个插件只留最新版本。
  * @param file 目录文件名
@@ -34,6 +83,17 @@ async function load(file, official) {
             descriptions: {'zh-CN': m.descriptions?.['zh-CN'], de: m.descriptions?.de},
             minHostApi: m.minHostApi || 0,
             languageServer: !!m.languageServers,
+            kind: m.lua ? 'lua' : m.entry ? 'java' : 'declarative',
+            desktop: !!m.desktop,
+            homepage: String(m.homepage || '').startsWith('https://') ? m.homepage : '',
+            sha256: p.sha256 || '',
+            notes: p.notes || '',
+            languages: (m.languageServers || []).map(s => ({name: s.name, extensions: s.extensions || []})),
+            templates: (m.templates || []).map(t => ({
+                name: {...pick(t.names), en: t.name},
+                description: {...pick(t.descriptions), en: t.description || ''}
+            })),
+            settings: (m.settings || []).filter(s => s.title).map(s => ({title: pick(s.title), summary: pick(s.summary)})),
             official,
             license: p.license || '',
             size: p.size,
@@ -46,7 +106,15 @@ async function load(file, official) {
 }
 
 async function main() {
-    const plugins = (await Promise.all([load('official.json', true), load('index.json', false)])).flat()
+    const [official, community, releases] = await Promise.all([load('official.json', true), load('index.json', false), loadReleases()])
+    const plugins = [...official, ...community].map(p => {
+        const release = releases?.get(p.id)
+        return {
+            ...p,
+            downloads: release?.downloads ?? null,
+            history: (release?.versions || []).filter(v => v.versionCode < p.versionCode).sort((a, b) => b.versionCode - a.versionCode)
+        }
+    })
     mkdirSync(dirname(output), {recursive: true})
     writeFileSync(output, JSON.stringify({fetchedAt: new Date().toISOString(), plugins}))
     console.log(`[fetch-plugins] ${plugins.length} plugins -> public/plugins.json`)

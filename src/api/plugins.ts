@@ -1,6 +1,9 @@
 import {loadSnapshot} from './snapshot'
 import type {Snapshot} from './snapshot'
 
+/** 按语言标签的文字，英文总是有的，其他语言可能缺 */
+export type Texts = Record<string, string | undefined>
+
 /** 插件目录里的一项，由 scripts/fetch-plugins.mjs 生成 */
 export interface Plugin {
     id: string
@@ -11,10 +14,24 @@ export interface Plugin {
     author: string
     description: string
     /** 按语言标签的介绍，缺少的语言用 description（英文） */
-    descriptions: Record<string, string | undefined>
+    descriptions: Texts
     /** 需要的宿主 API 版本 */
     minHostApi: number
     languageServer: boolean
+    /** 实现方式 */
+    kind: 'java' | 'lua' | 'declarative'
+    /** 电脑版也能用 */
+    desktop: boolean
+    homepage: string
+    sha256: string
+    /** 本版更新说明，一般是英文 */
+    notes: string
+    languages: { name: string, extensions: string[] }[]
+    templates: { name: Texts, description: Texts }[]
+    settings: { title: Texts, summary: Texts }[]
+    /** 全部版本的下载次数，构建时取不到则为 null */
+    downloads: number | null
+    history: { versionCode: number, version: string, published: string, url: string }[]
     official: boolean
     license: string
     size: number
@@ -42,6 +59,15 @@ export function pluginCategory(plugin: Plugin): PluginCategory {
     if (plugin.languageServer) return 'language'
     const key = plugin.official ? plugin.id.replace(/^io\.github\.aideplus\./, '') : ''
     return PLUGIN_CATEGORIES.find(c => CATEGORY_IDS[c]?.includes(key)) ?? 'tools'
+}
+
+/**
+ * 当前语言下的插件名。
+ * @param plugin 插件
+ * @param locale 界面语言
+ */
+export function pluginName(plugin: Plugin, locale: string): string {
+    return plugin.names[locale === 'zh' ? 'zh-CN' : locale] || plugin.name
 }
 
 /** 本次访问中已加载的目录，再次进入插件页时直接使用 */

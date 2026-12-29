@@ -36,7 +36,7 @@ npm run preview    # 预览构建结果
 - 文案：`src/lang/{zh,en,de}.ts`；功能列表（含打开位置、使用方式）在 `src/lang/features.{zh,en,de}.ts`
 - 功能分类与首页亮点：`src/data/features.ts`
 - 截图：放在 `public/shots/<id>.webp`，标题在 i18n 的 `shots`；文档里写 `![标题](/shots/<id>.webp)`，读者可以用顶栏的图片按钮（窄屏在正文右上角）隐藏，选择会记住
-- 插件页：构建时由 `scripts/fetch-plugins.mjs` 从 AIDE-Plus-Plugins 的目录生成，分类在 `src/api/plugins.ts`
+- 插件页：构建时由 `scripts/fetch-plugins.mjs` 从 AIDE-Plus-Plugins 的目录生成，分类在 `src/api/plugins.ts`；详情弹窗是 `src/components/PluginDialog.vue`，清单里没有译文的内容点“翻译”后才发给 `src/api/translate.ts` 里的在线服务
 - 致谢：`src/data/thanks.ts`，与公开仓库 AIDE-Plus 的 README 保持一致
 - 文档：在 `src/docs/zh/`、`src/docs/en/` 与 `src/docs/de/` 新建同名 `.md`，再在 `src/docs/index.ts` 中登记顺序和图标，并在 i18n 的 `docs.items` 中加标题
 - 社区链接、相关仓库、成员、下载线路：`src/config.ts`
