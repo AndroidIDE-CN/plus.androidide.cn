@@ -190,7 +190,7 @@ export default {
   },
   download: {
     title: "下载 AIDE+",
-    subtitle: "所有安装包都来自 GitHub Releases，和仓库保持同步。",
+    subtitle: "安装包发布在 GitHub Releases；下载慢可以换加速线路或用蓝奏云。加速线路由第三方提供，可用 SHA-256 核对文件。",
     latest: "最新版本",
     prerelease: "预发布",
     publishedAt: "发布于 {date}",
@@ -200,9 +200,15 @@ export default {
     sha256: "SHA-256",
     copy: "复制",
     copied: "已复制",
+    lanzou: "蓝奏云",
     mirror: "下载线路",
     mirrors: {
-      github: "GitHub 直连"
+      github: "GitHub 直连",
+      test: '测速',
+      failed: '不可用',
+      untested: '未测',
+      fastest: '选用最快的线路',
+      hint: '加速站由第三方提供，随时可能失效。测速会从你的网络下载一个小文件，并核对内容是否与 GitHub 上的一致；标“未测”的站不支持网页测速，可以直接选用。'
     },
     extras: "插件开发接口与校验文件",
     changelog: "更新内容",

@@ -3,7 +3,10 @@ import {computed, onMounted, ref} from "vue"
 import {useI18n} from "vue-i18n"
 import {fetchReleases} from "@/api/github"
 import type {Release, ReleaseAsset, ReleaseResult} from "@/api/github"
-import {DOWNLOAD_MIRRORS, REPO_URL} from "@/config"
+import {fetchLanzou} from "@/api/lanzou"
+import MirrorSelect from "@/components/MirrorSelect.vue"
+import {LANZOU_URL, REPO_URL} from "@/config"
+import {downloadUrl} from "@/utils/mirror"
 import {assetPackage, formatDate, formatDateTime, formatSize, MAIN_PACKAGE, renderMarkdown} from "@/utils/format"
 
 const {t, tm, rt, locale} = useI18n()
@@ -11,8 +14,8 @@ const {t, tm, rt, locale} = useI18n()
 const result = ref<ReleaseResult | null>(null)
 const loading = ref(true)
 const failed = ref(false)
-/** 当前选择的下载线路下标 */
-const mirror = ref(Number(localStorage.getItem('downloadMirror') || 0) || 0)
+/** 蓝奏云上有的文件，键为文件名 */
+const lanzou = ref(new Map<string, string>())
 /** 已展开更新说明的历史版本 */
 const expanded = ref<Set<string>>(new Set())
 /** 刚复制过 SHA-256 的附件名 */
@@ -83,30 +86,6 @@ function isRecommended(asset: ReleaseAsset, release: Release): boolean {
 }
 
 /**
- * 按所选线路拼接下载地址。
- * @param url GitHub 原始下载地址
- */
-function downloadUrl(url: string): string {
-  const m = DOWNLOAD_MIRRORS[mirror.value] ?? DOWNLOAD_MIRRORS[0]
-  return m.prefix ? m.prefix + url : url
-}
-
-/**
- * 切换下载线路并记住选择。
- * @param value 线路下标
- */
-function onMirror(value: number) {
-  mirror.value = value
-  localStorage.setItem('downloadMirror', String(value))
-}
-
-/** 下载线路选项 */
-const mirrorItems = computed(() => DOWNLOAD_MIRRORS.map((m, i) => ({
-  value: i,
-  title: m.labelKey ? t(`download.mirrors.${m.labelKey}`) : (m.label ?? '')
-})))
-
-/**
  * 复制附件的 SHA-256。
  * @param asset 附件
  */
@@ -133,7 +112,10 @@ function toggle(tag: string) {
   expanded.value = next
 }
 
-onMounted(() => load())
+onMounted(async () => {
+  load()
+  lanzou.value = await fetchLanzou()
+})
 </script>
 
 <template>
@@ -148,9 +130,8 @@ onMounted(() => load())
       {{ sourceText }}
     </span>
     <span class="spacer"></span>
-    <v-select v-if="DOWNLOAD_MIRRORS.length > 1" class="mirror-select" :label="$t('download.mirror')"
-              :items="mirrorItems" :model-value="mirror" density="compact" hide-details
-              @update:model-value="onMirror"></v-select>
+    <MirrorSelect/>
+    <v-btn variant="text" prepend-icon="cloud" :href="LANZOU_URL" target="_blank" rel="noopener">{{ $t('download.lanzou') }}</v-btn>
     <v-btn variant="text" prepend-icon="refresh" :loading="loading" @click="load(true)">
       {{ $t('download.refresh') }}
     </v-btn>
@@ -211,10 +192,14 @@ onMounted(() => load())
                        @click="copyDigest(asset)"></v-btn>
               </div>
             </div>
-            <v-btn class="asset-download" :variant="isRecommended(asset, latest) ? 'elevated' : 'outlined'"
-                   prepend-icon="file_download" :href="downloadUrl(asset.url)" rel="noopener">
-              {{ formatSize(asset.size) }}
-            </v-btn>
+            <div class="asset-actions">
+              <v-btn :variant="isRecommended(asset, latest) ? 'elevated' : 'outlined'"
+                     prepend-icon="file_download" :href="downloadUrl(asset.url)" rel="noopener">
+                {{ formatSize(asset.size) }}
+              </v-btn>
+              <v-btn v-if="lanzou.has(asset.name)" variant="outlined" prepend-icon="cloud" :href="lanzou.get(asset.name)"
+                     target="_blank" rel="noopener">{{ $t('download.lanzou') }}</v-btn>
+            </div>
           </v-sheet>
         </div>
         <template v-if="extraAssets(latest.assets).length">
@@ -274,6 +259,12 @@ onMounted(() => load())
                  prepend-icon="file_download" :href="downloadUrl(asset.url)" rel="noopener">
             {{ assetPackage(asset.name) || asset.name }} · {{ formatSize(asset.size) }}
           </v-btn>
+          <template v-for="asset in sortAssets(r.assets)" :key="asset.name">
+            <v-btn v-if="lanzou.has(asset.name)" variant="outlined" size="small" prepend-icon="cloud"
+                   :href="lanzou.get(asset.name)" target="_blank" rel="noopener">
+              {{ $t('download.lanzou') }} · {{ assetPackage(asset.name) || asset.name }}
+            </v-btn>
+          </template>
           <span v-if="!r.assets.length" class="muted">{{ $t('download.noAssets') }}</span>
         </v-card-text>
         <template v-if="r.body">

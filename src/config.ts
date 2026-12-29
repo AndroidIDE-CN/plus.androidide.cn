@@ -41,12 +41,12 @@ export interface Member {
     roleKey: MemberRole
 }
 
-/** 下载镜像，prefix 为空表示直连 GitHub */
+/** GitHub 下载线路 */
 export interface DownloadMirror {
-    /** i18n 键，对应 download.mirrors.*；没有则直接显示 label */
-    labelKey?: string
-    label?: string
+    /** 加在 GitHub 地址前面的前缀，以 / 结尾；空表示直连 */
     prefix: string
+    /** 网页能否跨域读取，能读取的才可以测速 */
+    testable: boolean
 }
 
 interface Config {
@@ -62,6 +62,22 @@ interface Config {
     /** 运行时请求 GitHub API 的缓存时长（毫秒） */
     RELEASE_CACHE_TTL: number
 }
+
+// 第三方加速站，时常变动。2026-12-29 逐个下载过安装包：大小、开头和结尾与 GitHub 直连一致，并支持断点续传。
+// 只收使用自有域名的站，不收免费二级域名上的临时站
+/** 允许网页跨域读取的加速站 */
+const TESTABLE_PROXIES = [
+    'gh-proxy.com', 'cdn.gh-proxy.com', 'gh-proxy.org', 'hk.gh-proxy.org', 'cdn.gh-proxy.org',
+    'edgeone.gh-proxy.org', 'v6.gh-proxy.org', 'ghproxy.imciel.com', 'ghm.078465.xyz', 'ghproxy.felicity.land',
+    'git.yylx.win', 'gh.monlor.com', 'gh.acmsz.top', 'cdn.akaere.online', 'fastgit.cc',
+    'ghproxy.monkeyray.net', 'proxy.gitwarp.com', 'cdn.crashmc.com'
+]
+/** 不允许跨域读取的加速站，只能手动选择 */
+const OTHER_PROXIES = [
+    'ghproxy.net', 'gh.noki.icu', 'gh.sixyin.com', 'ghproxy.053000.xyz', 'github.tbap.top',
+    'ghproxy.vip', 'gh.nxnow.top', 'github.xxlab.tech', 'tvv.tw', 'github.chenc.dev',
+    'g.blfrp.cn', 'wget.la', 'gh.dpik.top', 'git.669966.xyz'
+]
 
 const config: Config = {
     REPO_OWNER: 'AndroidIDE-CN',
@@ -96,9 +112,10 @@ const config: Config = {
         {name: 'myfz-2002', url: 'https://github.com/myfz-2002', github: 'myfz-2002', roleKey: 'collaborator'},
         {name: '不知者来此', url: 'https://github.com/dev-bz', github: 'dev-bz', roleKey: 'helper'}
     ],
-    // 需要国内加速时在这里追加镜像，例如 {label: 'xxx', prefix: 'https://mirror.example.com/'}
     DOWNLOAD_MIRRORS: [
-        {labelKey: 'github', prefix: ''}
+        {prefix: '', testable: false},
+        ...TESTABLE_PROXIES.map(host => ({prefix: `https://${host}/`, testable: true})),
+        ...OTHER_PROXIES.map(host => ({prefix: `https://${host}/`, testable: false}))
     ],
     RELEASE_CACHE_TTL: 10 * 60 * 1000
 }
@@ -119,6 +136,9 @@ export const REPO_URL = `https://github.com/${REPO_OWNER}/${REPO_NAME}`
 
 /** 插件仓库地址 */
 export const PLUGINS_REPO_URL = `https://github.com/${REPO_OWNER}/AIDE-Plus-Plugins`
+
+/** 存放安装包的蓝奏云文件夹；换地址时 scripts/fetch-lanzou.mjs 与 deploy/lanzou.php 也要改 */
+export const LANZOU_URL = 'https://greglee.lanzouu.com/b0dpj2ceb'
 
 /** 站点 Logo 地址，带上部署子路径 */
 export const LOGO_URL = `${import.meta.env.BASE_URL}favicon.svg`

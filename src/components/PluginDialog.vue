@@ -7,6 +7,7 @@ import type {Plugin, Texts} from "@/api/plugins"
 import {translateAll} from "@/api/translate"
 import type {Translation} from "@/api/translate"
 import {formatCount, formatDate, formatSize} from "@/utils/format"
+import {downloadUrl} from "@/utils/mirror"
 
 /** 插件详情：电脑上是居中的双栏弹窗，手机上占满屏幕、下载按钮固定在底部 */
 const props = defineProps<{ plugin: Plugin | null }>()
@@ -172,7 +173,7 @@ watch(locale, showOriginal)
         </div>
 
         <aside class="pd-side">
-          <v-btn v-if="!smAndDown" block color="primary" prepend-icon="file_download" :href="shown.url" rel="noopener">{{ $t('plugins.detail.downloadFile') }}</v-btn>
+          <v-btn v-if="!smAndDown" block color="primary" prepend-icon="file_download" :href="downloadUrl(shown.url)" rel="noopener">{{ $t('plugins.detail.downloadFile') }}</v-btn>
           <h3>{{ $t('plugins.detail.info') }}</h3>
           <dl class="pd-info">
             <div><dt>{{ $t('plugins.detail.version') }}</dt><dd>{{ shown.version }}</dd></div>
@@ -193,13 +194,13 @@ watch(locale, showOriginal)
           <a v-if="shown.homepage" class="pd-link" :href="shown.homepage" target="_blank" rel="noopener">{{ $t('plugins.detail.homepage') }}</a>
           <template v-if="shown.history.length">
             <h3>{{ $t('plugins.detail.history') }}</h3>
-            <a v-for="h in shown.history" :key="h.versionCode" class="pd-link" :href="h.url" rel="noopener">{{ h.version }} · {{ formatDate(h.published, locale) }}</a>
+            <a v-for="h in shown.history" :key="h.versionCode" class="pd-link" :href="downloadUrl(h.url)" rel="noopener">{{ h.version }} · {{ formatDate(h.published, locale) }}</a>
           </template>
         </aside>
       </v-card-text>
 
       <footer v-if="smAndDown" class="pd-footer">
-        <v-btn block size="large" color="primary" prepend-icon="file_download" :href="shown.url" rel="noopener">{{ $t('plugins.detail.downloadFile') }} · {{ formatSize(shown.size) }}</v-btn>
+        <v-btn block size="large" color="primary" prepend-icon="file_download" :href="downloadUrl(shown.url)" rel="noopener">{{ $t('plugins.detail.downloadFile') }} · {{ formatSize(shown.size) }}</v-btn>
       </footer>
     </v-card>
   </v-dialog>

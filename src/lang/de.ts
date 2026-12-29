@@ -190,7 +190,7 @@ export default {
   },
   download: {
     title: 'AIDE+ herunterladen',
-    subtitle: 'Alle Pakete stammen aus den GitHub Releases und sind auf dem Stand des Repositorys.',
+    subtitle: 'Die APKs erscheinen in den GitHub Releases. Bei langsamen Downloads hilft ein Proxy oder Lanzou Cloud (Festlandchina). Proxys werden von Dritten betrieben; prüfe Dateien per SHA-256.',
     latest: 'Neueste Version',
     prerelease: 'Vorabversion',
     publishedAt: 'Veröffentlicht am {date}',
@@ -200,9 +200,15 @@ export default {
     sha256: 'SHA-256',
     copy: 'Kopieren',
     copied: 'Kopiert',
+    lanzou: 'Lanzou Cloud',
     mirror: 'Downloadquelle',
     mirrors: {
-      github: 'GitHub'
+      github: 'GitHub',
+      test: 'Geschwindigkeit testen',
+      failed: 'Nicht verfügbar',
+      untested: 'Nicht getestet',
+      fastest: 'Schnellsten verwenden',
+      hint: 'Proxys werden von Dritten betrieben und können jederzeit ausfallen. Der Test lädt eine kleine Datei über dein Netz und vergleicht sie mit GitHub. Proxys mit „Nicht getestet“ lassen sich im Browser nicht testen, können aber gewählt werden.'
     },
     extras: 'Plugin-API und Prüfsummen',
     changelog: 'Neuerungen',

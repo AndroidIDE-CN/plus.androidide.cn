@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "prebuild": "node scripts/fetch-releases.mjs && node scripts/fetch-plugins.mjs",
+    "prebuild": "node scripts/fetch-releases.mjs && node scripts/fetch-plugins.mjs && node scripts/fetch-lanzou.mjs",
     "build": "run-p type-check \"build-only {@}\" --",
     "postbuild": "node scripts/spa-fallback.mjs",
     "package": "node scripts/package-site.mjs",

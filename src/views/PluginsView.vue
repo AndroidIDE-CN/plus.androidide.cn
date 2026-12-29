@@ -5,7 +5,9 @@ import {useI18n} from "vue-i18n"
 import {fetchPlugins, PLUGIN_CATEGORIES, pluginCategory, pluginName} from "@/api/plugins"
 import type {Plugin} from "@/api/plugins"
 import {PLUGINS_REPO_URL} from "@/config"
+import MirrorSelect from "@/components/MirrorSelect.vue"
 import PluginDialog from "@/components/PluginDialog.vue"
+import {downloadUrl} from "@/utils/mirror"
 import {formatCount, formatDate} from "@/utils/format"
 
 const route = useRoute()
@@ -90,6 +92,7 @@ onMounted(load)
   <template v-else>
     <div class="plugin-count">
       <span class="feature-count">{{ $t('plugins.count', {n: shown.length}) }}</span>
+      <MirrorSelect/>
       <v-select v-model="sort" :items="sorts" :label="$t('plugins.detail.sort')" density="compact" variant="underlined" hide-details></v-select>
     </div>
     <p v-if="!shown.length" class="empty-state">{{ $t('plugins.noMatch') }}</p>
@@ -102,7 +105,7 @@ onMounted(load)
             <RouterLink :to="{query: {id: p.id}}" :title="$t('plugins.detail.details', {name: pluginName(p, locale)})" @click="opened = true">{{ pluginName(p, locale) }}</RouterLink>
             <span>{{ $t(p.official ? 'plugins.official' : 'plugins.community') }} · {{ $t(`plugins.categories.${pluginCategory(p)}`) }}</span>
           </div>
-          <v-btn class="plugin-download" icon="file_download" variant="text" size="small" :href="p.url" rel="noopener"
+          <v-btn class="plugin-download" icon="file_download" variant="text" size="small" :href="downloadUrl(p.url)" rel="noopener"
                  :aria-label="$t('plugins.download', {name: pluginName(p, locale)})" :title="$t('plugins.download', {name: pluginName(p, locale)})"></v-btn>
         </div>
         <p class="plugin-desc">{{ description(p) }}</p>

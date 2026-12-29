@@ -26,3 +26,4 @@ dist-ssr
 # 构建时生成的发布快照
 public/releases.json
 public/plugins.json
+public/lanzou.json
