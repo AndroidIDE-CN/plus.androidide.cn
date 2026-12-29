@@ -5,7 +5,7 @@ import {copyFileSync, existsSync, mkdirSync, readdirSync} from 'node:fs'
 import {dirname, resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 
-const ROUTES = ['feature', 'docs', 'download', 'about']
+const ROUTES = ['feature', 'docs', 'plugins', 'download', 'about']
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 // 文档页 id 即 src/docs/zh 下的文件名
 const DOC_IDS = readdirSync(resolve(root, 'src/docs/zh'))

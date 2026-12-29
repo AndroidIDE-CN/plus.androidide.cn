@@ -1,6 +1,6 @@
 # Projects and builds
 
-AIDE Plus rewrites the AIDE build service and follows the Android Gradle Plugin (AGP) for resources, R classes and DEX.
+AIDE+ rewrites the AIDE build service and follows the Android Gradle Plugin (AGP) for resources, R classes and DEX.
 
 ## Toolchain
 
@@ -8,14 +8,14 @@ AIDE Plus rewrites the AIDE build service and follows the Android Gradle Plugin 
 - **D8** replaces dx for DEX conversion and can also obfuscate code.
 - R class generation and DEX grouping are rewritten after AGP, so large projects no longer run out of memory.
 - ViewBinding, DataBinding, annotation processors, core library desugaring, `androidResources` and full `BuildConfig`.
-- APK resource alignment and v1, v2 and v3 signatures.
+- APK resource alignment and v1, v2 and v3 signatures; v4 is enabled in the signing config.
 - Produce APK, AAR and JAR files; install the App Bundle plugin to produce AAB files. Builds continue in the background with progress in a notification, and the download manager can pause, resume and retry.
 
-> AIDE Plus uses its own build pipeline and does not run Gradle plugins; skipped plugins are reported. Use Gradle command builds when you need full Gradle.
+> AIDE+ uses its own build pipeline and does not run Gradle plugins; skipped plugins are reported. Use Gradle command builds when you need full Gradle.
 
 ## Gradle files
 
-AIDE Plus has its own Gradle parser. It reads your `build.gradle` directly without running Gradle on the device:
+AIDE+ has its own Gradle parser. It reads your `build.gradle` directly without running Gradle on the device:
 
 ```groovy
 dependencies {
@@ -64,7 +64,7 @@ All under **Settings → Build & run**:
 
 When you need real Gradle, for example for custom plugins, enable **Settings → Build & run → Gradle command build**. The Run button can then start:
 
-- The default build (the built-in AIDE Plus build)
+- The default build (the built-in AIDE+ build)
 - A chosen Gradle task
 - A custom sh command
 

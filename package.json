@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "prebuild": "node scripts/fetch-releases.mjs",
+    "prebuild": "node scripts/fetch-releases.mjs && node scripts/fetch-plugins.mjs",
     "build": "run-p type-check \"build-only {@}\" --",
     "postbuild": "node scripts/spa-fallback.mjs",
+    "package": "node scripts/package-site.mjs",
     "preview": "vite preview",
     "build-only": "vite build",
     "type-check": "vue-tsc --build --force",

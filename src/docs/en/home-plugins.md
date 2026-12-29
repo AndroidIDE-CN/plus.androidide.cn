@@ -1,8 +1,10 @@
 # Home, plugins and sharing
 
-Launching AIDE Plus opens the home screen, with **Projects**, **Plugins** and **Share** at the bottom. **Menu → Home** in the editor brings you back at any time.
+Launching AIDE+ opens the home screen, with **Projects**, **Plugins** and **Share** at the bottom. **Menu → Home** in the editor brings you back at any time.
 
 ## Projects
+
+![Home and recent projects](/shots/home.webp) ![Start from a template](/shots/templates.webp)
 
 The Projects tab merges your history and the projects in `AppProjects` into one list:
 
@@ -23,12 +25,14 @@ The round button at the bottom right has three actions:
 
 ## Plugins
 
+![Plugin repository](/shots/plugins.webp) ![Icon library](/shots/icons.webp)
+
 The Plugins page has **Local** and **Repository** tabs. Common tools such as the icon library, Import plugin and Plugin development docs sit at the top. Local contains installed plugins and built-in components:
 
 - Each plugin and each built-in category has its own entry. Tap it to toggle individual components (editor previews, file previews, Markdown extensions, decompilers), adjust related settings and see its ID, source and description.
-- **Import plugin**: install a `.aplug` package, or open one from a file manager with AIDE Plus. Java and Lua plugins are supported; pure declarative plugins need no code, and Java packages can contain only class files for compilation on import. Descriptions can be translated in one tap.
+- **Import plugin**: install a `.aplug` package, or open one from a file manager with AIDE+. Java and Lua plugins are supported; pure declarative plugins need no code, and Java packages can contain only class files for compilation on import. Descriptions can be translated in one tap.
 - **Repository**: browse plugins to install or update and see their provider, source verification, features, requirements, license and status. A separate community group is not officially released; the app explains this before installation. See [Plugin development and repository](/docs/plugin-dev).
-- Plugins run in a separate process by default; a crash disables the plugin without taking down the app, and features that cannot run isolated are shown as requiring the app process. Plugins have all AIDE Plus permissions, so only install trusted ones. Uninstall from the detail page.
+- Plugins run in a separate process by default; a crash disables the plugin without taking down the app, and features that cannot run isolated are shown as requiring the app process. Plugins have all AIDE+ permissions, so only install trusted ones. Uninstall from the detail page.
 
 ## Share
 

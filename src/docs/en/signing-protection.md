@@ -28,7 +28,7 @@ android {
 }
 ```
 
-ApkSign supports the v1, v2 and v3 signature schemes. Keep your keystore safe: without it you can’t update a published app.
+ApkSign supports the v1, v2, v3 and v4 signature schemes. v4 is off by default; add `enableV4Signing true` to the signing config to turn it on. Keep your keystore safe: without it you can’t update a published app.
 
 ## Protection plugins
 

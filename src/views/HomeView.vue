@@ -2,14 +2,19 @@
 import {computed, onMounted, ref} from "vue"
 import {fetchReleases, fetchRepoStats, totalDownloads} from "@/api/github"
 import type {Release, RepoStats} from "@/api/github"
-import {COMMUNITY, LOGO_URL} from "@/config"
+import {COMMUNITY} from "@/config"
 import {HIGHLIGHTS, STEPS} from "@/data/features"
+import {SHOTS, shotUrl} from "@/data/shots"
+import ImageViewer from "@/components/ImageViewer.vue"
+import type {ViewerImage} from "@/components/ImageViewer.vue"
 import {formatCount} from "@/utils/format"
 import {MONO, themeColor} from "@/plugins/vuetify"
 
 const latest = ref<Release | null>(null)
 const stats = ref<RepoStats | null>(null)
 const downloads = ref<number | null>(null)
+/** 正在放大查看的截图 */
+const viewing = ref<ViewerImage | null>(null)
 const releaseCount = ref<number | null>(null)
 /** 黑白配色时横幅用白底、深色按钮；选了主题色时横幅用主题色、白色按钮 */
 const mono = computed(() => themeColor.value === MONO)
@@ -32,9 +37,8 @@ onMounted(loadStats)
 
 <template>
   <v-sheet :class="['hero', {mono}]" :color="mono ? 'surface' : 'primary'" rounded elevation="1">
-    <img class="hero-logo" :src="LOGO_URL" alt="AIDE Plus" width="88" height="88">
     <div class="hero-text">
-      <div class="text-overline hero-badge">{{ $t('home.badge') }}</div>
+      <div class="hero-badge">{{ $t('home.badge') }}</div>
       <h1 class="hero-title">{{ $t('home.title') }}</h1>
       <p class="hero-subtitle">{{ $t('home.subtitle') }}</p>
       <div class="hero-actions">
@@ -45,42 +49,40 @@ onMounted(loadStats)
           {{ $t('home.docs') }}
         </v-btn>
       </div>
-      <p v-if="latest" class="hero-version">{{ $t('home.latest', {version: latest.tag}) }}</p>
+      <p class="hero-version">
+        <template v-if="latest">{{ $t('home.latest', {version: latest.tag}) }} · </template>{{ $t('home.requirement') }}
+      </p>
+      <p class="hero-version">{{ $t('home.alpha') }}</p>
+    </div>
+    <div class="hero-shots" aria-hidden="true">
+      <img :src="shotUrl('editor')" alt="" width="720" height="1600">
+      <img :src="shotUrl('designer')" alt="" width="720" height="1600">
     </div>
   </v-sheet>
 
-  <v-row class="stats-row" v-if="stats || downloads !== null" dense>
-    <v-col v-if="stats" cols="6" sm="3">
-      <v-card class="stat" elevation="1">
-        <div class="stat-value">{{ formatCount(stats.stars) }}</div>
-        <div class="stat-label">{{ $t('home.stats.stars') }}</div>
-      </v-card>
-    </v-col>
-    <v-col v-if="stats" cols="6" sm="3">
-      <v-card class="stat" elevation="1">
-        <div class="stat-value">{{ formatCount(stats.forks) }}</div>
-        <div class="stat-label">{{ $t('home.stats.forks') }}</div>
-      </v-card>
-    </v-col>
-    <v-col v-if="downloads !== null" cols="6" sm="3">
-      <v-card class="stat" elevation="1">
-        <div class="stat-value">{{ formatCount(downloads) }}</div>
-        <div class="stat-label">{{ $t('home.stats.downloads') }}</div>
-      </v-card>
-    </v-col>
-    <v-col v-if="releaseCount !== null" cols="6" sm="3">
-      <v-card class="stat" elevation="1">
-        <div class="stat-value">{{ releaseCount }}</div>
-        <div class="stat-label">{{ $t('home.stats.releases') }}</div>
-      </v-card>
-    </v-col>
-  </v-row>
+  <div class="stats-grid" v-if="stats || downloads !== null">
+    <v-card v-if="stats" class="stat" elevation="1">
+      <div class="stat-value">{{ formatCount(stats.stars) }}</div>
+      <div class="stat-label">{{ $t('home.stats.stars') }}</div>
+    </v-card>
+    <v-card v-if="stats" class="stat" elevation="1">
+      <div class="stat-value">{{ formatCount(stats.forks) }}</div>
+      <div class="stat-label">{{ $t('home.stats.forks') }}</div>
+    </v-card>
+    <v-card v-if="downloads !== null" class="stat" elevation="1">
+      <div class="stat-value">{{ formatCount(downloads) }}</div>
+      <div class="stat-label">{{ $t('home.stats.downloads') }}</div>
+    </v-card>
+    <v-card v-if="releaseCount !== null" class="stat" elevation="1">
+      <div class="stat-value">{{ releaseCount }}</div>
+      <div class="stat-label">{{ $t('home.stats.releases') }}</div>
+    </v-card>
+  </div>
 
   <section class="section">
     <h2 class="section-title">{{ $t('home.highlightsTitle') }}</h2>
-    <v-row>
-      <v-col v-for="h in HIGHLIGHTS" :key="h.id" cols="12" sm="6" lg="4">
-        <v-card class="feature-card" elevation="2" :to="h.to">
+    <div class="highlight-grid">
+      <v-card v-for="h in HIGHLIGHTS" :key="h.id" class="feature-card" elevation="1" :to="h.to">
           <v-card-item>
             <template #prepend>
               <v-avatar color="primary" variant="tonal" rounded="circle">
@@ -90,10 +92,21 @@ onMounted(loadStats)
             <v-card-title>{{ $t(`home.highlights.${h.id}.title`) }}</v-card-title>
           </v-card-item>
           <v-card-text>{{ $t(`home.highlights.${h.id}.desc`) }}</v-card-text>
-        </v-card>
-      </v-col>
-    </v-row>
+      </v-card>
+    </div>
   </section>
+
+  <section class="section">
+    <h2 class="section-title">{{ $t('home.shotsTitle') }}</h2>
+    <p class="section-desc">{{ $t('home.shotsDesc') }}</p>
+    <div class="shot-strip" tabindex="0" :aria-label="$t('home.shotsTitle')">
+      <button v-for="id in SHOTS" :key="id" type="button" class="shot" @click="viewing = {src: shotUrl(id), title: $t(`shots.${id}`)}">
+        <img :src="shotUrl(id)" :alt="$t(`shots.${id}`)" loading="lazy" width="720" height="1600">
+        <span>{{ $t(`shots.${id}`) }}</span>
+      </button>
+    </div>
+  </section>
+  <ImageViewer :image="viewing" @close="viewing = null"/>
 
   <section class="section">
     <h2 class="section-title">{{ $t('home.stepsTitle') }}</h2>
@@ -115,7 +128,7 @@ onMounted(loadStats)
     <h2 class="section-title">{{ $t('home.communityTitle') }}</h2>
     <p class="section-desc">{{ $t('home.communityDesc') }}</p>
     <div class="chip-row">
-      <v-chip v-for="(c, i) in COMMUNITY" :key="i" :prepend-icon="c.icon" :href="c.url" target="_blank"
+      <v-chip v-for="(c, i) in COMMUNITY" :key="i" :prepend-icon="c.icon" :href="c.url" :target="c.url && '_blank'"
               rel="noopener" color="primary" variant="outlined">
         {{ $t(`about.community.${c.nameKey}`) }}<template v-if="c.extra">&nbsp;{{ c.extra }}</template>
       </v-chip>

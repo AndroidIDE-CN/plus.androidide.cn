@@ -1,8 +1,10 @@
 # NDK 与 CMake
 
-AIDE Plus 支持使用 CMake 构建原生代码，并内置了 NDK / CMake 工具链管理器。
+AIDE+ 支持使用 CMake 构建原生代码，并内置了 NDK / CMake 工具链管理器。
 
 ## 安装工具链
+
+![工具链管理](/shots/toolchain.webp)
 
 打开 **设置 → 构建与运行 → Native代码支持 → 工具链管理**（也可以从 **设置 → 关于 → 原生与 Kotlin 工具链** 进入），选择版本后点 **下载并安装**：
 

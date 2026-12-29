@@ -1,6 +1,6 @@
 # 项目与构建
 
-AIDE Plus 重写了 AIDE 的构建服务，参考 Android Gradle Plugin（AGP）的行为处理资源、R 类和 DEX。
+AIDE+ 重写了 AIDE 的构建服务，参考 Android Gradle Plugin（AGP）的行为处理资源、R 类和 DEX。
 
 ## 构建工具链
 
@@ -8,14 +8,14 @@ AIDE Plus 重写了 AIDE 的构建服务，参考 Android Gradle Plugin（AGP）
 - **D8** 替代 dx，负责 DEX 转换，并可用于代码混淆。
 - 参照 AGP 重写了 R 类生成与 DEX 分组合并，大项目不再内存不足。
 - 支持 ViewBinding、DataBinding、注解处理器、核心库脱糖、`androidResources` 与完整的 `BuildConfig`。
-- APK 资源对齐，签名支持 v1、v2、v3。
+- APK 资源对齐，签名支持 v1、v2、v3，v4 需在签名配置中开启。
 - 可以生成 APK、AAR 和 JAR；安装 App Bundle 插件后可以生成 AAB。构建切到后台会继续，通知栏显示进度，下载管理可以暂停、继续和重试。
 
-> AIDE Plus 使用自己的构建流程，不执行 Gradle 插件；遇到跳过的插件会给出提示。需要完整的 Gradle 时，请使用下文的 Gradle 命令构建。
+> AIDE+ 使用自己的构建流程，不执行 Gradle 插件；遇到跳过的插件会给出提示。需要完整的 Gradle 时，请使用下文的 Gradle 命令构建。
 
 ## Gradle 文件支持
 
-AIDE Plus 自带 Gradle 解析器，直接读取项目中的 `build.gradle`，不需要在设备上运行 Gradle：
+AIDE+ 自带 Gradle 解析器，直接读取项目中的 `build.gradle`，不需要在设备上运行 Gradle：
 
 ```groovy
 dependencies {
@@ -64,7 +64,7 @@ dependencies {
 
 如果需要运行真正的 Gradle（例如使用自定义插件），在 **设置 → 构建与运行 → Gradle 命令构建** 中开启。开启后运行按钮可以选择：
 
-- 默认构建（AIDE Plus 内置构建）
+- 默认构建（AIDE+ 内置构建）
 - 指定的 Gradle 任务
 - 自定义 sh 命令
 

@@ -1,6 +1,6 @@
 # 插件开发与仓库
 
-AIDE Plus 支持导入第三方插件（`.aplug` 插件包），可以添加文件与编辑器预览、Markdown 语法与样式、反编译引擎、语言服务、项目模板、构建步骤、编辑器动作和 AI/MCP 工具。当前宿主 API 为 **33**；插件按需要的功能填写 `minHostApi`，不要高于当前宿主。插件有三种写法：
+AIDE+ 支持导入第三方插件（`.aplug` 插件包），可以添加文件与编辑器预览、Markdown 语法与样式、反编译引擎、语言服务、项目模板、构建步骤、编辑器动作和 AI/MCP 工具。当前宿主 API 为 **33**；插件按需要的功能填写 `minHostApi`，不要高于当前宿主。插件有三种写法：
 
 | 类型 | 适合 | 需要编译 | 宿主 API |
 |---|---|---|---|
@@ -12,11 +12,13 @@ AIDE Plus 支持导入第三方插件（`.aplug` 插件包），可以添加文�
 
 ## 安装与管理
 
+![插件仓库](/shots/plugins.webp)
+
 - 导入：**首页 → 插件 → 导入插件**，选择 `.aplug` 文件。安装前会显示插件信息和文件的 SHA-256，确认后安装。
 - 管理：插件页分为 **本地** 与 **仓库**。在本地页点按已安装插件进入详情，可以停用、卸载，查看日志和“提供的功能”（插件注册的每一项）。
 - 升级：再次导入相同 `id` 的插件即升级或降级，确认框会显示版本变化，旧版本先停用再替换。
 
-> 插件默认在独立进程运行，拥有 AIDE Plus 的全部权限，可以读取和修改你的项目与文件。只安装来自可信来源的插件。注册的 id 与已有项冲突时只跳过冲突项并记录；插件加载崩溃会被自动停用。
+> 插件默认在独立进程运行，拥有 AIDE+ 的全部权限，可以读取和修改你的项目与文件。只安装来自可信来源的插件。注册的 id 与已有项冲突时只跳过冲突项并记录；插件加载崩溃会被自动停用。
 
 ## 发布到仓库
 
@@ -61,7 +63,7 @@ AIDE Plus 支持导入第三方插件（`.aplug` 插件包），可以添加文�
 | `descriptions` | 可选，按语言标签给出说明，例如 `zh-CN`、`de`、`pt`。缺少当前界面语言时，插件页会提供“翻译成界面语言” |
 | `entry` | Java 插件的入口类，实现 `io.github.greglee.aide.plugin.AidePlugin`，需要无参构造 |
 | `lua` | Lua 插件的入口脚本。有它时不需要 `entry` 和 `classes.dex` |
-| `minHostApi` | 需要的宿主 API 版本。当前 AIDE Plus 提供 33；按实际使用的功能填写：Lua 预览插件可写 2，带 `entry` 的 Java 插件至少写 16，只带 `classes.jar` 的至少写 30 |
+| `minHostApi` | 需要的宿主 API 版本。当前 AIDE+ 提供 33；按实际使用的功能填写：Lua 预览插件可写 2，带 `entry` 的 Java 插件至少写 16，只带 `classes.jar` 的至少写 30 |
 
 ## Lua 插件
 
@@ -92,7 +94,7 @@ AIDE Plus 支持导入第三方插件（`.aplug` 插件包），可以添加文�
 | `aide.locale` | 界面语言标签，例如 `zh-CN` |
 | `aide.dataDir` | 插件自己的数据目录，卸载时删除 |
 | `aide.context` | 应用 Context（luajava 对象） |
-| `aide.log(...)` | 写日志，显示在插件详情页与 AIDE Plus 日志中 |
+| `aide.log(...)` | 写日志，显示在插件详情页与 AIDE+ 日志中 |
 | `aide.toast(text)` | 在主线程弹出短提示 |
 | `aide.markdown{ id, css, js }` | 给 Markdown 预览加样式与页面脚本 |
 | `aide.filePreview{ id, extensions, render, priority, previewText }` | 注册文件预览 |
@@ -215,7 +217,7 @@ public final class HelloPlugin implements AidePlugin {
 
 ### 编译与打包
 
-1. 用 `javac --release 11` 编译插件源码。classpath 上放 `android.jar`、AIDE Plus 的插件 API 类和 commonmark 0.24.0。这些类只参与编译，运行时由 AIDE Plus 提供。
+1. 用 `javac --release 11` 编译插件源码。classpath 上放 `android.jar`、AIDE+ 的插件 API 类和 commonmark 0.24.0。这些类只参与编译，运行时由 AIDE+ 提供。
 2. 用 d8 生成 dex，最低 API 26，同样只把宿主类作为 classpath：
 
    ```bash
@@ -227,7 +229,7 @@ public final class HelloPlugin implements AidePlugin {
 
 也可以不生成 dex：用 `jar` 把普通 class 文件打成 `classes.jar`，与清单一起打成 `.aplug`，应用会在导入时编译（宿主 API 30 起）。
 
-> 不要把 AIDE Plus 或 commonmark 的类打进 `classes.dex`，否则会与宿主冲突。
+> 不要把 AIDE+ 或 commonmark 的类打进 `classes.dex`，否则会与宿主冲突。
 
 官方示例插件为 Markdown 预览增加 `==高亮==` 语法：在 `onLoad` 中注册一个 `MarkdownExtension`，用 commonmark 的自定义分隔符解析 `==`，渲染成 `<mark>`，并在 `contribute` 中按明暗主题加入样式。
 

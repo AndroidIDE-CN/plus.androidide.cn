@@ -5,16 +5,18 @@ export default {
     home: 'Home',
     feature: 'Features',
     docs: 'Docs',
+    plugins: 'Plugins',
     download: 'Download',
-    about: 'About Us',
-    mainSite: 'AIDE+ website',
+    about: 'About',
+    totals: 'Usage statistics',
     navigation: 'Toggle navigation',
     siteDesc: {
-      home: 'AIDE Plus website and documentation: features, guides and downloads.',
-      feature: 'Explore AIDE Plus features for builds, debugging, terminals, AI and plugins, with where to find each one.',
-      docs: 'AIDE Plus user documentation: quick start, plugin development, builds, debugging, terminals and FAQ.',
-      download: 'Download AIDE Plus stable, Beta and side-by-side packages, read release notes and check SHA-256.',
-      about: 'AIDE Plus project members, community links and open-source notice.'
+      home: 'AIDE+ official website: write, build and debug apps on Android phones and tablets.',
+      feature: 'Explore AIDE+ features for builds, debugging, terminals, AI and plugins, with where to find each one.',
+      plugins: 'Official and community AIDE+ plugins: languages, previews, build and app protection tools.',
+      docs: 'AIDE+ user documentation: quick start, plugin development, builds, debugging, terminals and FAQ.',
+      download: 'Download AIDE+ recommended, Beta and side-by-side packages, read release notes and check SHA-256.',
+      about: 'AIDE+ project members, community links and open-source notice.'
     },
     color: {
       preset: "Preset Colors",
@@ -37,46 +39,91 @@ export default {
     retry: 'Retry',
     viewOnGithub: 'View on GitHub',
     loadFailed: 'Failed to load. Check your network and try again.',
-    backToTop: 'Back to top'
+    backToTop: 'Back to top',
+    close: 'Close'
   },
   footer: {
-    copyright: 'Copyright © 2024-{year} AndroidIDE-CN · AIDE Plus',
+    copyright: 'Copyright © 2024-{year} AndroidIDE-CN · AIDE+',
     madeWith: 'Release data from GitHub'
   },
   home: {
-    badge: 'A complete Android IDE on Android',
-    title: 'AIDE Plus',
-    subtitle: 'Write, build and debug Android apps on your phone. A rewritten build system, modern Java and Kotlin, NDK/CMake, a built-in terminal and an AI assistant, all in one APK.',
+    badge: 'An Android IDE for phones and tablets',
+    title: 'AIDE+',
+    subtitle: 'Open a Gradle project, edit Java, Kotlin or C/C++, press Run, and the APK is built and installed on the same device. No computer needed. Python, Node.js, Go, Rust, PHP and Flutter projects run in the built-in Linux environment.',
     download: 'Download',
     docs: 'Read the docs',
     latest: 'Latest {version}',
+    requirement: 'Android 8.0 or later · arm64-v8a',
+    alpha: 'Current releases are alpha versions. Keep a copy of important projects in Git or with the in-app project backup.',
     stats: {
       stars: 'Stars',
       forks: 'Forks',
-      downloads: 'Downloads',
+      downloads: 'APK downloads',
       releases: 'Releases'
     },
-    highlightsTitle: 'Why AIDE Plus',
+    highlightsTitle: 'What it does',
     highlights: {
-      build: {title: 'Rewritten build system', desc: 'aapt2 and D8, with R class generation and DEX merging rewritten after AGP, so large projects no longer run out of memory.'},
-      java: {title: 'Modern Java', desc: 'Java 8/9/11 syntax analysis by default, and Java 26 compilation with ECJ enabled.'},
-      kotlin: {title: 'Kotlin engine', desc: 'Completion, live errors and navigation with Kotlin 2.5 support.'},
-      native: {title: 'NDK and CMake', desc: 'A built-in toolchain manager installs NDK r17 to r31 (including Beta), CMake and the Kotlin compiler.'},
-      terminal: {title: 'Built-in terminal', desc: 'A system shell and Linux distro environments running on uProot by default, with Gradle builds inside the container.'},
-      ai: {title: 'AI assistant', desc: 'Discuss the open project with a model that can read, search and edit files, with a diff before every change.'}
+      editor: {title: 'Editor', desc: 'Code folding, bookmarks, local history and smart indentation for many languages. The symbol bar, toolbar and shortcuts are customizable, and files of tens of MB open fine.'},
+      analysis: {title: 'Java and Kotlin analysis', desc: 'Completion, live errors, quick fixes and parameter hints. Navigation, find usages and rename work across both languages.'},
+      preview: {title: 'Previews and designer', desc: 'Preview layout XML, Jetpack Compose, Markdown, HTML and vector images, and edit layouts in a visual designer.'},
+      build: {title: 'On-device builds', desc: 'Multiple modules, build variants, Maven dependencies, KSP, ViewBinding, DataBinding and Compose, with APK, AAR and JAR output.'},
+      native: {title: 'C/C++ and toolchains', desc: 'CMake and ndk-build. Download NDK r17 to r31, CMake, SDK build tools and LLVM inside the app.'},
+      debug: {title: 'Debugging and logs', desc: 'Breakpoints for Java and Kotlin on Android 9 or later, with conditions, stepping and expression evaluation. LogCat comes as a page and a floating window.'},
+      terminal: {title: 'Terminal and Linux', desc: 'The system shell, Ubuntu, Debian and Arch Linux, without root. Full Gradle can run there too.'},
+      ai: {title: 'AI assistant', desc: 'Bring your own model to read, search and edit the open project. Diffs are shown first, and writes and commands ask for approval by default.'},
+      plugins: {title: 'Plugins', desc: 'Written in Java or Lua. Official plugins add language services for Python, TypeScript, Go, Rust and more, plus App Bundle and app protection tools.'}
     },
+    shotsTitle: 'Screenshots',
+    shotsDesc: 'Tap an image to enlarge it. The app is shown in Chinese; English is available in its settings.',
     stepsTitle: 'Get started in three steps',
     steps: {
-      download: {title: 'Download', desc: 'Get the latest APK from the download page, served straight from GitHub.'},
+      download: {title: 'Download', desc: 'The three APKs have the same features. Most people only need the one marked Recommended.'},
       setup: {title: 'Initial setup', desc: 'On first launch, the wizard grants permissions and installs build tools.'},
-      build: {title: 'Create or import', desc: 'Create a project, open a local one or clone from Git, then press Run.'}
+      build: {title: 'Create or open a project', desc: 'Start from a template, open a local project or clone a Git repository, then press Run.'}
     },
-    communityTitle: 'Join the community',
-    communityDesc: 'Questions, feature requests and bug reports are welcome in the QQ group, channel or GitHub Issues.'
+    communityTitle: 'Feedback and discussion',
+    communityDesc: 'Report bugs and ideas in GitHub Issues with the app version, device, Android version and steps to reproduce. For questions, use Discussions, the QQ group or the channel.'
+  },
+  plugins: {
+    title: 'Plugins',
+    intro: 'Install plugins in the app under Home → Plugins → Repository. This page lists everything in the public catalog, read from the AIDE-Plus-Plugins repository.',
+    search: 'Search plugins',
+    count: '{n} plugins',
+    noMatch: 'No matching plugins',
+    official: 'Official',
+    community: 'Community',
+    categories: {
+      language: 'Languages',
+      preview: 'Previews',
+      build: 'Build and protection',
+      tools: 'Tools'
+    },
+    more: 'More',
+    less: 'Less',
+    host: 'Needs plugin API {api} or later',
+    updated: 'Updated {date}',
+    license: 'License: {name}',
+    download: 'Download {name}',
+    installTitle: 'Install and develop',
+    install: 'You can also download an .aplug file and choose it in Home → Plugins → Import plugin. Plugins have all of the permissions of AIDE+, so only install ones you trust.',
+    develop: 'Plugin development guide',
+    repo: 'Plugin repository'
+  },
+  shots: {
+    home: 'Home and recent projects',
+    templates: 'Start from a template',
+    editor: 'Editing with completion',
+    preview: 'Layout preview',
+    designer: 'Visual layout designer',
+    terminal: 'Built-in terminal',
+    plugins: 'Plugin repository',
+    toolchain: 'Toolchain manager',
+    icons: 'Icon library',
+    tablet: 'Tablet: code and preview side by side'
   },
   features: {
     title: 'Features',
-    intro: 'AIDE Plus rewrites the build system, language support and toolchains of AIDE. Implemented features by area, with where to open each one and how to use it (based on the 2.3.5.8-alpha8 UI).',
+    intro: 'AIDE+ rewrites the build system, language support and toolchains of AIDE. Implemented features by area, with where to open each one and how to use it (based on the 2.3.5.8-alpha8 UI).',
     plannedTitle: 'Planned',
     planned: [],
     filterAll: 'All',
@@ -90,6 +137,8 @@ export default {
   docs: {
     title: 'Docs',
     toc: 'Contents',
+    showImages: 'Show images',
+    hideImages: 'Hide images',
     prev: 'Previous',
     next: 'Next',
     edit: 'Found a mistake? Report it on GitHub',
@@ -109,7 +158,7 @@ export default {
     }
   },
   download: {
-    title: 'Download AIDE Plus',
+    title: 'Download AIDE+',
     subtitle: 'Every package comes from GitHub Releases and stays in sync with the repository.',
     latest: 'Latest release',
     prerelease: 'Pre-release',
@@ -124,6 +173,7 @@ export default {
     mirrors: {
       github: 'GitHub'
     },
+    extras: 'Plugin API and checksums',
     changelog: 'What’s new',
     history: 'Previous releases',
     showMore: 'Show release notes',
@@ -148,33 +198,42 @@ export default {
     ]
   },
   about: {
-    title: 'About AIDE Plus',
-    intro: 'AIDE Plus is an enhanced AIDE maintained by the AndroidIDE-CN community, bringing a modern toolchain to Android developers on their phones.',
-    noticeTitle: 'Source code notice',
-    notice: 'Because some parties used this code in violation of AGPLv3 and hardened their DEX files with VMP to avoid publishing source, the project no longer publishes its source code; the GitHub repository only hosts APK releases. Any derivative of the historical AGPL versions must publish its modified source, credit the original and keep the AGPLv3 license.',
+    title: 'About AIDE+',
+    intro: 'AIDE+ is an Android IDE that continues from AIDE. It is maintained by the AndroidIDE-CN community and runs directly on phones and tablets.',
+    noticeTitle: 'About the source code',
+    notice: 'This project used to be open source under AGPLv3. Some people and organizations used the code without following the license and hid their DEX files behind VMP to avoid publishing source, so the source is no longer public and the GitHub repository only hosts releases and feedback. Any derivative of the historical AGPL versions must still publish its modified source, credit the original and keep the AGPLv3 license.',
     membersTitle: 'Team',
     roles: {
       founder: 'Founder',
-      collaborator: 'Collaborator',
-      helper: 'Contributor'
+      collaborator: 'Collaborators',
+      helper: 'Helped the project'
     },
-    communityTitle: 'Community and feedback',
+    communityTitle: 'Feedback and discussion',
     community: {
+      issues: 'Issues',
+      discussions: 'Discussions',
       qqGroup: 'QQ group',
-      qqChannel: 'QQ channel',
-      github: 'GitHub repository',
-      issues: 'Issues'
+      qqGroup2: 'QQ group (search by number)',
+      qqChannel: 'QQ channel'
+    },
+    reposTitle: 'Related repositories',
+    repos: {
+      main: 'APKs, release notes and issues',
+      plugins: 'Official and community plugins, guides and samples',
+      translations: 'App translations; new languages are welcome',
+      ndk: 'arm64 NDK downloaded by the app',
+      cmake: 'arm64 CMake downloaded by the app',
+      sdk: 'arm64 SDK build tools downloaded by the app',
+      llvm: 'arm64 LLVM downloaded by the app',
+      tools: 'Other arm64 components downloaded by the app',
+      site: 'Source of this website and the docs'
     },
     thanksTitle: 'Thanks',
-    thanksDesc: 'AIDE Plus borrows from or integrates these open source projects:',
+    thanksDesc: 'AIDE+ integrates or draws on many open source projects, mainly the ones below. The full list of third-party licenses is in the app under Settings › About. If we missed you or your project, please tell us.',
     thanks: {
-      gradle: 'Gradle edition (Android Studio build)',
-      androidide: 'Parts of the code',
-      codeassist: 'Parts of the code',
-      termux: 'Integrated terminal',
-      aidepro: 'UI inspiration',
-      ndk: 'NDK installer',
-      repair: 'Deobfuscation'
+      integrated: 'Integrated',
+      plugins: 'Used by official plugins',
+      referenced: 'Borrowed from or inspired by'
     }
   }
 }

@@ -52,16 +52,23 @@ async function load(force = false) {
 }
 
 /**
- * 附件排序：推荐包名在前，其余 APK 次之，非 APK 最后。
+ * 安装包列表：推荐包名在前，其余在后。
  * @param assets 附件列表
  */
 function sortAssets(assets: ReleaseAsset[]): ReleaseAsset[] {
   const rank = (a: ReleaseAsset) => {
-    if (!a.name.endsWith('.apk')) return 2
     const pkg = assetPackage(a.name)
     return pkg === MAIN_PACKAGE || pkg === null ? 0 : 1
   }
-  return [...assets].sort((a, b) => rank(a) - rank(b))
+  return assets.filter(a => a.name.endsWith('.apk')).sort((a, b) => rank(a) - rank(b))
+}
+
+/**
+ * 安装包以外的附件：插件 API 的 jar 与校验文件。
+ * @param assets 附件列表
+ */
+function extraAssets(assets: ReleaseAsset[]): ReleaseAsset[] {
+  return assets.filter(a => !a.name.endsWith('.apk'))
 }
 
 /**
@@ -210,6 +217,15 @@ onMounted(() => load())
             </v-btn>
           </v-sheet>
         </div>
+        <template v-if="extraAssets(latest.assets).length">
+          <h3 class="group-title">{{ $t('download.extras') }}</h3>
+          <div class="chip-row">
+            <v-chip v-for="asset in extraAssets(latest.assets)" :key="asset.name" variant="outlined"
+                    :prepend-icon="asset.name.endsWith('.jar') ? 'code' : 'verified_user'" :href="downloadUrl(asset.url)" rel="noopener">
+              {{ asset.name }}
+            </v-chip>
+          </div>
+        </template>
       </v-card-text>
 
       <template v-if="latest.body">

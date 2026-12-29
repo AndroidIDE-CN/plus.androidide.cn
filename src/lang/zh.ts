@@ -5,16 +5,18 @@ export default {
     home: "首页",
     feature: "功能特性",
     docs: "使用文档",
+    plugins: "插件",
     download: "下载",
-    about: "关于我们",
-    mainSite: "AIDE+ 主站",
+    about: "关于",
+    totals: "使用统计",
     navigation: "打开或收起导航",
     siteDesc: {
-      home: "AIDE Plus 官网与使用文档：功能说明、使用文档和下载入口。",
-      feature: "按分类查看 AIDE Plus 的构建、调试、终端、AI 助手与插件功能，以及每项功能的打开位置。",
-      docs: "AIDE Plus 使用文档：快速开始、插件开发、构建、调试、终端和常见问题。",
-      download: "下载 AIDE Plus 正式版、Beta 版与共存版，查看更新说明与 SHA-256。",
-      about: "了解 AIDE Plus 项目成员、社区入口与开源说明。"
+      home: "AIDE+ 官网：在 Android 手机和平板上编写、构建、调试应用的开发环境。",
+      feature: "按分类查看 AIDE+ 的构建、调试、终端、AI 助手与插件功能，以及每项功能的打开位置。",
+      plugins: "AIDE+ 官方与社区插件：语言支持、预览、构建与应用保护工具。",
+      docs: "AIDE+ 使用文档：快速开始、插件开发、构建、调试、终端和常见问题。",
+      download: "下载 AIDE+ 推荐版、Beta 版与共存版，查看更新说明与 SHA-256。",
+      about: "了解 AIDE+ 项目成员、社区入口与开源说明。"
     },
     color: {
       preset: "预设颜色",
@@ -37,46 +39,91 @@ export default {
     retry: "重试",
     viewOnGithub: "在 GitHub 查看",
     loadFailed: "加载失败，请检查网络后重试",
-    backToTop: "回到顶部"
+    backToTop: "回到顶部",
+    close: "关闭"
   },
   footer: {
-    copyright: "Copyright © 2024-{year} AndroidIDE-CN · AIDE Plus",
+    copyright: "Copyright © 2024-{year} AndroidIDE-CN · AIDE+",
     madeWith: "数据来自 GitHub Releases"
   },
   home: {
-    badge: "Android 上的完整开发环境",
-    title: "AIDE Plus",
-    subtitle: "在手机上编写、构建、调试 Android 应用。重写的构建系统、高版本 Java 与 Kotlin、NDK/CMake、内置终端和 AI 助手，一个 APK 全部带走。",
+    badge: "手机和平板上的 Android IDE",
+    title: "AIDE+",
+    subtitle: "打开 Gradle 项目，编辑 Java、Kotlin 或 C/C++ 代码，点运行，就能在本机构建并安装 APK，不需要电脑。Python、Node.js、Go、Rust、PHP 和 Flutter 项目也能在内置的 Linux 环境里运行。",
     download: "立即下载",
-    docs: "阅读文档",
+    docs: "使用文档",
     latest: "最新版本 {version}",
+    requirement: "Android 8.0 及以上 · arm64-v8a",
+    alpha: "目前发布的都是 alpha 版本，重要项目请用 Git 或应用内的项目备份另存一份。",
     stats: {
       stars: "Star",
       forks: "Fork",
-      downloads: "累计下载",
+      downloads: "安装包下载",
       releases: "发布版本"
     },
-    highlightsTitle: "为什么选择 AIDE Plus",
+    highlightsTitle: "能做什么",
     highlights: {
-      build: {title: "重写的构建系统", desc: "aapt2 + D8，参照 AGP 重写 R 类与 DEX 合并，大项目不再内存不足。"},
-      java: {title: "高版本 Java", desc: "默认支持 Java 8/9/11 语法分析，开启 ECJ 后可编译 Java 26。"},
-      kotlin: {title: "Kotlin 自有引擎", desc: "支持 Kotlin 2.5 的补全、实时错误和跳转。"},
-      native: {title: "NDK 与 CMake", desc: "内置工具链管理器，可安装 NDK r17 到 r31（含 Beta）、CMake 与 Kotlin 编译器。"},
-      terminal: {title: "内置终端", desc: "系统 Shell 与 Linux 发行版环境，默认用 uProot 运行，可在容器中直接跑 Gradle。"},
-      ai: {title: "AI 助手", desc: "与模型讨论当前项目，读取、搜索、修改文件，修改前可看差异。"}
+      editor: {title: "编辑器", desc: "代码折叠、书签、本地历史和多语言智能缩进；符号栏、工具栏和快捷键都能自定义，几十 MB 的文件也能打开。"},
+      analysis: {title: "Java 与 Kotlin 分析", desc: "补全、实时错误、快速修复和参数提示；跳转、查找用法和重命名在两种语言之间互通。"},
+      preview: {title: "预览与设计器", desc: "布局 XML、Jetpack Compose、Markdown、HTML 和矢量图可以预览，布局还能用可视化设计器编辑。"},
+      build: {title: "本机构建", desc: "支持多模块、构建变体、Maven 依赖、KSP、ViewBinding、DataBinding 和 Compose，可生成 APK、AAR 和 JAR。"},
+      native: {title: "C/C++ 与工具链", desc: "支持 CMake 与 ndk-build；NDK r17 至 r31、CMake、SDK 构建工具和 LLVM 可在应用内下载。"},
+      debug: {title: "调试与日志", desc: "Android 9 及以上可断点调试 Java 与 Kotlin，支持条件断点、单步和计算表达式；LogCat 有页面和悬浮窗两种形式。"},
+      terminal: {title: "终端与 Linux", desc: "系统 Shell、Ubuntu、Debian 和 Arch Linux，不需要 root；也能在里面运行完整的 Gradle。"},
+      ai: {title: "AI 助手", desc: "接入自己的模型，读取、搜索和修改当前项目；修改前显示差异，写入和执行命令默认先征得同意。"},
+      plugins: {title: "插件", desc: "用 Java 或 Lua 编写。官方插件提供 Python、TypeScript、Go、Rust 等语言服务，以及 App Bundle 和应用保护等工具。"}
     },
+    shotsTitle: "界面预览",
+    shotsDesc: "点图可以放大，界面可能随版本变化。",
     stepsTitle: "三步开始",
     steps: {
-      download: {title: "下载安装", desc: "从下载页获取最新 APK，数据直接来自 GitHub。"},
+      download: {title: "下载安装", desc: "三个安装包功能相同，一般只需要标记为“推荐”的那一个。"},
       setup: {title: "完成初始设置", desc: "首次启动按向导授予权限、安装构建工具。"},
-      build: {title: "新建或导入项目", desc: "新建项目、打开本地项目或从 Git 克隆，点运行即可构建。"}
+      build: {title: "新建或打开项目", desc: "从模板新建、打开本地项目或克隆 Git 仓库，然后点运行。"}
     },
-    communityTitle: "加入社区",
-    communityDesc: "使用问题、功能建议和 Bug 反馈，欢迎来 QQ 群、频道或 GitHub Issues。"
+    communityTitle: "反馈与交流",
+    communityDesc: "问题和建议请提交到 GitHub Issues，并写明版本、设备型号、Android 版本和复现步骤；使用上的讨论可以到 Discussions、QQ 群或频道。"
+  },
+  plugins: {
+    title: "插件",
+    intro: "插件可以在应用的“首页 → 插件 → 仓库”里直接安装。这里列出公开目录中的全部插件，数据来自 AIDE-Plus-Plugins 仓库。",
+    search: "搜索插件",
+    count: "共 {n} 个插件",
+    noMatch: "没有匹配的插件",
+    official: "官方",
+    community: "社区",
+    categories: {
+      language: "语言支持",
+      preview: "预览",
+      build: "构建与保护",
+      tools: "工具"
+    },
+    more: "展开",
+    less: "收起",
+    host: "需要插件接口 {api} 及以上",
+    updated: "更新于 {date}",
+    license: "许可证 {name}",
+    download: "下载 {name}",
+    installTitle: "安装与开发",
+    install: "也可以下载 .aplug 文件，在“首页 → 插件 → 导入插件”里选择它安装。插件拥有 AIDE+ 的全部权限，请只安装可信来源的插件。",
+    develop: "插件开发文档",
+    repo: "插件仓库"
+  },
+  shots: {
+    home: "首页与最近项目",
+    templates: "从模板新建项目",
+    editor: "编辑代码与补全",
+    preview: "布局预览",
+    designer: "可视化布局设计器",
+    terminal: "内置终端",
+    plugins: "插件仓库",
+    toolchain: "工具链管理",
+    icons: "图标库",
+    tablet: "平板横屏，代码与预览分屏"
   },
   features: {
     title: "功能特性",
-    intro: "AIDE Plus 在 AIDE 的基础上重写了构建、语言支持和工具链。下面按模块列出已经实现的功能，并注明每项功能的打开位置和使用方式（按 2.3.5.8-alpha8 版本界面整理）。",
+    intro: "AIDE+ 在 AIDE 的基础上重写了构建、语言支持和工具链。下面按模块列出已经实现的功能，并注明每项功能的打开位置和使用方式（按 2.3.5.8-alpha8 版本界面整理）。",
     plannedTitle: "计划实现",
     planned: [],
     filterAll: "全部",
@@ -90,6 +137,8 @@ export default {
   docs: {
     title: "使用文档",
     toc: "目录",
+    showImages: "显示图片",
+    hideImages: "隐藏图片",
     prev: "上一篇",
     next: "下一篇",
     edit: "发现错误？到 GitHub 反馈",
@@ -109,7 +158,7 @@ export default {
     }
   },
   download: {
-    title: "下载 AIDE Plus",
+    title: "下载 AIDE+",
     subtitle: "所有安装包都来自 GitHub Releases，和仓库保持同步。",
     latest: "最新版本",
     prerelease: "预发布",
@@ -124,6 +173,7 @@ export default {
     mirrors: {
       github: "GitHub 直连"
     },
+    extras: "插件开发接口与校验文件",
     changelog: "更新内容",
     history: "历史版本",
     showMore: "展开更新说明",
@@ -148,33 +198,42 @@ export default {
     ]
   },
   about: {
-    title: "关于 AIDE Plus",
-    intro: "AIDE Plus 是由 AndroidIDE-CN 社区维护的 AIDE 增强版本，目标是让 Android 开发者在手机上也能使用现代的工具链。",
-    noticeTitle: "开源说明",
-    notice: "由于有人在违反 AGPLv3 协议的情况下使用本项目代码，并用 VMP 等手段加固 DEX 规避开源义务，项目已停止公开源代码，GitHub 仓库仅用于发布 APK。任何基于历史 AGPL 版本的衍生作品，都必须公开修改后的源代码、注明来源并保持 AGPLv3 协议。",
+    title: "关于 AIDE+",
+    intro: "AIDE+ 是在 AIDE 基础上继续开发的 Android IDE，由 AndroidIDE-CN 社区维护，直接运行在手机和平板上。",
+    noticeTitle: "关于源代码",
+    notice: "本项目曾以 AGPLv3 协议开源。后来有个人和组织未遵守协议使用代码，并用虚拟机保护（VMP）等手段加固 DEX 规避公开义务，因此源代码不再公开，GitHub 仓库只发布安装包和收集反馈。任何基于历史 AGPL 版本的衍生作品，仍须公开修改后的源代码、注明来源并保持 AGPLv3 协议。",
     membersTitle: "项目成员",
     roles: {
       founder: "项目创始人",
       collaborator: "项目合作者",
-      helper: "提供了帮助"
+      helper: "提供帮助"
     },
-    communityTitle: "社区与反馈",
+    communityTitle: "反馈与交流",
     community: {
+      issues: "问题反馈",
+      discussions: "使用讨论",
       qqGroup: "QQ 群",
-      qqChannel: "QQ 频道",
-      github: "GitHub 仓库",
-      issues: "问题反馈"
+      qqGroup2: "QQ 群（搜索群号加入）",
+      qqChannel: "QQ 频道"
+    },
+    reposTitle: "相关仓库",
+    repos: {
+      main: "安装包、更新说明与问题反馈",
+      plugins: "官方与社区插件、开发文档和示例",
+      translations: "界面翻译，欢迎补充新的语言",
+      ndk: "应用内下载的 arm64 NDK",
+      cmake: "应用内下载的 arm64 CMake",
+      sdk: "应用内下载的 arm64 SDK 构建工具",
+      llvm: "应用内下载的 arm64 LLVM",
+      tools: "应用内下载的其他 arm64 组件",
+      site: "官网与使用文档的源码"
     },
     thanksTitle: "特别感谢",
-    thanksDesc: "AIDE Plus 借鉴或集成了以下开源项目：",
+    thanksDesc: "AIDE+ 集成或参考了许多开源项目，主要有下面这些。完整的第三方许可清单见应用内的“设置 › 关于 › 第三方许可”；如果漏了你或你的项目，请联系我们补上。",
     thanks: {
-      gradle: "Gradle 版本（Android Studio 构建）",
-      androidide: "借鉴了部分代码",
-      codeassist: "借鉴了部分代码",
-      termux: "集成到软件内部",
-      aidepro: "借鉴 UI",
-      ndk: "NDK 安装器",
-      repair: "反混淆"
+      integrated: "集成",
+      plugins: "官方插件使用",
+      referenced: "借鉴或参考"
     }
   }
 }

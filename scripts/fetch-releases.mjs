@@ -40,7 +40,7 @@ function normalizeRelease(raw) {
  */
 async function main() {
     const headers = {Accept: 'application/vnd.github+json', 'User-Agent': 'plus.androidide.cn-build'}
-    const url = `https://api.github.com/repos/${OWNER}/${REPO}/releases?per_page=30`
+    const url = `https://api.github.com/repos/${OWNER}/${REPO}/releases?per_page=100`
     const token = process.env.GITHUB_TOKEN
     let res = await fetch(url, {headers: token ? {...headers, Authorization: `Bearer ${token}`} : headers})
     // 令牌无效时（例如没有该仓库权限）退回匿名请求

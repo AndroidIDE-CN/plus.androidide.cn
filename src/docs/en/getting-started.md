@@ -1,6 +1,6 @@
 # Getting started
 
-AIDE Plus is an IDE that runs on Android. You can write, build and install Android apps directly on a phone or tablet.
+AIDE+ is an IDE that runs on Android. You can write, build and install Android apps directly on a phone or tablet.
 
 ## 1. Install
 
@@ -26,6 +26,8 @@ You can run the wizard again from the home screen menu. Without storage permissi
 
 ## 3. Home screen
 
+![Home and recent projects](/shots/home.webp)
+
 The home screen has **Projects**, **Plugins** and **Share** tabs at the bottom. Creating, opening and cloning projects all live in the round button at the bottom right of the Projects tab. See [Home, plugins and sharing](/docs/home-plugins).
 
 To skip the home screen: **Settings → General → Window → Open editor on launch**. **Menu → Home** in the editor brings you back.
@@ -33,6 +35,8 @@ To skip the home screen: **Settings → General → Window → Open editor on la
 > In these docs, “Menu” is the main menu at the top right of the editor, and “Settings” is **Menu → More → Settings**. The settings home has a search box that jumps straight to any option. Menu names are given in English; the app shows them in your interface language.
 
 ## 4. Your first build
+
+![Start from a template](/shots/templates.webp) ![Editing with completion](/shots/editor.webp)
 
 1. Create an Android app project from the Projects tab.
 2. Wait for dependencies to download and code analysis to finish.

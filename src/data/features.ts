@@ -23,12 +23,15 @@ export const FEATURE_CATEGORIES: FeatureCategory[] = [
 
 /** 首页亮点：id 对应 i18n 中 home.highlights.<id>，to 为点击后跳转的文档 */
 export const HIGHLIGHTS = [
+    {id: 'editor', icon: 'edit_note', to: '/docs/editor-preview'},
+    {id: 'analysis', icon: 'code', to: '/docs/java-compiler'},
+    {id: 'preview', icon: 'preview', to: '/docs/editor-preview'},
     {id: 'build', icon: 'construction', to: '/docs/project-build'},
-    {id: 'java', icon: 'coffee', to: '/docs/java-compiler'},
-    {id: 'kotlin', icon: 'code', to: '/docs/java-compiler'},
     {id: 'native', icon: 'memory', to: '/docs/ndk-cmake'},
+    {id: 'debug', icon: 'bug_report', to: '/docs/debug-logcat'},
     {id: 'terminal', icon: 'terminal', to: '/docs/terminal'},
-    {id: 'ai', icon: 'auto_awesome', to: '/docs/terminal'}
+    {id: 'ai', icon: 'auto_awesome', to: '/docs/terminal'},
+    {id: 'plugins', icon: 'extension', to: '/docs/plugin-dev'}
 ]
 
 /** 首页“三步开始” */

@@ -26,6 +26,12 @@ const router = createRouter({
       meta: { titleKey: 'menu.docs', descKey: 'menu.siteDesc.docs' }
     },
     {
+      path: '/plugins',
+      name: 'plugins',
+      component: () => import('@/views/PluginsView.vue'),
+      meta: { titleKey: 'menu.plugins', descKey: 'menu.siteDesc.plugins' }
+    },
+    {
       path: '/download',
       name: 'download',
       component: () => import('@/views/DownloadView.vue'),

@@ -1,8 +1,10 @@
 # NDK and CMake
 
-AIDE Plus builds native code with CMake and ships an NDK / CMake toolchain manager.
+AIDE+ builds native code with CMake and ships an NDK / CMake toolchain manager.
 
 ## Installing toolchains
+
+![Toolchain manager](/shots/toolchain.webp)
 
 Open **Settings → Build & run → Native code → Toolchain manager** (also reachable from **Settings → About → Native and Kotlin toolchains**), pick a version and tap **Download and install**:
 

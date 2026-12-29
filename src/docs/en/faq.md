@@ -28,4 +28,4 @@ Newer releases rewrote R class generation and DEX merging after AGP, which fixes
 - QQ groups 487145957 and 1002980489
 - [QQ channel](https://pd.qq.com/s/auq589py2)
 
-Include your AIDE Plus version, device model, Android version and steps to reproduce.
+Include your AIDE+ version, device model, Android version and steps to reproduce.

@@ -1,19 +1,20 @@
 <script setup lang="ts">
 import {computed, ref, watch} from "vue"
-import {RouterView, useRoute, useRouter} from "vue-router"
+import {RouterLink, RouterView, useRoute, useRouter} from "vue-router"
 import {useI18n} from "vue-i18n"
 import {useDisplay} from "vuetify"
 import {changeLanguage} from "@/lang/i18n"
 import {applyThemeMode, MONO, savedThemeMode, themeColor} from "@/plugins/vuetify"
 import type {ThemeMode} from "@/plugins/vuetify"
 import ColorPicker from "@/components/ColorPicker.vue"
-import {LOGO_URL, REPO_URL, SITE_URL} from "@/config"
+import {LOGO_URL, REPO_URL, TOTALS_URL} from "@/config"
 
-/** 侧边栏导航项 */
+/** 导航项：宽屏在顶栏，窄屏在抽屉 */
 const NAV_ITEMS = [
   {path: '/', icon: 'home', titleKey: 'menu.home'},
   {path: '/feature', icon: 'featured_play_list', titleKey: 'menu.feature'},
   {path: '/docs', icon: 'menu_book', titleKey: 'menu.docs'},
+  {path: '/plugins', icon: 'extension', titleKey: 'menu.plugins'},
   {path: '/download', icon: 'file_download', titleKey: 'menu.download'},
   {path: '/about', icon: 'info', titleKey: 'menu.about'}
 ]
@@ -30,8 +31,8 @@ const router = useRouter()
 const {t, locale} = useI18n()
 const {mdAndUp} = useDisplay()
 
-/** 窄屏下抽屉是否打开；宽屏时抽屉常驻 */
-const drawer = ref(mdAndUp.value)
+/** 窄屏下抽屉是否打开 */
+const drawer = ref(false)
 const themeMode = ref<ThemeMode>(savedThemeMode())
 const year = new Date().getFullYear()
 
@@ -49,12 +50,12 @@ function isActive(path: string): boolean {
 }
 
 /**
- * 点击导航项：跳转并在窄屏收起抽屉。
+ * 点击抽屉里的导航项：跳转并收起抽屉。
  * @param path 目标路径
  */
 function navigate(path: string) {
   router.push(path).catch(() => {})
-  if (!mdAndUp.value) drawer.value = false
+  drawer.value = false
 }
 
 /**
@@ -66,22 +67,29 @@ function setThemeMode(mode: ThemeMode) {
   applyThemeMode(mode)
 }
 
-// 网页标题跟随路由；跨过断点时自动展开或收起抽屉
-watch(title, v => document.title = `${v} - AIDE Plus`, {immediate: true})
+// 网页标题跟随路由；变宽后收起抽屉
+watch(title, v => document.title = route.path === '/' ? `AIDE+ - ${t('home.badge')}` : `${v} - AIDE+`, {immediate: true})
 watch(() => route.meta.descKey, key => {
   const desc = document.querySelector<HTMLMetaElement>('meta[name="description"]')
   if (desc && key) desc.content = t(key as string)
 }, {immediate: true})
-watch(mdAndUp, v => drawer.value = v)
+watch(mdAndUp, () => drawer.value = false)
 </script>
 
 <template>
   <v-app>
     <v-app-bar :color="barColor" elevation="2" density="comfortable">
-      <template #prepend>
-        <v-app-bar-nav-icon :aria-label="$t('menu.navigation')" @click="drawer = !drawer"></v-app-bar-nav-icon>
-      </template>
-      <v-app-bar-title>{{ title }}</v-app-bar-title>
+      <v-app-bar-nav-icon v-if="!mdAndUp" :aria-label="$t('menu.navigation')" @click="drawer = !drawer"></v-app-bar-nav-icon>
+      <RouterLink class="bar-brand" to="/">
+        <img :src="LOGO_URL" alt="" width="32" height="32">
+        <span>AIDE+</span>
+      </RouterLink>
+      <nav v-if="mdAndUp" class="bar-nav">
+        <RouterLink v-for="item in NAV_ITEMS" :key="item.path" :to="item.path"
+                    :class="['bar-link', {active: isActive(item.path)}]"
+                    :aria-current="isActive(item.path) ? 'page' : undefined">{{ $t(item.titleKey) }}</RouterLink>
+      </nav>
+      <v-spacer></v-spacer>
 
       <template #append>
         <v-menu>
@@ -116,21 +124,11 @@ watch(mdAndUp, v => drawer.value = v)
       </template>
     </v-app-bar>
 
-    <v-navigation-drawer v-model="drawer" :permanent="mdAndUp" :temporary="!mdAndUp" width="256">
-      <div class="drawer-brand">
-        <img :src="LOGO_URL" alt="" width="40" height="40">
-        <div>
-          <div class="drawer-brand-name">AIDE Plus</div>
-          <div class="drawer-brand-sub">plus.androidide.cn</div>
-        </div>
-      </div>
-      <v-divider></v-divider>
+    <v-navigation-drawer v-if="!mdAndUp" v-model="drawer" temporary width="256">
       <v-list nav color="primary">
         <v-list-item v-for="item in NAV_ITEMS" :key="item.path" :prepend-icon="item.icon"
                      :title="$t(item.titleKey)" :active="isActive(item.path)" @click="navigate(item.path)">
         </v-list-item>
-        <v-list-item prepend-icon="open_in_new" :title="$t('menu.mainSite')" :href="SITE_URL"
-                     target="_blank" rel="noopener"></v-list-item>
       </v-list>
     </v-navigation-drawer>
 
@@ -141,7 +139,8 @@ watch(mdAndUp, v => drawer.value = v)
       <footer class="site-footer">
         <span>{{ $t('footer.copyright', {year}) }}</span>
         <span>{{ $t('footer.madeWith') }}</span>
-        <a :href="SITE_URL" target="_blank" rel="noopener">{{ $t('menu.mainSite') }} · aide.eu.org</a>
+        <a :href="REPO_URL" target="_blank" rel="noopener">GitHub</a>
+        <a :href="TOTALS_URL" target="_blank" rel="noopener">{{ $t('menu.totals') }}</a>
       </footer>
     </v-main>
   </v-app>

@@ -1,5 +1,7 @@
 import axios from 'axios'
 import {RELEASE_CACHE_TTL, REPO_NAME, REPO_OWNER} from '@/config'
+import {loadSnapshot} from './snapshot'
+import type {Snapshot} from './snapshot'
 
 /** 发布附件（APK 等） */
 export interface ReleaseAsset {
@@ -87,21 +89,6 @@ function readCache(): ReleaseResult | null {
 }
 
 /**
- * 加载构建时由 GitHub Actions 生成的 releases.json 快照。
- * API 被限流（未登录每小时 60 次）或网络不通时使用。
- * @returns 快照结果，加载失败时返回 null
- */
-async function loadSnapshot(): Promise<ReleaseResult | null> {
-    try {
-        const res = await axios.get(`${import.meta.env.BASE_URL}releases.json`, {timeout: 10000})
-        if (!Array.isArray(res.data?.releases)) return null
-        return {releases: res.data.releases, fetchedAt: res.data.fetchedAt, source: 'snapshot'}
-    } catch {
-        return null
-    }
-}
-
-/**
  * 获取发布列表：优先会话缓存，其次实时请求 GitHub API，失败时回退到构建快照。
  * @param force 为 true 时跳过会话缓存
  * @returns 发布列表及其来源
@@ -114,7 +101,7 @@ export async function fetchReleases(force = false): Promise<ReleaseResult> {
     }
     try {
         const res = await axios.get(`${API}/releases`, {
-            params: {per_page: 30},
+            params: {per_page: 100},
             headers: {Accept: 'application/vnd.github+json'},
             timeout: 10000
         })
@@ -130,8 +117,8 @@ export async function fetchReleases(force = false): Promise<ReleaseResult> {
         }
         return result
     } catch (e) {
-        const snapshot = await loadSnapshot()
-        if (snapshot) return snapshot
+        const snapshot = await loadSnapshot<Snapshot & { releases: Release[] }>('releases.json')
+        if (Array.isArray(snapshot?.releases)) return {...snapshot, source: 'snapshot'}
         throw e
     }
 }
@@ -154,10 +141,10 @@ export async function fetchRepoStats(): Promise<RepoStats | null> {
 }
 
 /**
- * 统计全部发布附件的累计下载次数。
+ * 统计全部安装包的累计下载次数，不含插件 API 的 jar 与校验文件。
  * @param releases 发布列表
  * @returns 总下载次数
  */
 export function totalDownloads(releases: Release[]): number {
-    return releases.reduce((sum, r) => sum + r.assets.reduce((s, a) => s + a.downloadCount, 0), 0)
+    return releases.reduce((sum, r) => sum + r.assets.reduce((s, a) => s + (a.name.endsWith('.apk') ? a.downloadCount : 0), 0), 0)
 }

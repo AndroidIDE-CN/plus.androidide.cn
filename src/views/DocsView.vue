@@ -5,6 +5,9 @@ import {useI18n} from "vue-i18n"
 import {DOCS, loadDoc} from "@/docs"
 import {REPO_URL} from "@/config"
 import {renderMarkdown} from "@/utils/format"
+import {shotUrl} from "@/data/shots"
+import ImageViewer from "@/components/ImageViewer.vue"
+import type {ViewerImage} from "@/components/ImageViewer.vue"
 
 interface TocItem {
   id: string
@@ -21,6 +24,12 @@ const toc = ref<TocItem[]>([])
 const loading = ref(true)
 const notFound = ref(false)
 const content = ref<HTMLElement | null>(null)
+/** 当前文档是否带截图，没有时不显示开关 */
+const hasImages = ref(false)
+/** 图片模式：默认显示截图，选择会记住 */
+const showImages = ref(localStorage.getItem('docsImages') !== 'off')
+/** 正在放大查看的截图 */
+const viewing = ref<ViewerImage | null>(null)
 
 /** 当前文档 id，未指定时显示第一篇 */
 const currentId = computed(() => (route.params.id as string) || DOCS[0].id)
@@ -46,6 +55,45 @@ function buildToc(raw: string): { html: string, toc: TocItem[] } {
 }
 
 /**
+ * 把正文里的 ![标题](/shots/<id>.webp) 换成带标题、可点开放大的截图。
+ * 隐藏时靠样式去掉，懒加载的图片此时不会下载。
+ * @param raw 已过滤的 HTML
+ * @returns 处理后的 HTML 与是否含有截图
+ */
+function buildShots(raw: string): { html: string, found: boolean } {
+  const tpl = document.createElement('template')
+  tpl.innerHTML = raw
+  const images = tpl.content.querySelectorAll<HTMLImageElement>('img[src^="/shots/"]')
+  images.forEach(img => {
+    const id = img.getAttribute('src')!.replace(/^\/shots\/|\.webp$/g, '')
+    const wide = id === 'tablet'
+    const title = img.alt
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.className = wide ? 'shot wide' : 'shot'
+    button.dataset.shot = id
+    img.setAttribute('loading', 'lazy')
+    img.setAttribute('width', wide ? '1920' : '720')
+    img.setAttribute('height', wide ? '1200' : '1600')
+    img.setAttribute('src', shotUrl(id))
+    const caption = document.createElement('span')
+    caption.textContent = title
+    img.parentElement?.classList.add('doc-shots')
+    img.replaceWith(button)
+    button.append(img, caption)
+  })
+  return {html: tpl.innerHTML, found: images.length > 0}
+}
+
+/**
+ * 切换图片模式并记住选择。
+ */
+function toggleImages() {
+  showImages.value = !showImages.value
+  localStorage.setItem('docsImages', showImages.value ? 'on' : 'off')
+}
+
+/**
  * 加载并渲染当前文档。
  */
 async function load() {
@@ -58,7 +106,9 @@ async function load() {
     toc.value = []
   } else {
     const result = buildToc(renderMarkdown(md))
-    html.value = result.html
+    const shots = buildShots(result.html)
+    html.value = shots.html
+    hasImages.value = shots.found
     toc.value = result.toc
   }
   loading.value = false
@@ -83,10 +133,15 @@ function scrollTo(id: string) {
 }
 
 /**
- * 拦截文档正文中的站内链接，改用前端路由跳转，避免整页刷新。
+ * 点截图时放大；站内链接改用前端路由跳转，避免整页刷新。
  * @param event 点击事件
  */
 function onContentClick(event: MouseEvent) {
+  const shot = (event.target as HTMLElement).closest<HTMLElement>('[data-shot]')
+  if (shot) {
+    viewing.value = {src: shotUrl(shot.dataset.shot!), title: shot.textContent || ''}
+    return
+  }
   const link = (event.target as HTMLElement).closest('a')
   const href = link?.getAttribute('href')
   if (href && href.startsWith('/') && !href.startsWith('//')) {
@@ -95,7 +150,7 @@ function onContentClick(event: MouseEvent) {
   }
 }
 
-watch(currentId, load, {immediate: true})
+watch([currentId, locale], load, {immediate: true})
 </script>
 
 <template>
@@ -116,7 +171,12 @@ watch(currentId, load, {immediate: true})
     <v-card class="docs-content" elevation="1">
       <v-progress-linear v-if="loading" indeterminate color="primary"></v-progress-linear>
       <p v-else-if="notFound" class="empty-state">{{ $t('docs.notFound') }}</p>
-      <div v-else ref="content" class="markdown-body" v-html="html" @click="onContentClick"></div>
+      <v-btn v-if="!loading && !notFound && hasImages" class="docs-images" variant="text" size="small" color="primary"
+             :aria-label="$t(showImages ? 'docs.hideImages' : 'docs.showImages')" @click="toggleImages">
+        <v-icon :icon="showImages ? 'hide_image' : 'image'" size="20"></v-icon>
+        <span>{{ $t(showImages ? 'docs.hideImages' : 'docs.showImages') }}</span>
+      </v-btn>
+      <div v-if="!loading && !notFound" ref="content" :class="['markdown-body', {'no-shots': !showImages}]" v-html="html" @click="onContentClick"></div>
 
       <nav class="docs-pager" v-if="!loading && !notFound">
         <v-btn v-if="prev" variant="outlined" prepend-icon="arrow_back" @click="open(prev.id)">
@@ -131,6 +191,8 @@ watch(currentId, load, {immediate: true})
         <a :href="`${REPO_URL}/issues`" target="_blank" rel="noopener">{{ $t('docs.edit') }}</a>
       </p>
     </v-card>
+
+    <ImageViewer :image="viewing" @close="viewing = null"/>
 
     <aside class="docs-toc" v-if="toc.length">
       <div class="docs-toc-title">{{ $t('docs.toc') }}</div>

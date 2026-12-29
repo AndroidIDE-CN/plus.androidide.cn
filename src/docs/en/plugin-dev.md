@@ -1,6 +1,6 @@
 # Plugin development and repository
 
-AIDE Plus can import third-party plugins (`.aplug` packages). They can add file and editor previews, Markdown syntax and styles, decompiler engines, language servers, project templates, build steps, editor actions and AI/MCP tools. The current host API is **33**. Set `minHostApi` to the API level needed by the features you use; it must not exceed the host API. There are three kinds:
+AIDE+ can import third-party plugins (`.aplug` packages). They can add file and editor previews, Markdown syntax and styles, decompiler engines, language servers, project templates, build steps, editor actions and AI/MCP tools. The current host API is **33**. Set `minHostApi` to the API level needed by the features you use; it must not exceed the host API. There are three kinds:
 
 | Kind | Good for | Needs compiling | Host API |
 |---|---|---|---|
@@ -12,11 +12,13 @@ Use Lua for a quick preview or style. Use Java when you need commonmark syntax e
 
 ## Installing and managing
 
-- Import: **Home → Plugins → Import plugin**, then pick the `.aplug` file. AIDE Plus shows the plugin details and the file's SHA-256 before you confirm.
+![Plugin repository](/shots/plugins.webp)
+
+- Import: **Home → Plugins → Import plugin**, then pick the `.aplug` file. AIDE+ shows the plugin details and the file's SHA-256 before you confirm.
 - Manage: the Plugins page has **Local** and **Repository** tabs. Tap an installed plugin under Local to open its details: disable or uninstall it, read its log, and see what it provides (every item it registered).
 - Upgrade: import a package with the same `id`. The dialog shows the version change, and the old version is disabled before it is replaced.
 
-> Plugins run in a separate process by default with all of AIDE Plus's permissions, so they can read and change your projects and files. Only install plugins from sources you trust. A conflicting registration ID skips only that item and logs a warning; a plugin that crashes while loading is disabled automatically.
+> Plugins run in a separate process by default with all of AIDE+'s permissions, so they can read and change your projects and files. Only install plugins from sources you trust. A conflicting registration ID skips only that item and logs a warning; a plugin that crashes while loading is disabled automatically.
 
 ## Publishing to the repository
 
@@ -61,7 +63,7 @@ An `.aplug` file is a zip with these files at its root:
 | `descriptions` | Optional descriptions by language tag, such as `zh-CN`, `de`, `pt`. When the UI language is missing, the plugin page offers to translate |
 | `entry` | Java entry class. It implements `io.github.greglee.aide.plugin.AidePlugin` and has a no-argument constructor |
 | `lua` | Lua entry script. With it, `entry` and `classes.dex` are not needed |
-| `minHostApi` | Required host API version. AIDE Plus currently provides 33. Set the level required by your features: 2 is enough for a simple Lua preview plugin, Java plugins with `entry` need at least 16, and packages with only `classes.jar` need at least 30 |
+| `minHostApi` | Required host API version. AIDE+ currently provides 33. Set the level required by your features: 2 is enough for a simple Lua preview plugin, Java plugins with `entry` need at least 16, and packages with only `classes.jar` need at least 30 |
 
 ## Lua plugins
 
@@ -92,7 +94,7 @@ An `.aplug` file is a zip with these files at its root:
 | `aide.locale` | UI language tag, such as `zh-CN` |
 | `aide.dataDir` | The plugin's own data folder, deleted on uninstall |
 | `aide.context` | Application Context (a luajava object) |
-| `aide.log(...)` | Writes to the log shown on the plugin details page and in the AIDE Plus log |
+| `aide.log(...)` | Writes to the log shown on the plugin details page and in the AIDE+ log |
 | `aide.toast(text)` | Shows a short toast on the main thread |
 | `aide.markdown{ id, css, js }` | Adds styles and page scripts to the Markdown preview |
 | `aide.filePreview{ id, extensions, render, priority, previewText }` | Registers a file preview |
@@ -214,7 +216,7 @@ If you only need HTML output, Java plugins can use the same HTML previews as Lua
 
 ### Building and packaging
 
-1. Compile with `javac --release 11`. Put `android.jar`, the AIDE Plus plugin API classes and commonmark 0.24.0 on the classpath. They are compile-time only; AIDE Plus provides them at runtime.
+1. Compile with `javac --release 11`. Put `android.jar`, the AIDE+ plugin API classes and commonmark 0.24.0 on the classpath. They are compile-time only; AIDE+ provides them at runtime.
 2. Build the dex with d8 at min API 26, again with the host classes only on the classpath:
 
    ```bash
@@ -226,7 +228,7 @@ If you only need HTML output, Java plugins can use the same HTML previews as Lua
 
 Alternatively, skip d8: package ordinary class files into `classes.jar` with `jar`, then zip it with the manifest. The app compiles it during import (since host API 30).
 
-> Don't put AIDE Plus or commonmark classes into `classes.dex`. They would clash with the host.
+> Don't put AIDE+ or commonmark classes into `classes.dex`. They would clash with the host.
 
 The official sample adds `==highlight==` syntax to the Markdown preview. It registers a `MarkdownExtension` in `onLoad`, parses `==` with a commonmark custom delimiter, renders it as `<mark>`, and adds light and dark styles in `contribute`.
 

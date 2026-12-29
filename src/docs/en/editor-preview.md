@@ -4,6 +4,8 @@
 
 ## Editing aids
 
+![Editing with completion](/shots/editor.webp)
+
 Each of these has its own switch in **Settings → Editor**:
 
 | Setting | What it does |
@@ -39,6 +41,8 @@ Long-press code for: translate, fix, **Fix (Kotlin)**, go to, **comment preview*
 
 ## Previews
 
+![Layout preview](/shots/preview.webp)
+
 ### Compose preview
 
 1. Open a Kotlin file with `@Preview` functions.
@@ -71,6 +75,8 @@ Tap a non-code file in the file browser to preview it:
 Turn off previews you don’t need under **Home → Plugins**. Less common previews and decompilers are optional plugins under **Repository**, reducing the app size. When an image's actual format differs from its extension, fix the extension or convert the file in one tap.
 
 ## Layouts and manifest
+
+![Visual layout designer](/shots/designer.webp) ![Tablet: code and preview side by side](/shots/tablet.webp)
 
 - With a layout XML open, **Menu → Designer** opens the visual layout designer.
 - **Menu → Manifest editor** opens the manifest editor.

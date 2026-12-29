@@ -7,7 +7,7 @@ export default {
     items: [
       {
         t: 'Material home screen with Projects / Plugins / Share tabs at the bottom',
-        where: 'Launch AIDE Plus; from the editor: Menu → Home',
+        where: 'Launch AIDE+; from the editor: Menu → Home',
         how: 'To skip the home screen: Settings → General → Window → Open editor on launch'
       },
       {
@@ -32,7 +32,7 @@ export default {
       {
         t: 'Third-party plugins (.aplug, Java or Lua) with one-tap translation of their descriptions',
         where: 'Home → Plugins → Import plugin',
-        how: 'Plugins run with all AIDE Plus permissions, so only install trusted ones; uninstall from the detail page. To write one, see Docs → Plugin development'
+        how: 'Plugins run with all AIDE+ permissions, so only install trusted ones; uninstall from the detail page. To write one, see Docs → Plugin development'
       },
       {
         t: 'Share page: featured and GitHub-discovered projects, imported in one tap',
@@ -52,7 +52,7 @@ export default {
       {t: 'Rewritten build service: aapt2 instead of aapt, D8 instead of dx, with D8 obfuscation'},
       {t: 'R class generation and DEX grouping rewritten after AGP, so large projects no longer run out of memory'},
       {t: 'ViewBinding, DataBinding, annotation processors, core library desugaring, androidResources and full BuildConfig'},
-      {t: 'Updated manifest merger, APK resource alignment, v1 to v3 signatures'},
+      {t: 'Updated manifest merger, APK resource alignment, v1 to v4 signatures'},
       {
         t: 'Separate Build page with per-module steps, progress, output and failure history; stop and copy supported',
         where: 'Shown when you run; also opens from the error list'
@@ -111,7 +111,7 @@ export default {
     title: 'Kotlin',
     items: [
       {
-        t: 'Completion, live errors, import fixes and navigation from the AIDE Plus engine (Kotlin 2.5 support)',
+        t: 'Completion, live errors, import fixes and navigation from the AIDE+ engine (Kotlin 2.5 support)',
         where: 'Settings → Code & compiler → Completion → Kotlin semantic completion; Error checking → Kotlin live errors'
       },
       {
@@ -307,7 +307,7 @@ export default {
     title: 'Terminal and environments',
     items: [
       {
-        t: 'Built-in terminal: full-width tabs, selection handles, 8 color schemes, extra keys, search and ~/.termux',
+        t: 'Built-in terminal: full-width tabs, selection handles, 7 built-in color schemes, extra keys, search and ~/.termux',
         where: 'Menu → Tools → Show terminal; or long-press a folder → Open in terminal',
         how: '“More” can interrupt tasks, export text, show session diagnostics and a link list'
       },
@@ -404,7 +404,7 @@ export default {
         how: 'Turn off “Check for updates on launch” if you prefer'
       },
       {
-        t: 'Larger memory for AIDE Plus (Android 11+)',
+        t: 'Larger memory for AIDE+ (Android 11+)',
         where: 'Settings → Diagnostics & lab'
       }
     ]

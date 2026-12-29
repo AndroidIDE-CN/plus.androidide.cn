@@ -12,7 +12,7 @@ It appears when you press Run and can be opened from the error list after a fail
 
 ## Logcat
 
-AIDE Plus has two Logcat views that share the same source, filters, pause state and history:
+AIDE+ has two Logcat views that share the same source, filters, pause state and history:
 
 - **Logs page**: **Menu → More → View → Logs**
 - **Floating Logcat**: **Menu → More → View → Floating Logcat**, or “Open in floating window” from the logs page menu. Drag the title bar to move it and the bottom-right corner to resize; collapse it into a bubble, tap to expand, long-press to close.
@@ -23,7 +23,7 @@ The default source is “Automatic”, trying su → Shizuku → ADRT:
 | --- | --- |
 | su | Needs root and reads all logs |
 | Shizuku | Reads logs through Shizuku |
-| ADRT | Reads logs from debug apps run from AIDE Plus, no root needed |
+| ADRT | Reads logs from debug apps run from AIDE+, no root needed |
 
 - Filters cover minimum level, tag, process, “only this project’s app” and rules. One rule per line, e.g. `tag:MyApp level:W,E`; prefix with `-` to exclude. Search also accepts `tag:`, `package:mine`, `level:` and `is:crash`.
 - Logcat follows new entries when at the end and stays put when you scroll up. Reopening it fills in logs from while it was closed, and long-press copies a log entry.
@@ -45,4 +45,4 @@ On Android 9 or later you can debug any debuggable variant, in Java and Kotlin. 
 
 ## Cached logs
 
-AIDE Plus’s own logs are under **Menu → Tools → Manage cached logs** or **Settings → About → Manage cached logs**, where you can view, share or delete them, or share them all when reporting a problem.
+AIDE+’s own logs are under **Menu → Tools → Manage cached logs** or **Settings → About → Manage cached logs**, where you can view, share or delete them, or share them all when reporting a problem.
