@@ -2,7 +2,7 @@
 import {computed, ref, watch} from "vue"
 import {RouterLink, RouterView, useRoute, useRouter} from "vue-router"
 import {useI18n} from "vue-i18n"
-import {useDisplay} from "vuetify"
+import {useDisplay, useTheme} from "vuetify"
 import {changeLanguage, LANGUAGE_NAMES, LANGUAGES} from "@/lang/i18n"
 import {showImages, toggleImages} from "@/utils/images"
 import {applyThemeMode, MONO, savedThemeMode, themeColor} from "@/plugins/vuetify"
@@ -31,6 +31,7 @@ const route = useRoute()
 const router = useRouter()
 const {t, locale} = useI18n()
 const {mdAndUp} = useDisplay()
+const theme = useTheme()
 
 /** 窄屏下抽屉是否打开 */
 const drawer = ref(false)
@@ -43,8 +44,8 @@ const imagesLabel = computed(() => t(showImages.value ? 'docs.hideImages' : 'doc
 const imagesIcon = computed(() => showImages.value ? 'hide_image' : 'image')
 
 const title = computed(() => t((route.meta.titleKey as string) || 'menu.home'))
-/** 黑白配色时顶栏用白底（深色模式下为深灰），否则用主题色 */
-const barColor = computed(() => themeColor.value === MONO ? 'surface' : 'primary')
+/** 浅色模式下顶栏用主题色；黑白配色和深色模式下用卡片底色，深色背景上不铺大片亮色 */
+const barColor = computed(() => themeColor.value === MONO || theme.global.current.value.dark ? 'surface' : themeColor.value)
 const themeIcon = computed(() => THEME_MODES.find(m => m.mode === themeMode.value)?.icon ?? 'brightness_auto')
 
 /**

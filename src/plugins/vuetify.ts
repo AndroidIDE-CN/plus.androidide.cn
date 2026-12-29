@@ -16,18 +16,48 @@ const media = window.matchMedia('(prefers-color-scheme: dark)')
 /** 黑白配色的标识，也是默认主题色 */
 export const MONO = 'mono'
 
-/** 当前主题色（HEX 或 MONO），顶栏、首页横幅据此决定用主题色还是白底 */
+/** 当前主题色（HEX 或 MONO），浅色模式的顶栏直接用它 */
 export const themeColor = ref(CUSTOM_THEME_COLOR)
 
 /**
- * 求某个明暗主题下实际使用的主色：黑白配色在浅色下为近黑色，深色下为近白色。
+ * 相对亮度（WCAG），0 为黑、1 为白。
+ * @param rgb 0 到 255 的三个分量
+ */
+function luminance(rgb: number[]): number {
+    const [r, g, b] = rgb.map(v => {
+        const c = v / 255
+        return c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4
+    })
+    return .2126 * r + .7152 * g + .0722 * b
+}
+
+/**
+ * 把颜色逐步调深（浅色主题）或调浅（深色主题），直到在卡片底色上看得清（对比度至少 4.5）。
+ * @param color HEX 颜色
+ * @param dark 是否深色主题
+ */
+function readable(color: string, dark: boolean): string {
+    const base = [1, 3, 5].map(i => parseInt(color.slice(i, i + 2), 16))
+    const target = dark ? 255 : 0
+    const surface = dark ? luminance([30, 30, 30]) : 1
+    let rgb = base
+    for (let step = 1; step <= 20; step++) {
+        const own = luminance(rgb)
+        if ((Math.max(own, surface) + .05) / (Math.min(own, surface) + .05) >= 4.5) break
+        rgb = base.map(v => Math.round(v + (target - v) * step / 20))
+    }
+    return '#' + rgb.map(v => v.toString(16).padStart(2, '0')).join('')
+}
+
+/**
+ * 求某个明暗主题下实际使用的主色：黑白配色在浅色下为近黑色，深色下为近白色；其他颜色保证文字看得清。
  * @param color HEX 颜色或 MONO
  * @param dark 是否深色主题
  * @returns HEX 颜色
  */
 function primaryOf(color: string, dark: boolean): string {
     if (color === MONO) return dark ? '#EEEEEE' : '#212121'
-    return color
+    return /^#[\da-f]{6}$/i.test(color) ? readable(color, dark) : color
 }
 
 /**

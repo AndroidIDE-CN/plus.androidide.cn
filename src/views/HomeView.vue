@@ -19,7 +19,7 @@ const viewing = ref<ViewerImage | null>(null)
 const releaseCount = ref<number | null>(null)
 /** 统计是否还在加载：先显示占位，数字到了直接换上，下面的内容不会被顶下去 */
 const pending = ref(true)
-/** 黑白配色时横幅用白底、深色按钮；选了主题色时横幅用主题色、白色按钮 */
+/** 横幅始终用卡片底色；选了主题色时底色带一点色调，黑白配色时不带 */
 const mono = computed(() => themeColor.value === MONO)
 
 /**
@@ -40,16 +40,16 @@ onMounted(loadStats)
 </script>
 
 <template>
-  <v-sheet :class="['hero', {mono}]" :color="mono ? 'surface' : 'primary'" rounded elevation="1">
+  <v-sheet :class="['hero', {mono}]" color="surface" rounded elevation="1">
     <div class="hero-text">
       <div class="hero-badge">{{ $t('home.badge') }}</div>
       <h1 class="hero-title">{{ $t('home.title') }}</h1>
       <p class="hero-subtitle">{{ $t('home.subtitle') }}</p>
       <div class="hero-actions">
-        <v-btn :color="mono ? 'primary' : 'white'" :class="{'text-primary': !mono}" size="large" prepend-icon="file_download" to="/download">
+        <v-btn color="primary" size="large" prepend-icon="file_download" to="/download">
           {{ $t('home.download') }}
         </v-btn>
-        <v-btn variant="outlined" :color="mono ? undefined : 'white'" size="large" prepend-icon="menu_book" to="/docs">
+        <v-btn variant="outlined" color="primary" size="large" prepend-icon="menu_book" to="/docs">
           {{ $t('home.docs') }}
         </v-btn>
       </div>

@@ -170,6 +170,20 @@ input:focus-visible,
   overflow: hidden;
 }
 
+.hero:not(.mono) {
+  background: color-mix(in srgb, rgb(var(--v-theme-primary)) 7%, rgb(var(--v-theme-surface))) !important;
+}
+
+.hero:not(.mono) .hero-badge {
+  color: rgb(var(--v-theme-primary));
+}
+
+/* 截图是浅色界面，深色模式下压暗一点，不刺眼 */
+.v-theme--dark .hero-shots img,
+.v-theme--dark .shot img {
+  filter: brightness(.85);
+}
+
 .hero-badge {
   font-size: .875rem;
   font-weight: 500;
