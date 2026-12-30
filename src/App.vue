@@ -95,6 +95,7 @@ watch(mdAndUp, () => drawer.value = false)
         <RouterLink v-for="item in NAV_ITEMS" :key="item.path" :to="item.path"
                     :class="['bar-link', {active: isActive(item.path)}]"
                     :aria-current="isActive(item.path) ? 'page' : undefined">{{ $t(item.titleKey) }}</RouterLink>
+        <a class="bar-link" :href="TOTALS_URL" target="_blank" rel="noopener">{{ $t('menu.totals') }}</a>
       </nav>
       <v-spacer></v-spacer>
 
@@ -136,6 +137,7 @@ watch(mdAndUp, () => drawer.value = false)
         <v-list-item v-for="item in NAV_ITEMS" :key="item.path" :prepend-icon="item.icon"
                      :title="$t(item.titleKey)" :active="isActive(item.path)" @click="navigate(item.path)">
         </v-list-item>
+        <v-list-item prepend-icon="bar_chart" :title="$t('menu.totals')" :href="TOTALS_URL" target="_blank" rel="noopener"></v-list-item>
         <v-divider class="my-2"></v-divider>
         <v-list-item :prepend-icon="imagesIcon" :title="imagesLabel" @click="toggleImages"></v-list-item>
       </v-list>

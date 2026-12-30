@@ -8,6 +8,9 @@ const FOLDER = '/b0dpj2ceb';
 const LIST_TTL = 300;
 // 下载地址约 30 分钟后失效
 const LINK_TTL = 600;
+// 警告只进日志：输出到页面会让后面的跳转头发不出去，点了就不下载
+ini_set('display_errors', '0');
+ini_set('log_errors', '1');
 
 /** 请求一个地址；$post 不为空时用 POST。返回 [状态码, 内容, 跳转地址]，不自动跟随跳转。 */
 function request(string $url, string $referer = '', array $post = []): array {
@@ -43,8 +46,9 @@ function param(string $name, string $page): string {
 
 /** 读取缓存，过期或没有时调用 $load；加载失败但有旧缓存且 $stale 为真时用旧的。 */
 function cached(string $key, int $ttl, bool $stale, callable $load) {
-    $file = sys_get_temp_dir() . '/aide-lanzou-' . md5($key) . '.json';
-    $old = is_file($file) ? json_decode((string) file_get_contents($file), true) : null;
+    // 带上运行方式：在命令行里用 root 试跑过一次，留下的文件网站进程读不了也改不了
+    $file = sys_get_temp_dir() . '/aide-lanzou-' . PHP_SAPI . '-' . md5($key) . '.json';
+    $old = is_readable($file) ? json_decode((string) @file_get_contents($file), true) : null;
     if ($old !== null && time() - filemtime($file) < $ttl) return $old;
     try {
         $value = $load();

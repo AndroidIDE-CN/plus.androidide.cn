@@ -8,7 +8,7 @@ export default {
     plugins: 'Plugins',
     download: 'Download',
     about: 'Info',
-    totals: 'Nutzungsstatistik',
+    totals: 'Statistik',
     navigation: 'Navigation ein- oder ausblenden',
     siteDesc: {
       home: 'Offizielle Website von AIDE+: Android-Apps auf Smartphone und Tablet schreiben, bauen und debuggen.',
