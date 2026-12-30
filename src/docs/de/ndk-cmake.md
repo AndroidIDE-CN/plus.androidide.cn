@@ -6,7 +6,7 @@ AIDE+ baut nativen Code mit CMake und bringt eine Verwaltung für NDK und CMake 
 
 ![Werkzeugketten](/shots/toolchain.webp)
 
-Öffne **Einstellungen → Build und Ausführung → Unterstützung für nativen Code → Werkzeugketten** (auch über **Einstellungen → Info → Native und Kotlin-Toolchains**), wähle eine Version und tippe auf **Herunterladen und installieren**:
+Öffne **Einstellungen → Terminal und nativer Code → Unterstützung für nativen Code → Werkzeugketten** (auch über **Einstellungen → Info → Native und Kotlin-Toolchains**), wähle eine Version und tippe auf **Herunterladen und installieren**:
 
 | Werkzeug | Versionen |
 | --- | --- |

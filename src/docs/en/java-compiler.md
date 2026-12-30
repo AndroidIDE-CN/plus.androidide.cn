@@ -4,29 +4,32 @@
 
 ![Editing with completion](/shots/editor.webp)
 
-The default analyzer already understands part of the Java 8, 9 and 11 syntax, so everyday code needs no extra setup.
+AIDE+ ships two Java compilers. Both check syntax against the module’s `sourceCompatibility`:
 
-For newer Java, enable **ECJ** (the Eclipse Java compiler):
+| Compiler | Syntax | Notes |
+| --- | --- | --- |
+| **ECJ** (Eclipse Java compiler) | Java 8 to 26 | The default; covers records, sealed classes, pattern matching and `import module java.base` |
+| AIDE’s built-in compiler | Java 8 to 22 | Used when ECJ is off; `module-info`, `import module` and intersection casts are not supported and suggest ECJ instead |
 
-1. Open **Settings → Code & compiler → Compiler** and turn on **Enable Eclipse Compiler for Java [ecj]**.
-2. Restart AIDE+. You can now compile up to **Java 26**, including lambdas. If a project specifies a newer release, AIDE+ uses the highest level supported by ECJ.
+Switch in **Settings → Language services → Compiler implementation → Enable Eclipse Compiler For Java [ecj]**, then restart. If a project specifies a newer release, the highest level supported by ECJ is used.
 
-ECJ only takes over analysis and compilation. Completion and navigation can use the experimental JDT engine:
+Being able to compile the syntax does not make newer library classes available: which `java.*` classes you can use still depends on the project’s compileSdk and the device’s Android version.
 
-| Setting | Location |
-| --- | --- |
-| JDT member completion | Settings → Code & compiler → Completion |
-| Full JDT completion (standalone Java engine) | Settings → Code & compiler → Completion |
-| JDT navigation and parameter hints | Settings → Code & compiler → Navigation & sources |
-| Background code analysis | Settings → Code & compiler → Error checking |
+With ECJ, JDT helps with completion and navigation. Each part has its own switch:
+
+| Setting | Default | Location |
+| --- | --- | --- |
+| Enable JDT member completion | On | Settings → Language services → Semantic completion |
+| Full JDT completion (standalone Java completion engine, experimental) | Off | Settings → Language services → Semantic completion |
+| Enable JDT navigation and parameter hints | On | Settings → Language services → Navigation and sources |
+| Extract variable with JDT | On | Settings → Language services → Navigation and sources |
+| Background code analysis | On | Settings → Language services → Error checks |
 
 ### Formatting
 
-**Settings → Code & compiler → Eclipse Java format** sets indentation, line width, brace position, blank lines, and comment and annotation wrapping. Enable it, then use **Menu → Format code**.
+**Settings → Formatting and code style → Eclipse Java format** sets indentation, line width, brace position, blank lines, and comment and annotation wrapping. Enable it, then use **Menu → Format code**.
 
-### New class parsing library
-
-**Settings → Code & compiler → New class parsing library** reads newer class files and the Java 8 API. Restart after changing it, then run **Menu → More → Project → Refresh build**.
+### Java projects and the Android API
 
 Java projects can also use the Android API, which is handy for UI-less tools.
 
@@ -34,16 +37,16 @@ Java projects can also use the Android API, which is handy for UI-less tools.
 
 Kotlin completion, live errors, import fixes and navigation use the AIDE+ engine with Kotlin 2.5 support. Navigation, find usages and rename work between Java and Kotlin; find implementations, call hierarchy, type hierarchy, change signature, extract method, inline variable, inline method and move class are also available. Refactorings check whether the result can still compile and explain when they cannot proceed.
 
-1. Install the Kotlin compiler in **Settings → Build & run → Native code → Toolchain manager**.
-2. In **Settings → Code & compiler → Compiler**, turn on **Enable Kotlin compilation**, and **Package Kotlin stdlib automatically** if needed.
+1. Install the Kotlin compiler in **Settings → Terminal and native code → Native code support → Toolchains**.
+2. In **Settings → Language services → Compiler implementation**, turn on **Enable Kotlin compilation**, and **Package Kotlin stdlib automatically** if needed.
 3. After a restart, `.kt` files are built.
 
 | Setting | Location | Purpose |
 | --- | --- | --- |
-| Kotlin semantic completion | Code & compiler → Completion | Semantic completion, falling back to keywords |
-| Kotlin live errors | Code & compiler → Error checking | Errors while editing, no build needed |
-| Full check with the Kotlin compiler | Code & compiler → Error checking | Checks the whole module after you stop typing |
-| Kotlin warnings in the error list / editor | Code & compiler → Error checking | Separate switches |
+| Kotlin semantic completion | Language services → Semantic completion | Semantic completion, falling back to keywords |
+| Kotlin live errors | Language services → Error checks | Errors while editing, no build needed |
+| Full check with the Kotlin compiler | Language services → Error checks | Checks the whole module after you stop typing |
+| Kotlin warnings in the error list / editor | Warnings | Separate switches |
 
 **Quick fixes**: long-press the error and choose **Fix (Kotlin)**. 30+ fixes cover imports, typos, initialization, types, open/override, `@Composable`, `@OptIn` and more. The info button in the error list shows suggestions and the full diagnostic.
 
@@ -59,12 +62,12 @@ Python, Node.js, Go, Rust, PHP and Dart / Flutter projects open directly; tap Ru
 
 ## Jump to source
 
-In **Settings → Code & compiler → Navigation & sources**:
+The two switches are in **Settings → Language services → Navigation and sources** and **Settings → Decompiler**:
 
 - **Jump to library sources**: downloads `-sources.jar` while resolving Maven dependencies and opens real sources.
-- **Show decompiled source for classes**: shows Java decompiled by the built-in CFR when no source exists (read-only, still navigable); the decompiler engine can be changed on the same page.
+- **Show decompiled source for classes**: shows Java decompiled by the built-in CFR when no source exists (read-only, still navigable); change the decompiler engine in **Settings → Decompiler**.
 
-Sources for `android.jar` need to be downloaded first: **Settings → Code & compiler → SDK & platform data → Android SDK platforms**.
+Sources for `android.jar` need to be downloaded first: **Settings → Language services → SDK and platform data → Android SDK platforms**.
 
 ## Editor tips
 

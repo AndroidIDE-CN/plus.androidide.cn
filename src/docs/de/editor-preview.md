@@ -49,7 +49,7 @@ Lange auf Code drücken bietet: Übersetzen, Korrigieren, **Fix (Kotlin)**, Gehe
 2. Tippe oben rechts im Editor auf die Vorschau, um zwischen Quelltext und Vorschau zu wechseln.
 3. Beim Öffnen werden Kotlin und Java des Moduls samt ungespeicherter Änderungen inkrementell auf Basis des letzten Builds kompiliert. Tippe auf einen Kompilierfehler, um zur Zeile zu springen.
 
-Automatische Aktualisierung: **Einstellungen → Code und Compiler → Compiler → Compose-Vorschau automatisch aktualisieren** (1,5 s nach der letzten Eingabe). Zuvor muss die Kotlin-Kompilierung aktiviert sein, siehe [Java und Kotlin](/docs/java-compiler).
+Automatische Aktualisierung: **Einstellungen → Sprachdienste → Compiler-Implementierung → Compose-Vorschau automatisch aktualisieren** (1,5 s nach der letzten Eingabe). Zuvor muss die Kotlin-Kompilierung aktiviert sein, siehe [Java und Kotlin](/docs/java-compiler).
 
 Auf großen Bildschirmen stehen Code und Vorschau nebeneinander; beim Umschalten bleibt die Position erhalten. `#Preview` und `PreviewProvider` von SwiftUI nutzen die Live-Vorschau des Swift-Plugins. Auch Layout-XML, Vektorgrafiken und HTML haben eine Vorschau.
 

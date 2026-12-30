@@ -52,17 +52,21 @@ Drücke lange auf Ausführen, um die Standardkonfiguration des Projekts zu sehen
 
 ## Weitere Build-Optionen
 
-Alles unter **Einstellungen → Build und Ausführung**:
+Diese Optionen findest du in den **Einstellungen**:
 
 | Gruppe | Optionen |
 | --- | --- |
-| SDK und Abhängigkeiten | Datei android.jar, Maven-Repository aktualisieren, Maven-Verzeichnis |
-| Build | ADRT-Protokollinjektion aktivieren, API-Beschränkung von Java-Projekten aufheben, APK-Ausgabe umleiten (project/build/bin/), dex-minSdk für Java-Projekte, aapt2 aktivieren |
-| Ausführen | Installation ohne Rückfrage (Root), mit Shizuku installieren, benutzerdefinierter Installer, Terminalumgebungen |
+| Erstellen → SDK und Abhängigkeiten | Datei android.jar, Maven-Repository aktualisieren, lokale Maven-Repositories |
+| Erstellen → Kompilieren und Verpacken | aapt2, offizieller Manifest-Merger, Dexer-Optimierungen, DEX-Dateien zusammenführen, in separatem Prozess kompilieren |
+| Erstellen → Build-Ausgabe | APK-Build-Pfad umleiten (project/build/bin/), ausführliche Build-Schritte, nach jedem Build benachrichtigen |
+| Erstellen → Java-Projekte | API-Beschränkung für Java-Projekte aufheben, DEX-minSdk für Java-Projekte |
+| Signieren, Installieren und Ausführen → Installation | Mit Shizuku installieren, benutzerdefinierter Installer |
+| Signieren, Installieren und Ausführen → Ausführen | Ohne Rückfrage ausführen (Root), ADRT-Protokollinjektion |
+| Terminal und nativer Code → Terminal | Terminalumgebungen |
 
 ## Build per Gradle-Befehl
 
-Brauchst du echtes Gradle, etwa für eigene Plugins, aktiviere **Einstellungen → Build und Ausführung → Build per Gradle-Befehl**. Ausführen kann dann Folgendes starten:
+Brauchst du echtes Gradle, etwa für eigene Plugins, aktiviere **Einstellungen → Terminal und nativer Code → Gradle-Befehls-Builds**. Ausführen kann dann Folgendes starten:
 
 - den Standard-Build (den eingebauten von AIDE+)
 - eine ausgewählte Gradle-Aufgabe

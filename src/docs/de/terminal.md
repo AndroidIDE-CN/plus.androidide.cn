@@ -13,7 +13,7 @@
 
 ## Umgebungen
 
-Verwaltet werden sie unter **Einstellungen → Build und Ausführung → Ausführen → Terminalumgebungen**. Lade Abbilder von Linux-Distributionen wie Ubuntu, Debian und Arch Linux herunter oder nutze die System-Shell.
+Verwaltet werden sie unter **Einstellungen → Terminal und nativer Code → Terminal → Terminalumgebungen**. Lade Abbilder von Linux-Distributionen wie Ubuntu, Debian und Arch Linux herunter oder nutze die System-Shell.
 
 - Termux-Umgebungen werden nicht mehr zum Download angeboten. Früher in AIDE+ installierte funktionieren weiter und lassen sich verwalten. Mit einer separat installierten Termux-App verbindest du dich über das SSH-Plugin aus dem Plugin-Repository. Linux-Abbilder werden im Hintergrund geladen, mit Pause und Fortsetzen.
 - Dieselbe Distribution lässt sich mehrfach installieren, etwa als `ubuntu1` und `ubuntu2`.
@@ -29,7 +29,7 @@ Die Seite der Umgebungen kann in einem Linux-Container eine Gradle-Umgebung einr
 
 ## KI-Assistent
 
-Öffne ihn mit **Menü → Werkzeuge → KI-Assistent** oder tippe auf den **KI**-Griff am rechten Rand des Editors (schaltbar unter **Einstellungen → KI und Übersetzung → KI-Griff anzeigen**, zum Verschieben ziehen). Bei markiertem Code gibt es außerdem **KI-Assistent fragen**.
+Öffne ihn mit **Menü → Werkzeuge → KI-Assistent** oder tippe auf den **KI**-Griff am rechten Rand des Editors (schaltbar unter **Einstellungen → KI-Assistent → KI-Griff anzeigen**, zum Verschieben ziehen). Bei markiertem Code gibt es außerdem **KI-Assistent fragen**.
 
 1. Tippe beim ersten Mal auf **Modell einrichten**, wähle den API-Typ (OpenAI-kompatibel, OpenAI Responses, Anthropic oder Gemini) und gib Endpunkt, API-Schlüssel und Modellnamen ein. Du kannst mehrere Profile speichern und von Hand oder bei Fehlern wechseln.
 2. Stelle Fragen oder lass Code ändern; Bilder und Dokumente lassen sich anhängen. Änderungen erscheinen zuerst als Diff, die letzte Runde lässt sich rückgängig machen; das Schreiben von Dateien und Ausführen von Befehlen fragt standardmäßig nach.
@@ -37,11 +37,11 @@ Die Seite der Umgebungen kann in einem Linux-Container eine Gradle-Umgebung einr
 
 ## Lokaler MCP-Server
 
-**Einstellungen → KI und Übersetzung → Lokaler MCP-Server** stellt MCP auf `127.0.0.1` bereit. So können Claude Code, Codex und andere KI-Clients in Termux das aktuelle Projekt und seine Fehler lesen:
+**Einstellungen → KI-Assistent → MCP-Server für andere Apps → Lokaler MCP-Server** stellt MCP auf `127.0.0.1` bereit. So können Claude Code, Codex und andere KI-Clients in Termux das aktuelle Projekt und seine Fehler lesen:
 
 - Standardmäßig nur lesend; soll ein Client bearbeiten, schalte auf derselben Seite **Dateiänderungen erlauben** ein.
 - Port, Token und Verbindungsdaten stehen auf derselben Seite.
 
 ## Übersetzung
 
-Unter **Einstellungen → KI und Übersetzung** findest du auch die Code-Übersetzung (für Hinweise in der Vervollständigung) und die Textübersetzung mit wählbarem Dienst. Zum Übersetzen lange auf Code drücken und **Übersetzen** wählen.
+Unter **Einstellungen → Übersetzung** findest du die Code-Übersetzung (für Hinweise in der Vervollständigung) und die Textübersetzung mit wählbarem Dienst. Zum Übersetzen lange auf Code drücken und **Übersetzen** wählen.

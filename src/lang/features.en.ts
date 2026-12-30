@@ -8,7 +8,7 @@ export default {
       {
         t: 'Material home screen with Projects / Plugins / Share tabs at the bottom',
         where: 'Launch AIDE+; from the editor: Menu → Home',
-        how: 'To skip the home screen: Settings → General → Window → Open editor on launch'
+        how: 'To skip the home screen: Settings → Interface and gestures → Startup and layout → Open editor on launch'
       },
       {
         t: 'One project list merging history and AppProjects, grouped by folder, with pinning, sorting, search, icons, module count, Git branch and package name',
@@ -59,7 +59,7 @@ export default {
       },
       {
         t: 'Gradle command builds: the Run button offers the default build, Gradle tasks or custom sh commands',
-        where: 'Settings → Build & run → Gradle command build',
+        where: 'Settings → Terminal and native code → Gradle command builds',
         how: 'Set the build container, environment variables (such as JAVA_HOME) and custom commands in the same group; Run then shows a build menu'
       },
       {
@@ -69,41 +69,36 @@ export default {
       },
       {
         t: 'Fixed silent install, plus Shizuku and custom installers; root install streams the APK',
-        where: 'Settings → Build & run → Run'
+        where: 'Settings → Signing, installing and running → Installing / Run'
       },
       {
         t: 'Lift Java project API limits and redirect APK output to project/build/bin/',
-        where: 'Settings → Build & run → Build'
+        where: 'Settings → Build → Java projects / Build output'
       }
     ]
   },
   java: {
     title: 'Java',
     items: [
-      {t: 'Part of the Java 8, 9 and 11 syntax in the default analyzer; Java projects can use the Android API'},
+      {t: 'Java 8 to 26 syntax: records, sealed classes, switch expressions, pattern matching, text blocks, module imports and more; Java projects can use the Android API'},
       {
-        t: 'Java 26 compilation through ECJ, including lambdas',
-        where: 'Settings → Code & compiler → Compiler → Enable Eclipse Compiler for Java [ecj]',
-        how: 'Takes effect after a restart; affects analysis and compilation only'
+        t: 'Two compilers: ECJ, the default, supports up to Java 26; AIDE’s built-in compiler supports up to Java 22',
+        where: 'Settings → Language services → Compiler implementation → Enable Eclipse Compiler for Java [ecj]',
+        how: 'ECJ is on by default; restart after switching'
       },
       {
         t: 'Eclipse Java formatter: indentation, line width, brace position, blank lines, comment and annotation wrapping',
-        where: 'Settings → Code & compiler → Eclipse Java format',
+        where: 'Settings → Formatting and code style → Eclipse Java format',
         how: 'Enable it, then format with Menu → Format code'
       },
       {
-        t: 'JDT member completion, full JDT completion, JDT navigation and parameter hints (experimental)',
-        where: 'Settings → Code & compiler → Completion / Navigation & sources',
-        how: 'Experimental and restart-only; turn them off if anything misbehaves'
+        t: 'JDT member completion, navigation and parameter hints are on by default; full JDT completion is experimental and off',
+        where: 'Settings → Language services → Semantic completion / Navigation and sources',
+        how: 'Takes effect after a restart; turn it off if you run into problems'
       },
       {
         t: 'Errors and semantic highlighting for open Java files are analyzed in the background, with short summaries and suggestions',
-        where: 'Settings → Code & compiler → Error checking → Background code analysis'
-      },
-      {
-        t: 'New class parsing library for newer class file features and the Java 8 API',
-        where: 'Settings → Code & compiler → New class parsing library',
-        how: 'Restart, then Menu → More → Project → Refresh build'
+        where: 'Settings → Language services → Error checks → Background code analysis'
       }
     ]
   },
@@ -112,16 +107,16 @@ export default {
     items: [
       {
         t: 'Completion, live errors, import fixes and navigation from the AIDE+ engine (Kotlin 2.5 support)',
-        where: 'Settings → Code & compiler → Completion → Kotlin semantic completion; Error checking → Kotlin live errors'
+        where: 'Settings → Language services → Semantic completion → Enable Kotlin semantic completion; Error checks → Kotlin live error checking'
       },
       {
         t: 'Kotlin compilation (kotlinc and KSP share one compiler), with automatic Kotlin stdlib packaging',
-        where: 'Settings → Code & compiler → Compiler → Enable Kotlin compilation',
+        where: 'Settings → Language services → Compiler implementation → Enable Kotlin compilation',
         how: 'Install the Kotlin compiler in the toolchain manager first, then restart'
       },
       {
         t: 'Full compiler-frontend check of the module about one second after you stop typing',
-        where: 'Settings → Code & compiler → Error checking → Full check with the Kotlin compiler'
+        where: 'Settings → Language services → Error checks → Full check with the Kotlin compiler'
       },
       {
         t: '30+ quick fixes: imports, typos, initialization, types, open/override, Composable, OptIn and more',
@@ -130,7 +125,7 @@ export default {
       },
       {
         t: 'Separate switches for Kotlin warnings in the error list and in the editor',
-        where: 'Settings → Code & compiler → Error checking'
+        where: 'Settings → Warnings'
       },
       {
         t: 'Kotlin code style settings',
@@ -147,11 +142,11 @@ export default {
       {t: 'Android variants picked automatically for multiplatform libraries; AndroidX as the default framework'},
       {
         t: 'Visual editing and update checks for libs.versions.toml',
-        where: 'Project properties → Dependencies; update checks in Settings → Code & compiler → SDK & platform data'
+        where: 'Project properties → Dependencies; update checks in Settings → Language services → SDK and platform data'
       },
       {
         t: 'Refresh Maven repositories or change the Maven directory',
-        where: 'Settings → Build & run → SDK & dependencies'
+        where: 'Settings → Build → SDK and dependencies'
       }
     ]
   },
@@ -160,7 +155,7 @@ export default {
     items: [
       {
         t: 'Toolchain manager for Android SDK platforms, NDK r17 to r31 (including Beta), CMake and the Kotlin compiler',
-        where: 'Settings → Build & run → Native code → Toolchain manager',
+        where: 'Settings → Terminal and native code → Native code support → Toolchains',
         how: 'Pick a version and tap “Download and install” (SHA-256 checked, resumable); for ndk-build projects also tap “Use for ndk-build”'
       },
       {
@@ -171,11 +166,11 @@ export default {
       {t: 'CMake builds with execution permission repair and automatic execution fallbacks on Android 10+'},
       {
         t: 'Download Android SDK platforms without opening a project',
-        where: 'Settings → Code & compiler → SDK & platform data → Android SDK platforms'
+        where: 'Settings → Language services → SDK and platform data → Android SDK platforms'
       },
       {
         t: 'Parallel native compilation',
-        where: 'Settings → Build & run → Native code → Parallel compilation'
+        where: 'Settings → Terminal and native code → Native code support → Parallel build'
       }
     ]
   },
@@ -198,8 +193,8 @@ export default {
       },
       {
         t: 'Jump to sources of libraries and android.jar, or show decompiled source (built-in CFR)',
-        where: 'Settings → Code & compiler → Navigation & sources',
-        how: 'Download Android platform sources in the SDK manager first; the decompiler engine is selectable on the same page'
+        where: 'Settings → Language services → Navigation and sources; Settings → Decompiler',
+        how: 'Download Android platform sources in the SDK manager first; choose the decompiler engine in Settings → Decompiler'
       },
       {
         t: 'Comment preview, translate selection, ask the AI assistant',
@@ -207,7 +202,7 @@ export default {
       },
       {
         t: 'TextMate grammar manager with groups, search, toggles and file mappings',
-        where: 'Settings → Editor → Highlighting → TextMate grammars'
+        where: 'Settings → Syntax highlighting → Syntax highlighting → TextMate grammars'
       },
       {
         t: 'Symbol bar with 1 to 4 rows, undo, redo and save; custom symbols and snippets per language',
@@ -215,7 +210,7 @@ export default {
       },
       {
         t: 'Restores the last files, tabs and cursor per project; large files load asynchronously',
-        where: 'Automatic; async loading switch in Settings → Editor'
+        where: 'Automatic; async loading switch in Settings → Editor → Editing behavior → Read editor files asynchronously'
       },
       {
         t: 'Visual layout designer and manifest editor',
@@ -234,7 +229,7 @@ export default {
       {
         t: 'Compose preview: Kotlin files with a Preview annotation switch between source and preview',
         where: 'Preview button at the top right of the editor',
-        how: 'Opening the preview compiles the module incrementally, including unsaved changes; auto refresh is in Settings → Code & compiler → Compiler'
+        how: 'Opening the preview compiles the module incrementally, including unsaved changes; auto refresh is in Settings → Language services → Compiler implementation'
       },
       {
         t: 'Markdown preview with Mermaid, KaTeX, code highlighting, footnotes, [TOC], GitHub alerts, all rendered offline',
@@ -270,7 +265,7 @@ export default {
       },
       {
         t: 'ADRT log injection now only controls regular debug builds; breakpoints (debug-aide) are unaffected',
-        where: 'Settings → Build & run → Build → Enable ADRT log injection',
+        where: 'Settings → Signing, installing and running → Run → Enable adrt log injection',
         how: 'Off by default; turn it on when you need app logs in LogCat'
       },
       {
@@ -288,7 +283,7 @@ export default {
     items: [
       {
         t: 'Create keystores and sign debug APKs with a custom certificate',
-        where: 'Settings → Build & run → APK signing → New certificate'
+        where: 'Settings → Signing, installing and running → APK signing → Create keystore file'
       },
       {
         t: 'Build types pick an existing signingConfigs entry',
@@ -313,7 +308,7 @@ export default {
       },
       {
         t: 'Environments: Linux distros (Ubuntu, Debian, Arch), previously installed Termux environments and the system shell',
-        where: 'Settings → Build & run → Run → Terminal environments',
+        where: 'Settings → Terminal and native code → Terminal → Terminal environments',
         how: 'Background downloads with pause, resume, offline install and safe reset'
       },
       {
@@ -327,7 +322,7 @@ export default {
       },
       {
         t: 'uProot runs terminal environments by default and can be switched to PRoot; experimental Cortex and root chroot backends are also available',
-        where: 'Settings → Build & run → Run → Terminal environment',
+        where: 'Settings → Terminal and native code → Terminal → Terminal environments',
         how: 'Turn off uProot to use PRoot if a program misbehaves; experimental backends only affect newly started Linux sessions'
       },
       {
@@ -358,16 +353,16 @@ export default {
       },
       {
         t: 'Local MCP server so Claude Code, Codex and other clients in Termux can read the project and its errors',
-        where: 'Settings → AI & translation → Local MCP server',
+        where: 'Settings → AI assistant → MCP server for other apps → Local MCP server',
         how: 'Read-only by default; enable “Allow file changes” if a client needs to edit; connection details are on the same page'
       },
       {
         t: 'Code and text translation with selectable engines; fill in missing string translations',
-        where: 'Settings → AI & translation → Code translation / Text translation'
+        where: 'Settings → Translation → Code translation / Text translation'
       },
       {
         t: 'Show or hide the AI handle',
-        where: 'Settings → AI & translation → Show AI handle',
+        where: 'Settings → AI assistant → Show AI handle',
         how: 'Drag the handle up or down to move it'
       },
       {

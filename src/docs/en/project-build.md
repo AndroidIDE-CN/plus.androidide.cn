@@ -52,17 +52,21 @@ Long-press Run to see this project's default build configuration. Open **Build c
 
 ## Other build options
 
-All under **Settings → Build & run**:
+These options are in **Settings**:
 
 | Group | Options |
 | --- | --- |
-| SDK & dependencies | android.jar file, refresh Maven repositories, Maven directory |
-| Build | Enable ADRT log injection, lift Java project API limits, redirect APK output (project/build/bin/), dex minSdk for Java projects, enable aapt2 |
-| Run | Silent install (root), install with Shizuku, custom installer, terminal environments |
+| Build → SDK and dependencies | android.jar file, refresh Maven repository, local Maven repositories |
+| Build → Compiling and packaging | aapt2, official manifest merger, dexer optimizations, merge DEX files, compile in a separate process |
+| Build → Build output | Redirect APK output directory (project/build/bin/), detailed build steps, notify when a build finishes |
+| Build → Java projects | Remove Java project API restrictions, Java project DEX minSdk |
+| Signing, installing and running → Installing | Install with Shizuku, custom installer |
+| Signing, installing and running → Run | Run without user prompt (root), adrt log injection |
+| Terminal and native code → Terminal | Terminal environments |
 
 ## Gradle command builds
 
-When you need real Gradle, for example for custom plugins, enable **Settings → Build & run → Gradle command build**. The Run button can then start:
+When you need real Gradle, for example for custom plugins, enable **Settings → Terminal and native code → Gradle command builds**. The Run button can then start:
 
 - The default build (the built-in AIDE+ build)
 - A chosen Gradle task

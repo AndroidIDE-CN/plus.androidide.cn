@@ -30,7 +30,7 @@ You can run the wizard again from the home screen menu. Without storage permissi
 
 The home screen has **Projects**, **Plugins** and **Share** tabs at the bottom. Creating, opening and cloning projects all live in the round button at the bottom right of the Projects tab. See [Home, plugins and sharing](/docs/home-plugins).
 
-To skip the home screen: **Settings → General → Window → Open editor on launch**. **Menu → Home** in the editor brings you back.
+To skip the home screen: **Settings → Interface and gestures → Startup and layout → Open editor on launch**. **Menu → Home** in the editor brings you back.
 
 > In these docs, “Menu” is the main menu at the top right of the editor, and “Settings” is **Menu → More → Settings**. The settings home has a search box that jumps straight to any option. Menu names are given in English; the app shows them in your interface language.
 

@@ -203,7 +203,7 @@ public final class HelloPlugin implements AidePlugin {
 | `registerMarkdownExtension` | `io.github.greglee.aide.markdown.MarkdownExtension` | 用 commonmark 扩展增加新语法，并按文档加入样式和脚本 |
 | `registerEditorPreview` | `io.github.greglee.aide.editorpreview.EditorPreviewProvider` | 编辑区右上角的预览，可只读，也可编辑后写回编辑器 |
 | `registerFilePreview` | `io.github.greglee.aide.viewer.PreviewProvider` | 非代码文件与压缩包条目的内嵌预览 |
-| `registerDecompiler` | `io.github.greglee.aide.decompiler.Decompiler` | 反编译 .class，出现在 **设置 → 代码与编译 → 跳转与源码** 的反编译引擎列表中 |
+| `registerDecompiler` | `io.github.greglee.aide.decompiler.Decompiler` | 反编译 .class，出现在 **设置 → 反编译** 的反编译引擎列表中 |
 
 只想输出 HTML 时，Java 插件也可以直接使用与 Lua 插件相同的 HTML 预览：`viewer.HtmlPreviewContent`、`editorpreview.HtmlEditorPreview`。
 

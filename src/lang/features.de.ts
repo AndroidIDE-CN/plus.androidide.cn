@@ -7,7 +7,7 @@ export default {
       {
         t: 'Material-Startseite mit den Bereichen Projekte / Plugins / Geteilt am unteren Rand',
         where: 'AIDE+ starten; aus dem Editor: Menü → Startseite',
-        how: 'Startseite überspringen: Einstellungen → Allgemein → Fenster → Direkt im Editor starten'
+        how: 'Startseite überspringen: Einstellungen → Oberfläche und Gesten → Start und Layout → Beim Start Editor öffnen'
       },
       {
         t: 'Eine Projektliste aus Verlauf und AppProjects, nach Ordnern gruppiert, mit Anheften, Sortieren, Suche, Symbol, Modulanzahl, Git-Branch und Paketname',
@@ -58,7 +58,7 @@ export default {
       },
       {
         t: 'Build per Gradle-Befehl: Ausführen bietet den Standard-Build, Gradle-Aufgaben oder eigene sh-Befehle an',
-        where: 'Einstellungen → Build und Ausführung → Build per Gradle-Befehl',
+        where: 'Einstellungen → Terminal und nativer Code → Gradle-Befehls-Builds',
         how: 'In derselben Gruppe Build-Container, Umgebungsvariablen (etwa JAVA_HOME) und eigene Befehle festlegen; danach zeigt Ausführen ein Build-Menü'
       },
       {
@@ -68,41 +68,36 @@ export default {
       },
       {
         t: 'Installation ohne Rückfrage repariert, dazu Shizuku und eigene Installer; mit Root wird die APK gestreamt',
-        where: 'Einstellungen → Build und Ausführung → Ausführen'
+        where: 'Einstellungen → Signieren, Installieren und Ausführen → Installation / Ausführen'
       },
       {
         t: 'API-Beschränkung von Java-Projekten aufheben und APKs nach project/build/bin/ ausgeben',
-        where: 'Einstellungen → Build und Ausführung → Build'
+        where: 'Einstellungen → Erstellen → Java-Projekte / Build-Ausgabe'
       }
     ]
   },
   java: {
     title: 'Java',
     items: [
-      {t: 'Teile der Syntax von Java 8, 9 und 11 schon in der Standardanalyse; Java-Projekte können die Android-API nutzen'},
+      {t: 'Syntax von Java 8 bis 26: Records, Sealed Classes, switch-Ausdrücke, Pattern Matching, Textblöcke, Modulimporte und mehr; Java-Projekte können die Android-API nutzen'},
       {
-        t: 'Kompilieren bis Java 26 mit ECJ, auch mit Lambdas',
-        where: 'Einstellungen → Code und Compiler → Compiler → Eclipse Compiler for Java [ecj] aktivieren',
-        how: 'Wirkt nach einem Neustart und betrifft nur Analyse und Kompilierung'
+        t: 'Zwei Compiler: ECJ als Standard bis Java 26, der integrierte AIDE-Compiler bis Java 22',
+        where: 'Einstellungen → Sprachdienste → Compiler-Implementierung → Eclipse Compiler for Java [ecj] aktivieren',
+        how: 'ECJ ist standardmäßig an; nach dem Umschalten neu starten'
       },
       {
         t: 'Eclipse-Java-Formatierung: Einrückung, Zeilenlänge, Klammern, Leerzeilen, Umbruch von Kommentaren und Annotationen',
-        where: 'Einstellungen → Code und Compiler → Eclipse-Java-Format',
+        where: 'Einstellungen → Formatierung und Codestil → Eclipse-Java-Format',
         how: 'Erst aktivieren, dann mit Menü → Code formatieren anwenden'
       },
       {
-        t: 'JDT-Member-Vervollständigung, vollständige JDT-Vervollständigung, JDT-Definitionssprünge und Parameterhinweise (experimentell)',
-        where: 'Einstellungen → Code und Compiler → Codevervollständigung / Navigation und Quelltext',
-        how: 'Experimentell, wirkt nach einem Neustart; bei Problemen wieder abschalten'
+        t: 'JDT-Member-Vervollständigung, Definitionssprünge und Parameterhinweise sind standardmäßig an; die vollständige JDT-Vervollständigung ist experimentell und aus',
+        where: 'Einstellungen → Sprachdienste → Semantische Vervollständigung / Navigation und Quelltext',
+        how: 'Wirkt nach einem Neustart; bei Problemen abschalten'
       },
       {
         t: 'Fehler und semantische Hervorhebung offener Java-Dateien werden im Hintergrund ermittelt, mit kurzer Meldung und Vorschlägen',
-        where: 'Einstellungen → Code und Compiler → Fehlerprüfung → Code-Analyse im Hintergrund'
-      },
-      {
-        t: 'Neue Bibliothek zum Lesen von Klassendateien, für neuere Klassenformate und die Java-8-API',
-        where: 'Einstellungen → Code und Compiler → Neue Klassen-Bibliothek',
-        how: 'Neu starten, dann Menü → Mehr → Projekt → Build auffrischen'
+        where: 'Einstellungen → Sprachdienste → Fehlerprüfung → Code-Analyse im Hintergrund'
       }
     ]
   },
@@ -111,16 +106,16 @@ export default {
     items: [
       {
         t: 'Vervollständigung, Fehlerprüfung in Echtzeit, Importkorrekturen und Navigation aus der AIDE+-Engine (unterstützt Kotlin 2.5)',
-        where: 'Einstellungen → Code und Compiler → Codevervollständigung → Semantische Kotlin-Vervollständigung aktivieren; Fehlerprüfung → Kotlin-Fehlerprüfung in Echtzeit'
+        where: 'Einstellungen → Sprachdienste → Semantische Vervollständigung → Semantische Kotlin-Vervollständigung aktivieren; Fehlerprüfung → Kotlin-Fehlerprüfung in Echtzeit'
       },
       {
         t: 'Kotlin-Kompilierung (kotlinc und KSP teilen sich einen Compiler), Standardbibliothek wird automatisch eingepackt',
-        where: 'Einstellungen → Code und Compiler → Compiler → Kotlin-Kompilierung aktivieren',
+        where: 'Einstellungen → Sprachdienste → Compiler-Implementierung → Kotlin-Kompilierung aktivieren',
         how: 'Zuerst den Kotlin-Compiler unter Werkzeugketten installieren, dann neu starten'
       },
       {
         t: 'Vollständige Prüfung des Moduls mit dem Compiler-Frontend, etwa eine Sekunde nach der letzten Eingabe',
-        where: 'Einstellungen → Code und Compiler → Fehlerprüfung → Vollständige Prüfung mit dem Kotlin-Compiler'
+        where: 'Einstellungen → Sprachdienste → Fehlerprüfung → Vollständige Prüfung mit dem Kotlin-Compiler'
       },
       {
         t: 'Über 30 Schnellkorrekturen: Importe, Tippfehler, Initialisierung, Typen, open/override, Composable, OptIn und mehr',
@@ -129,7 +124,7 @@ export default {
       },
       {
         t: 'Kotlin-Warnungen in Fehlerliste und Editor getrennt abschaltbar',
-        where: 'Einstellungen → Code und Compiler → Fehlerprüfung'
+        where: 'Einstellungen → Warnungen'
       },
       {
         t: 'Einstellungen zum Kotlin-Codestil',
@@ -146,11 +141,11 @@ export default {
       {t: 'Bei Multiplatform-Bibliotheken wird automatisch die Android-Variante gewählt; AndroidX ist der Standard'},
       {
         t: 'libs.versions.toml visuell bearbeiten und auf Updates prüfen',
-        where: 'Projekteigenschaften → Abhängigkeiten; Updateprüfung unter Einstellungen → Code und Compiler → SDK und Plattformdaten'
+        where: 'Projekteigenschaften → Abhängigkeiten; Updateprüfung unter Einstellungen → Sprachdienste → SDK und Plattformdaten'
       },
       {
         t: 'Maven-Repository aktualisieren oder das Maven-Verzeichnis ändern',
-        where: 'Einstellungen → Build und Ausführung → SDK und Abhängigkeiten'
+        where: 'Einstellungen → Erstellen → SDK und Abhängigkeiten'
       }
     ]
   },
@@ -159,7 +154,7 @@ export default {
     items: [
       {
         t: 'Verwaltung für Android-SDK-Plattformen, NDK r17 bis r31 (auch Beta), CMake und den Kotlin-Compiler',
-        where: 'Einstellungen → Build und Ausführung → Unterstützung für nativen Code → Werkzeugketten',
+        where: 'Einstellungen → Terminal und nativer Code → Unterstützung für nativen Code → Werkzeugketten',
         how: 'Version wählen und „Herunterladen und installieren“ antippen (SHA-256-geprüft, fortsetzbar); für ndk-build-Projekte zusätzlich „Für ndk-build verwenden“'
       },
       {
@@ -170,11 +165,11 @@ export default {
       {t: 'CMake-Builds mit Reparatur der Ausführungsrechte und automatischen Ausweichwegen ab Android 10'},
       {
         t: 'Android-SDK-Plattformen herunterladen, ohne ein Projekt zu öffnen',
-        where: 'Einstellungen → Code und Compiler → SDK und Plattformdaten → Android-SDK-Plattformen'
+        where: 'Einstellungen → Sprachdienste → SDK und Plattformdaten → Android-SDK-Plattformen'
       },
       {
         t: 'Nativen Code parallel kompilieren',
-        where: 'Einstellungen → Build und Ausführung → Unterstützung für nativen Code → Parallele Erstellung'
+        where: 'Einstellungen → Terminal und nativer Code → Unterstützung für nativen Code → Parallele Erstellung'
       }
     ]
   },
@@ -197,8 +192,8 @@ export default {
       },
       {
         t: 'Zum Quellcode von Bibliotheken und android.jar springen oder dekompilierten Quelltext anzeigen (CFR ist eingebaut)',
-        where: 'Einstellungen → Code und Compiler → Navigation und Quelltext',
-        how: 'Quellen der Android-Plattform zuerst in der SDK-Verwaltung laden; der Decompiler ist auf derselben Seite wählbar'
+        where: 'Einstellungen → Sprachdienste → Navigation und Quelltext; Einstellungen → Dekompilieren',
+        how: 'Quellen der Android-Plattform zuerst in der SDK-Verwaltung laden; den Decompiler wählst du unter Einstellungen → Dekompilieren'
       },
       {
         t: 'Dokumentation anzeigen, Auswahl übersetzen, KI-Assistent fragen',
@@ -206,7 +201,7 @@ export default {
       },
       {
         t: 'Verwaltung der TextMate-Grammatiken mit Gruppen, Suche, Schaltern und Dateizuordnung',
-        where: 'Einstellungen → Editor → Codehervorhebung → TextMate-Grammatiken'
+        where: 'Einstellungen → Syntaxhervorhebung → Codehervorhebung → TextMate-Grammatiken'
       },
       {
         t: 'Symbolleiste mit 1 bis 4 Zeilen, Rückgängig, Wiederholen und Speichern; eigene Symbole und Codebausteine je Sprache',
@@ -214,7 +209,7 @@ export default {
       },
       {
         t: 'Stellt je Projekt die letzten Dateien, Tabs und die Cursorposition wieder her; große Dateien werden asynchron geladen',
-        where: 'Automatisch; Schalter für das asynchrone Einlesen unter Einstellungen → Editor'
+        where: 'Automatisch; Schalter für das asynchrone Einlesen unter Einstellungen → Editor → Bearbeitungsverhalten → Asynchrones Einlesen im Editor aktivieren'
       },
       {
         t: 'Visueller Layout-Designer und Manifest-Editor',
@@ -233,7 +228,7 @@ export default {
       {
         t: 'Compose-Vorschau: Kotlin-Dateien mit Preview-Annotation wechseln zwischen Quelltext und Vorschau',
         where: 'Vorschau-Schaltfläche oben rechts im Editor',
-        how: 'Beim Öffnen wird das Modul samt ungespeicherter Änderungen inkrementell kompiliert; die automatische Aktualisierung steht unter Einstellungen → Code und Compiler → Compiler'
+        how: 'Beim Öffnen wird das Modul samt ungespeicherter Änderungen inkrementell kompiliert; die automatische Aktualisierung steht unter Einstellungen → Sprachdienste → Compiler-Implementierung'
       },
       {
         t: 'Markdown-Vorschau mit Mermaid, KaTeX, Codehervorhebung, Fußnoten, [TOC] und GitHub-Hinweisen, vollständig offline',
@@ -269,7 +264,7 @@ export default {
       },
       {
         t: 'Die ADRT-Protokollinjektion gilt nur noch für normale Debug-Builds; Haltepunkte (debug-aide) sind nicht betroffen',
-        where: 'Einstellungen → Build und Ausführung → Build → ADRT-Protokollinjektion aktivieren',
+        where: 'Einstellungen → Signieren, Installieren und Ausführen → Ausführen → ADRT-Protokollinjektion aktivieren',
         how: 'Standardmäßig aus; einschalten, wenn LogCat die Protokolle deiner App zeigen soll'
       },
       {
@@ -287,7 +282,7 @@ export default {
     items: [
       {
         t: 'Keystores erstellen und Debug-APKs mit eigenem Zertifikat signieren',
-        where: 'Einstellungen → Build und Ausführung → APK-Signierung → Keystore-Datei erstellen'
+        where: 'Einstellungen → Signieren, Installieren und Ausführen → APK-Signierung → Keystore-Datei erstellen'
       },
       {
         t: 'Build-Typen verwenden einen vorhandenen Eintrag aus signingConfigs',
@@ -312,7 +307,7 @@ export default {
       },
       {
         t: 'Umgebungen: Linux-Distributionen (Ubuntu, Debian, Arch), früher installierte Termux-Umgebungen und die System-Shell',
-        where: 'Einstellungen → Build und Ausführung → Ausführen → Terminalumgebungen',
+        where: 'Einstellungen → Terminal und nativer Code → Terminal → Terminalumgebungen',
         how: 'Download im Hintergrund mit Pause und Fortsetzen, Offline-Installation und sicherem Zurücksetzen'
       },
       {
@@ -326,7 +321,7 @@ export default {
       },
       {
         t: 'Terminalumgebungen laufen standardmäßig mit uProot, umschaltbar auf PRoot; experimentell gibt es Cortex und Root-chroot',
-        where: 'Einstellungen → Build und Ausführung → Ausführen → Terminalumgebungen',
+        where: 'Einstellungen → Terminal und nativer Code → Terminal → Terminalumgebungen',
         how: 'Macht ein Programm Probleme, uProot abschalten und PRoot nutzen; experimentelle Backends gelten nur für neu gestartete Linux-Sitzungen'
       },
       {
@@ -357,16 +352,16 @@ export default {
       },
       {
         t: 'Lokaler MCP-Server, über den Claude Code, Codex und andere Clients in Termux das Projekt und seine Fehler lesen',
-        where: 'Einstellungen → KI und Übersetzung → Lokaler MCP-Server',
+        where: 'Einstellungen → KI-Assistent → MCP-Server für andere Apps → Lokaler MCP-Server',
         how: 'Standardmäßig nur lesend; zum Bearbeiten „Dateiänderungen erlauben“ einschalten. Die Verbindungsdaten stehen auf derselben Seite'
       },
       {
         t: 'Code- und Textübersetzung mit wählbarem Dienst; fehlende Übersetzungen von Strings ergänzen',
-        where: 'Einstellungen → KI und Übersetzung → Code-Übersetzung / Textübersetzung'
+        where: 'Einstellungen → Übersetzung → Code-Übersetzung / Textübersetzung'
       },
       {
         t: 'KI-Griff ein- oder ausblenden',
-        where: 'Einstellungen → KI und Übersetzung → KI-Griff anzeigen',
+        where: 'Einstellungen → KI-Assistent → KI-Griff anzeigen',
         how: 'Der Griff lässt sich nach oben oder unten ziehen'
       },
       {

@@ -200,7 +200,7 @@ Rufe in `onLoad` `context.registerMcpTool(tool)` auf; der eingebaute KI-Assisten
 | `registerMarkdownExtension` | `io.github.greglee.aide.markdown.MarkdownExtension` | Neue Syntax über commonmark-Erweiterungen, dazu Stile und Skripte je Dokument |
 | `registerEditorPreview` | `io.github.greglee.aide.editorpreview.EditorPreviewProvider` | Vorschau oben rechts im Editor, nur lesend oder mit Rückschreiben |
 | `registerFilePreview` | `io.github.greglee.aide.viewer.PreviewProvider` | Vorschau für Dateien ohne Code und Einträge in Archiven |
-| `registerDecompiler` | `io.github.greglee.aide.decompiler.Decompiler` | Dekompiliert .class-Dateien; wählbar unter **Einstellungen → Code und Compiler → Navigation und Quelltext** |
+| `registerDecompiler` | `io.github.greglee.aide.decompiler.Decompiler` | Dekompiliert .class-Dateien; wählbar unter **Einstellungen → Dekompilieren** |
 
 Genügt dir HTML als Ausgabe, können Java-Plugins dieselben HTML-Vorschauen wie Lua nutzen: `viewer.HtmlPreviewContent` und `editorpreview.HtmlEditorPreview`.
 

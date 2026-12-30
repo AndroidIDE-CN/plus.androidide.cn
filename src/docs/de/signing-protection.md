@@ -2,7 +2,7 @@
 
 ## Signierung
 
-Einen Keystore erstellst du unter **Einstellungen → Build und Ausführung → APK-Signierung → Keystore-Datei erstellen**. In derselben Gruppe lässt sich ein eigenes Zertifikat für Debug-APKs einschalten.
+Einen Keystore erstellst du unter **Einstellungen → Signieren, Installieren und Ausführen → APK-Signierung → Keystore-Datei erstellen**. In derselben Gruppe lässt sich ein eigenes Zertifikat für Debug-APKs einschalten.
 
 So signierst du ein Modul:
 

@@ -49,7 +49,7 @@
 2. 点编辑区右上角的预览按钮，在源码与预览之间切换。
 3. 打开预览时会增量编译当前模块的 Kotlin 与 Java（包括未保存的修改），叠加在最近一次构建上渲染；编译错误可以点按跳到对应行。
 
-自动刷新开关：**设置 → 代码与编译 → 编译器实现 → Compose 预览自动刷新**（代码停止变化 1.5 秒后刷新）。需要先开启 Kotlin 编译，见 [Java 与 Kotlin](/docs/java-compiler)。
+自动刷新开关：**设置 → 语言服务 → 编译器实现 → Compose 预览自动刷新**（代码停止变化 1.5 秒后刷新）。需要先开启 Kotlin 编译，见 [Java 与 Kotlin](/docs/java-compiler)。
 
 大屏上代码与预览可以左右分屏；切换代码与预览时停在当前看到的位置。SwiftUI 的 `#Preview` 和 `PreviewProvider` 由 Swift 插件提供实时预览，布局 XML、矢量图与 HTML 也有对应预览。
 

@@ -35,7 +35,7 @@ Die Quelle steht standardmäßig auf „Automatisch“ und probiert su → Shizu
 ADRT ist die Komponente von AIDE für das Debugging zur Laufzeit:
 
 - Sie wird nur in Debug-Varianten eingefügt (auch `debug-aide`), nie in Release-Varianten.
-- Für normale Debug-Builds steuert **Einstellungen → Build und Ausführung → Build → ADRT-Protokollinjektion aktivieren** die Protokollinjektion. Sie ist standardmäßig aus; schalte sie ein, damit Logcat die Protokolle deiner App zeigt.
+- Für normale Debug-Builds steuert **Einstellungen → Signieren, Installieren und Ausführen → Ausführen → ADRT-Protokollinjektion aktivieren** die Protokollinjektion. Sie ist standardmäßig aus; schalte sie ein, damit Logcat die Protokolle deiner App zeigt.
 - `debug` liefert Protokolle; `debug-aide` zusätzlich Haltepunkte und zeilenweises Debugging.
 - Starte die gebaute Debug-App einmal, damit sich ADRT zur Laufzeit verbinden kann.
 

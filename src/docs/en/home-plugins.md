@@ -46,4 +46,4 @@ The Share tab has **Featured** and **Discover**, with tag filters. **Import** op
 
 First launch opens the setup wizard: terms → permissions → build tools → basic settings → done. Run it again from the home screen menu.
 
-To skip the home screen: **Settings → General → Window → Open editor on launch**.
+To skip the home screen: **Settings → Interface and gestures → Startup and layout → Open editor on launch**.

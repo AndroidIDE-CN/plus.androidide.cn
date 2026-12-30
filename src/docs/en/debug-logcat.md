@@ -35,7 +35,7 @@ The default source is “Automatic”, trying su → Shizuku → ADRT:
 ADRT is the AIDE runtime debugging component:
 
 - It is injected only into debug variants (including `debug-aide`), never into release.
-- Log injection for regular debug builds is controlled by **Settings → Build & run → Build → Enable ADRT log injection**. It is off by default; turn it on to see your app’s logs in Logcat.
+- Log injection for regular debug builds is controlled by **Settings → Signing, installing and running → Run → Enable adrt log injection**. It is off by default; turn it on to see your app’s logs in Logcat.
 - `debug` gives you logs; `debug-aide` adds breakpoints and line-by-line debugging.
 - Run the generated debug app first so ADRT can connect at runtime.
 

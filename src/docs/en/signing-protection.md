@@ -2,7 +2,7 @@
 
 ## Signing configs
 
-Create a keystore in **Settings → Build & run → APK signing → New certificate**. The same group can enable a custom certificate for signing debug APKs.
+Create a keystore in **Settings → Signing, installing and running → APK signing → Create keystore file**. The same group can enable a custom certificate for signing debug APKs.
 
 To sign a module:
 

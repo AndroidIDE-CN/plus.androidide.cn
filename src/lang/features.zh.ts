@@ -7,7 +7,7 @@ export default {
       {
         t: "Material 风格首页，底部导航切换“项目 / 插件 / 共享”",
         where: "从桌面启动 AIDE+；编辑器中：菜单 → 首页",
-        how: "想跳过首页直接进编辑器：设置 → 通用 → 窗口 → 启动时直接进入编辑器"
+        how: "想跳过首页直接进编辑器：设置 → 界面与手势 → 启动与布局 → 启动时直接进入编辑器"
       },
       {
         t: "项目列表合并打开历史与 AppProjects，按目录分组，可置顶、排序、搜索，显示图标、模块数、Git 分支和包名",
@@ -58,7 +58,7 @@ export default {
       },
       {
         t: "Gradle 命令构建：运行按钮可选默认构建、Gradle 任务或自定义 sh 命令",
-        where: "设置 → 构建与运行 → Gradle 命令构建",
+        where: "设置 → 终端与原生代码 → Gradle 命令构建",
         how: "开启后在同一分组设置“构建容器”“环境变量”（如 JAVA_HOME）和“自定义构建命令”；之后点运行会弹出构建方式菜单"
       },
       {
@@ -68,42 +68,37 @@ export default {
       },
       {
         t: "修复静默安装，支持 Shizuku 与自定义安装器；Root 安装改为流式传入 APK",
-        where: "设置 → 构建与运行 → 运行",
+        where: "设置 → 签名、安装与运行 → 安装方式 / 运行",
         how: "按需勾选“静默安装”“使用Shizuku安装”或“自定义安装器”"
       },
       {
         t: "解除 Java 项目 API 限制、重定义 APK 输出到 工程/build/bin/",
-        where: "设置 → 构建与运行 → 构建"
+        where: "设置 → 构建 → Java 工程 / 构建输出"
       }
     ]
   },
   java: {
     title: "Java 语言",
     items: [
-      {t: "默认语法分析支持部分 Java 8、9、11 语法，Java 项目可以使用 Android API"},
+      {t: "支持 Java 8～26 语法：record、sealed、switch 表达式、模式匹配、文本块、模块导入等；Java 项目可以使用 Android API"},
       {
-        t: "通过 ECJ 编译 Java 26（含 Lambda）",
-        where: "设置 → 代码与编译 → 编译器实现 → 启用Eclipse Compiler For Java[ecj]",
-        how: "重启后生效；只影响代码分析与编译"
+        t: "两个编译器：默认的 ECJ 支持到 Java 26，AIDE 内置编译器支持到 Java 22",
+        where: "设置 → 语言服务 → 编译器实现 → 启用Eclipse Compiler For Java[ecj]",
+        how: "默认开启 ECJ；切换后重启生效"
       },
       {
         t: "Eclipse Java 格式化：缩进、行宽、大括号位置、保留空行、注释与注解换行",
-        where: "设置 → 代码与编译 → Eclipse Java 格式",
+        where: "设置 → 格式化与代码风格 → Eclipse Java 格式",
         how: "开启“启用EclipseJavaFormat”后，用 菜单 → 对齐代码 格式化"
       },
       {
-        t: "JDT 成员补全、JDT 完整补全、JDT 跳转与参数提示（实验）",
-        where: "设置 → 代码与编译 → 代码补全 / 跳转与源码",
-        how: "实验功能，重启生效；遇到问题可随时关闭"
+        t: "JDT 成员补全、JDT 跳转与参数提示默认开启；JDT 完整补全为实验功能，默认关闭",
+        where: "设置 → 语言服务 → 语义补全 / 跳转与源码",
+        how: "重启生效；遇到问题可随时关闭"
       },
       {
         t: "已打开 Java 文件的错误与语义高亮在后台线程分析，错误附简洁摘要和处理建议",
-        where: "设置 → 代码与编译 → 错误检查 → 后台代码分析"
-      },
-      {
-        t: "新的 Class 解析库，支持高版本 class 特性与 Java 8 API",
-        where: "设置 → 代码与编译 → 新的Class解析库",
-        how: "开启后重启并在 菜单 → 更多 → 项目 → 构建刷新 生效"
+        where: "设置 → 语言服务 → 错误检查 → 后台代码分析"
       }
     ]
   },
@@ -112,16 +107,16 @@ export default {
     items: [
       {
         t: "补全、实时错误、导入修复与跳转使用自有引擎（支持 Kotlin 2.5），改善 Compose 补全与大项目速度",
-        where: "设置 → 代码与编译 → 代码补全 → 启用 Kotlin 语义补全；错误检查 → Kotlin 实时错误检查"
+        where: "设置 → 语言服务 → 语义补全 → 启用 Kotlin 语义补全；错误检查 → Kotlin 实时错误检查"
       },
       {
         t: "Kotlin 编译（kotlinc 与 KSP 共用编译器），可自动打包 Kotlin 标准库",
-        where: "设置 → 代码与编译 → 编译器实现 → 启用 Kotlin 编译",
+        where: "设置 → 语言服务 → 编译器实现 → 启用 Kotlin 编译",
         how: "先在 工具链管理 中安装 Kotlin 编译器，开启后重启生效"
       },
       {
         t: "停顿约 1 秒后用编译器前端完整检查当前模块",
-        where: "设置 → 代码与编译 → 错误检查 → 用 Kotlin 编译器完整检查"
+        where: "设置 → 语言服务 → 错误检查 → 用 Kotlin 编译器完整检查"
       },
       {
         t: "30 余种快速修复：导入、拼写、初始化、类型、open/override、Composable、OptIn 等",
@@ -130,7 +125,7 @@ export default {
       },
       {
         t: "错误列表与编辑器的 Kotlin 警告可以分别开关",
-        where: "设置 → 代码与编译 → 错误检查"
+        where: "设置 → 警告显示"
       },
       {
         t: "Kotlin 代码风格设置",
@@ -147,11 +142,11 @@ export default {
       {t: "多平台库自动选择 Android 变体，AIDE 默认框架替换为 AndroidX"},
       {
         t: "版本目录 libs.versions.toml 可视化编辑与更新检查",
-        where: "项目属性 → 依赖；更新检查开关在 设置 → 代码与编译 → SDK 与平台数据"
+        where: "项目属性 → 依赖；更新检查开关在 设置 → 语言服务 → SDK 与平台数据"
       },
       {
         t: "刷新 Maven 仓库、修改 Maven 仓库目录",
-        where: "设置 → 构建与运行 → SDK 与依赖"
+        where: "设置 → 构建 → SDK 与依赖"
       }
     ]
   },
@@ -160,7 +155,7 @@ export default {
     items: [
       {
         t: "工具链管理：Android SDK 平台、NDK r17 到 r31（含 Beta）、CMake 与 Kotlin 编译器集中管理",
-        where: "设置 → 构建与运行 → Native代码支持 → 工具链管理",
+        where: "设置 → 终端与原生代码 → Native代码支持 → 工具链管理",
         how: "选择版本后点“下载并安装”，支持 SHA-256 校验与断点续传；传统 ndk-build 项目再点“设为 ndk-build 使用版本”"
       },
       {
@@ -171,11 +166,11 @@ export default {
       {t: "支持 CMake 构建，自动修复执行权限，Android 10 及以上多种执行方式自动切换"},
       {
         t: "Android SDK 平台下载，无需打开项目",
-        where: "设置 → 代码与编译 → SDK 与平台数据 → Android SDK 平台"
+        where: "设置 → 语言服务 → SDK 与平台数据 → Android SDK 平台"
       },
       {
         t: "并行编译 Native 代码",
-        where: "设置 → 构建与运行 → Native代码支持 → 并行编译"
+        where: "设置 → 终端与原生代码 → Native代码支持 → 并行编译"
       }
     ]
   },
@@ -198,8 +193,8 @@ export default {
       },
       {
         t: "跳转到依赖库与 android.jar 的源代码，或显示反编译源码（内置 CFR）",
-        where: "设置 → 代码与编译 → 跳转与源码",
-        how: "Android 平台源码需先在 SDK 管理器下载；可在同一页更换反编译引擎"
+        where: "设置 → 语言服务 → 跳转与源码；设置 → 反编译",
+        how: "Android 平台源码需先在 SDK 管理器下载；反编译引擎在 设置 → 反编译 中更换"
       },
       {
         t: "注释预览、翻译选中代码、询问 AI 助手",
@@ -207,7 +202,7 @@ export default {
       },
       {
         t: "TextMate 语法管理：分组列表、搜索、语法开关与文件映射",
-        where: "设置 → 编辑器 → 代码高亮 → TextMate 语法管理"
+        where: "设置 → 语法高亮 → 代码高亮 → TextMate 语法管理"
       },
       {
         t: "符号栏 1 到 4 行，带撤销、重做与保存；可自定义各语言符号和快捷代码",
@@ -215,7 +210,7 @@ export default {
       },
       {
         t: "按项目恢复上次打开的文件、标签与光标位置，大文件异步加载",
-        where: "自动生效；异步加载开关在 设置 → 编辑器 → 编辑器启用异步读取"
+        where: "自动生效；异步加载开关在 设置 → 编辑器 → 编辑行为 → 编辑器启用异步读取"
       },
       {
         t: "可视化布局设计器与清单编辑",
@@ -234,7 +229,7 @@ export default {
       {
         t: "Compose 预览：打开含 Preview 注解的 Kotlin 文件即可在源码与预览间切换",
         where: "编辑区右上角的预览按钮",
-        how: "打开预览时增量编译当前模块（含未保存修改）；自动刷新开关在 设置 → 代码与编译 → 编译器实现 → Compose 预览自动刷新"
+        how: "打开预览时增量编译当前模块（含未保存修改）；自动刷新开关在 设置 → 语言服务 → 编译器实现 → Compose 预览自动刷新"
       },
       {
         t: "Markdown 预览：Mermaid 图表、KaTeX 公式、代码高亮、脚注、[TOC] 目录、GitHub 提示块，全部离线渲染",
@@ -270,7 +265,7 @@ export default {
       },
       {
         t: "ADRT 日志注入只控制普通 debug 构建，断点调试（debug-aide）不受影响",
-        where: "设置 → 构建与运行 → 构建 → 启用adrt日志注入",
+        where: "设置 → 签名、安装与运行 → 运行 → 启用adrt日志注入",
         how: "默认关闭，需要在 LogCat 里看应用日志时再打开"
       },
       {
@@ -288,7 +283,7 @@ export default {
     items: [
       {
         t: "创建签名密钥库，自定义签名证书签名调试 APK",
-        where: "设置 → 构建与运行 → APK签名 → 新建签名证书"
+        where: "设置 → 签名、安装与运行 → APK签名 → 新建签名证书"
       },
       {
         t: "构建类型直接选择已有 signingConfigs",
@@ -313,7 +308,7 @@ export default {
       },
       {
         t: "运行环境：Linux 发行版（Ubuntu、Debian、Arch）、以前装过的 Termux 环境与系统 Shell",
-        where: "设置 → 构建与运行 → 运行 → 终端环境",
+        where: "设置 → 终端与原生代码 → 终端 → 终端环境",
         how: "后台下载 Linux 镜像，可暂停、断点续传和安全重置；不再提供 Termux 环境下载"
       },
       {
@@ -327,7 +322,7 @@ export default {
       },
       {
         t: "默认使用 uProot 运行终端环境，可改用 PRoot；另有 Cortex 与需要 su 的 Root chroot 试验后端",
-        where: "设置 → 构建与运行 → 运行 → 终端环境",
+        where: "设置 → 终端与原生代码 → 终端 → 终端环境",
         how: "uProot 遇到运行异常时关闭开关改用 PRoot；试验后端只影响新启动的 Linux"
       },
       {
@@ -358,16 +353,16 @@ export default {
       },
       {
         t: "本机 MCP 服务：供 Termux 中的 Claude Code、Codex 等客户端读取当前项目与错误",
-        where: "设置 → AI 与翻译 → 本机 MCP 服务",
+        where: "设置 → AI 助手 → 对外 MCP 服务 → 本机 MCP 服务",
         how: "默认只读；需要客户端改文件时再开启“允许修改文件”；连接信息在同一页查看"
       },
       {
         t: "代码翻译与文本翻译，可选翻译引擎，资源字符串可一键补齐翻译",
-        where: "设置 → AI 与翻译 → 代码翻译 / 文本翻译"
+        where: "设置 → 翻译 → 代码翻译 / 文本翻译"
       },
       {
         t: "AI 手柄显示与位置",
-        where: "设置 → AI 与翻译 → 显示 AI 手柄",
+        where: "设置 → AI 助手 → 显示 AI 手柄",
         how: "手柄可上下拖动调整位置"
       },
       {

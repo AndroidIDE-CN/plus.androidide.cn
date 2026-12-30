@@ -46,4 +46,4 @@ Der Bereich Geteilt hat **Empfohlen** und **Entdecken**, mit Filtern nach Schlag
 
 Beim ersten Start öffnet sich der Einrichtungsassistent: Bedingungen → Berechtigungen → Build-Werkzeuge → Grundeinstellungen → Fertig. Über das Menü der Startseite lässt er sich erneut starten.
 
-Startseite überspringen: **Einstellungen → Allgemein → Fenster → Direkt im Editor starten**.
+Startseite überspringen: **Einstellungen → Oberfläche und Gesten → Start und Layout → Beim Start Editor öffnen**.

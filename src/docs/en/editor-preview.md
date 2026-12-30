@@ -49,7 +49,7 @@ Long-press code for: translate, fix, **Fix (Kotlin)**, go to, **comment preview*
 2. Tap the preview button at the top right of the editor to switch between source and preview.
 3. Opening the preview compiles the module’s Kotlin and Java incrementally, including unsaved changes, on top of the last build. Tap a compile error to jump to its line.
 
-Auto refresh: **Settings → Code & compiler → Compiler → Compose preview auto refresh** (refreshes 1.5 s after you stop typing). Kotlin compilation must be enabled first; see [Java and Kotlin](/docs/java-compiler).
+Auto refresh: **Settings → Language services → Compiler implementation → Auto-refresh Compose preview** (refreshes 1.5 s after you stop typing). Kotlin compilation must be enabled first; see [Java and Kotlin](/docs/java-compiler).
 
 On large screens, code and preview can be split side by side; switching views keeps your current position. SwiftUI's `#Preview` and `PreviewProvider` use live previews from the Swift plugin. Layout XML, vector drawables and HTML also have previews.
 

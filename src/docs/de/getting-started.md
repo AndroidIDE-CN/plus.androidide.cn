@@ -30,7 +30,7 @@ Beim ersten Start führt dich der Einrichtungsassistent durch diese Schritte:
 
 Unten auf der Startseite findest du **Projekte**, **Plugins** und **Geteilt**. Anlegen, Öffnen und Klonen von Projekten stecken in der runden Schaltfläche unten rechts im Bereich Projekte. Mehr dazu unter [Startseite, Plugins und Teilen](/docs/home-plugins).
 
-Startseite überspringen: **Einstellungen → Allgemein → Fenster → Direkt im Editor starten**. Mit **Menü → Startseite** kommst du aus dem Editor zurück.
+Startseite überspringen: **Einstellungen → Oberfläche und Gesten → Start und Layout → Beim Start Editor öffnen**. Mit **Menü → Startseite** kommst du aus dem Editor zurück.
 
 > In dieser Doku ist „Menü“ das Hauptmenü oben rechts im Editor und „Einstellungen“ steht für **Menü → Mehr → Einstellungen**. Das Suchfeld auf der ersten Seite der Einstellungen springt direkt zu jeder Option.
 
