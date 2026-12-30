@@ -1,6 +1,6 @@
 # Plugin development and repository
 
-AIDE+ can import third-party plugins (`.aplug` packages). They can add file and editor previews, Markdown syntax and styles, decompiler engines, language servers, project templates, build steps, editor actions and AI/MCP tools. The current host API is **33**. Set `minHostApi` to the API level needed by the features you use; it must not exceed the host API. There are three kinds:
+AIDE+ can import third-party plugins (`.aplug` packages). They can add file and editor previews, Markdown syntax and styles, decompiler engines, language servers, project templates, build steps, editor actions and AI/MCP tools. The current host API is **35**. Set `minHostApi` to the API level needed by the features you use; it must not exceed the host API. There are three kinds:
 
 | Kind | Good for | Needs compiling | Host API |
 |---|---|---|---|
@@ -63,7 +63,7 @@ An `.aplug` file is a zip with these files at its root:
 | `descriptions` | Optional descriptions by language tag, such as `zh-CN`, `de`, `pt`. When the UI language is missing, the plugin page offers to translate |
 | `entry` | Java entry class. It implements `io.github.greglee.aide.plugin.AidePlugin` and has a no-argument constructor |
 | `lua` | Lua entry script. With it, `entry` and `classes.dex` are not needed |
-| `minHostApi` | Required host API version. AIDE+ currently provides 33. Set the level required by your features: 2 is enough for a simple Lua preview plugin, Java plugins with `entry` need at least 16, and packages with only `classes.jar` need at least 30 |
+| `minHostApi` | Required host API version. AIDE+ currently provides 35. Set the level required by your features: 2 is enough for a simple Lua preview plugin, Java plugins with `entry` need at least 16, and packages with only `classes.jar` need at least 30 |
 
 ## Lua plugins
 
@@ -195,6 +195,14 @@ public final class HelloPlugin implements AidePlugin {
 
 Call `context.registerMcpTool(tool)` in `onLoad`; the built-in AI assistant and local MCP server share the tool. The interface is `io.github.greglee.aide.plugin.McpTool`, with `id()`, `description()`, `kind()` and `call(argumentsJson, projectRoot)`. `kind()` returns `READ_ONLY`, `WRITE` or `EXECUTION`, which determines the file or execution permission required. The registration entry is available since API 25 and `kind` since API 27. Lua plugins can use `aide.mcpTool{ id, kind, description, inputSchema, call }` after checking `aide.hasFeature("mcpTool")`.
 
+### Calling AI and changing project files
+
+Since host API 34, Java plugins can use `context.ai()` to query the model the user configured in AIDE+, and `context.reviewChanges(projectRoot, changes)` to propose new, renamed or deleted files. Nothing is written until the user has reviewed and confirmed. Both wait for the user, so call them on a background thread only.
+
+- The first call asks the user per plugin and service domain: deny, allow once or always allow. Calls use the user's quota. Plugins never see the address or key.
+- Check `ai.configured()` first and call `ai.openSettings()` if no model is set up. The desktop version has no AI connection yet and reports it as not configured.
+- Lua plugins use `aide.ai.ask{ … }` and `aide.reviewChanges(root, { … })` after checking `aide.hasFeature("ai")` and `aide.hasFeature("reviewChanges")`.
+
 ### Extension points
 
 | Method | Interface | Purpose |
@@ -203,6 +211,7 @@ Call `context.registerMcpTool(tool)` in `onLoad`; the built-in AI assistant and 
 | `registerEditorPreview` | `io.github.greglee.aide.editorpreview.EditorPreviewProvider` | The preview at the top right of the editor, read-only or writing edits back |
 | `registerFilePreview` | `io.github.greglee.aide.viewer.PreviewProvider` | Inline previews for non-code files and archive entries |
 | `registerDecompiler` | `io.github.greglee.aide.decompiler.Decompiler` | Decompiles .class files; listed under **Settings → Decompiler** |
+| `registerBuildConfigPage` | `io.github.greglee.aide.build.plugin.BuildConfigPage` | Adds a quick settings page at the bottom of module properties, shown only for matching module types (API 35) |
 
 If you only need HTML output, Java plugins can use the same HTML previews as Lua: `viewer.HtmlPreviewContent` and `editorpreview.HtmlEditorPreview`.
 

@@ -1,6 +1,6 @@
 # 插件开发与仓库
 
-AIDE+ 支持导入第三方插件（`.aplug` 插件包），可以添加文件与编辑器预览、Markdown 语法与样式、反编译引擎、语言服务、项目模板、构建步骤、编辑器动作和 AI/MCP 工具。当前宿主 API 为 **33**；插件按需要的功能填写 `minHostApi`，不要高于当前宿主。插件有三种写法：
+AIDE+ 支持导入第三方插件（`.aplug` 插件包），可以添加文件与编辑器预览、Markdown 语法与样式、反编译引擎、语言服务、项目模板、构建步骤、编辑器动作和 AI/MCP 工具。当前宿主 API 为 **35**；插件按需要的功能填写 `minHostApi`，不要高于当前宿主。插件有三种写法：
 
 | 类型 | 适合 | 需要编译 | 宿主 API |
 |---|---|---|---|
@@ -63,7 +63,7 @@ AIDE+ 支持导入第三方插件（`.aplug` 插件包），可以添加文件�
 | `descriptions` | 可选，按语言标签给出说明，例如 `zh-CN`、`de`、`pt`。缺少当前界面语言时，插件页会提供“翻译成界面语言” |
 | `entry` | Java 插件的入口类，实现 `io.github.greglee.aide.plugin.AidePlugin`，需要无参构造 |
 | `lua` | Lua 插件的入口脚本。有它时不需要 `entry` 和 `classes.dex` |
-| `minHostApi` | 需要的宿主 API 版本。当前 AIDE+ 提供 33；按实际使用的功能填写：Lua 预览插件可写 2，带 `entry` 的 Java 插件至少写 16，只带 `classes.jar` 的至少写 30 |
+| `minHostApi` | 需要的宿主 API 版本。当前 AIDE+ 提供 35；按实际使用的功能填写：Lua 预览插件可写 2，带 `entry` 的 Java 插件至少写 16，只带 `classes.jar` 的至少写 30 |
 
 ## Lua 插件
 
@@ -196,6 +196,14 @@ public final class HelloPlugin implements AidePlugin {
 
 在 `onLoad` 中调用 `context.registerMcpTool(tool)`，内置 AI 助手和本机 MCP 服务会共用这项工具。工具接口为 `io.github.greglee.aide.plugin.McpTool`：实现 `id()`、`description()`、`kind()` 与 `call(argumentsJson, projectRoot)`。`kind()` 返回 `READ_ONLY`、`WRITE` 或 `EXECUTION`，决定是否需要文件修改或执行授权。登记入口自 API 25 起可用，`kind` 自 API 27 起可用。Lua 插件可用 `aide.mcpTool{ id, kind, description, inputSchema, call }`，调用前先用 `aide.hasFeature("mcpTool")` 判断。
 
+### 调用 AI 与修改项目文件
+
+宿主 API 34 起，Java 插件可以用 `context.ai()` 请求用户在 AIDE+ 里配置好的模型，用 `context.reviewChanges(projectRoot, changes)` 把新建、改名、删除等改动交给用户预览，确认后才写入。两者都会等用户操作，只能在后台线程调用。
+
+- 第一次调用会按插件和服务域名询问用户，可以拒绝、只允许这一次或一直允许；会消耗用户的额度。插件拿不到地址和密钥。
+- 先用 `ai.configured()` 判断是否配置了模型，没有时用 `ai.openSettings()` 打开设置。电脑版目前没有接上 AI，会返回未配置。
+- Lua 插件用 `aide.ai.ask{ … }` 与 `aide.reviewChanges(root, { … })`，先用 `aide.hasFeature("ai")`、`aide.hasFeature("reviewChanges")` 判断。
+
 ### 可注册的扩展
 
 | 方法 | 接口 | 用途 |
@@ -204,6 +212,7 @@ public final class HelloPlugin implements AidePlugin {
 | `registerEditorPreview` | `io.github.greglee.aide.editorpreview.EditorPreviewProvider` | 编辑区右上角的预览，可只读，也可编辑后写回编辑器 |
 | `registerFilePreview` | `io.github.greglee.aide.viewer.PreviewProvider` | 非代码文件与压缩包条目的内嵌预览 |
 | `registerDecompiler` | `io.github.greglee.aide.decompiler.Decompiler` | 反编译 .class，出现在 **设置 → 反编译** 的反编译引擎列表中 |
+| `registerBuildConfigPage` | `io.github.greglee.aide.build.plugin.BuildConfigPage` | 在模块属性底部加一页快速配置，只在模块类型匹配时显示（API 35） |
 
 只想输出 HTML 时，Java 插件也可以直接使用与 Lua 插件相同的 HTML 预览：`viewer.HtmlPreviewContent`、`editorpreview.HtmlEditorPreview`。
 

@@ -1,6 +1,6 @@
 # Plugin-Entwicklung und Repository
 
-AIDE+ kann Plugins von Drittanbietern importieren (`.aplug`-Pakete). Sie ergänzen Datei- und Editor-Vorschauen, Markdown-Syntax und -Stile, Decompiler, Sprachserver, Projektvorlagen, Build-Schritte, Editoraktionen und Werkzeuge für KI und MCP. Die aktuelle Host-API ist **33**. Setze `minHostApi` auf die Stufe, die deine Funktionen benötigen; sie darf nicht über der Host-API liegen. Es gibt drei Arten:
+AIDE+ kann Plugins von Drittanbietern importieren (`.aplug`-Pakete). Sie ergänzen Datei- und Editor-Vorschauen, Markdown-Syntax und -Stile, Decompiler, Sprachserver, Projektvorlagen, Build-Schritte, Editoraktionen und Werkzeuge für KI und MCP. Die aktuelle Host-API ist **35**. Setze `minHostApi` auf die Stufe, die deine Funktionen benötigen; sie darf nicht über der Host-API liegen. Es gibt drei Arten:
 
 | Art | Geeignet für | Kompilieren nötig | Host-API |
 |---|---|---|---|
@@ -61,7 +61,7 @@ Eine `.aplug`-Datei ist ein ZIP mit diesen Dateien im Wurzelverzeichnis:
 | `descriptions` | Optionale Beschreibungen nach Sprachkürzel, etwa `zh-CN`, `de`, `pt`. Fehlt die Sprache der Oberfläche, bietet die Plugin-Seite eine Übersetzung an |
 | `entry` | Einstiegsklasse in Java. Sie implementiert `io.github.greglee.aide.plugin.AidePlugin` und hat einen Konstruktor ohne Argumente |
 | `lua` | Einstiegsskript in Lua. Damit sind `entry` und `classes.dex` nicht nötig |
-| `minHostApi` | Benötigte Version der Host-API. AIDE+ bietet derzeit 33. Richte dich nach den genutzten Funktionen: Für ein einfaches Lua-Vorschau-Plugin genügt 2, Java-Plugins mit `entry` brauchen mindestens 16, Pakete mit nur `classes.jar` mindestens 30 |
+| `minHostApi` | Benötigte Version der Host-API. AIDE+ bietet derzeit 35. Richte dich nach den genutzten Funktionen: Für ein einfaches Lua-Vorschau-Plugin genügt 2, Java-Plugins mit `entry` brauchen mindestens 16, Pakete mit nur `classes.jar` mindestens 30 |
 
 ## Lua-Plugins
 
@@ -193,6 +193,14 @@ public final class HelloPlugin implements AidePlugin {
 
 Rufe in `onLoad` `context.registerMcpTool(tool)` auf; der eingebaute KI-Assistent und der lokale MCP-Server nutzen dasselbe Werkzeug. Die Schnittstelle ist `io.github.greglee.aide.plugin.McpTool` mit `id()`, `description()`, `kind()` und `call(argumentsJson, projectRoot)`. `kind()` gibt `READ_ONLY`, `WRITE` oder `EXECUTION` zurück und bestimmt, welche Datei- oder Ausführungsberechtigung nötig ist. Die Registrierung gibt es seit API 25, `kind` seit API 27. Lua-Plugins können nach der Prüfung von `aide.hasFeature("mcpTool")` `aide.mcpTool{ id, kind, description, inputSchema, call }` verwenden.
 
+### KI aufrufen und Projektdateien ändern
+
+Ab Host-API 34 fragen Java-Plugins mit `context.ai()` das Modell ab, das in AIDE+ eingerichtet ist. Mit `context.reviewChanges(projectRoot, changes)` schlagen sie neue, umbenannte oder gelöschte Dateien vor; geschrieben wird erst nach Vorschau und Bestätigung. Beide Aufrufe warten auf den Nutzer und gehören deshalb in einen Hintergrund-Thread.
+
+- Beim ersten Aufruf wird je Plugin und Dienst-Domain gefragt: ablehnen, einmal erlauben oder immer erlauben. Aufrufe verbrauchen das Kontingent des Nutzers. Adresse und Schlüssel sieht das Plugin nicht.
+- Prüfe zuerst `ai.configured()`; ohne Modell öffnet `ai.openSettings()` die Einstellungen. Die Desktop-Version ist noch nicht an eine KI angebunden und meldet „nicht eingerichtet“.
+- Lua-Plugins nutzen `aide.ai.ask{ … }` und `aide.reviewChanges(root, { … })` nach der Prüfung von `aide.hasFeature("ai")` und `aide.hasFeature("reviewChanges")`.
+
 ### Erweiterungspunkte
 
 | Methode | Schnittstelle | Zweck |
@@ -201,6 +209,7 @@ Rufe in `onLoad` `context.registerMcpTool(tool)` auf; der eingebaute KI-Assisten
 | `registerEditorPreview` | `io.github.greglee.aide.editorpreview.EditorPreviewProvider` | Vorschau oben rechts im Editor, nur lesend oder mit Rückschreiben |
 | `registerFilePreview` | `io.github.greglee.aide.viewer.PreviewProvider` | Vorschau für Dateien ohne Code und Einträge in Archiven |
 | `registerDecompiler` | `io.github.greglee.aide.decompiler.Decompiler` | Dekompiliert .class-Dateien; wählbar unter **Einstellungen → Dekompilieren** |
+| `registerBuildConfigPage` | `io.github.greglee.aide.build.plugin.BuildConfigPage` | Zusätzliche Seite mit Schnelleinstellungen unten in den Moduleigenschaften, nur bei passendem Modultyp (API 35) |
 
 Genügt dir HTML als Ausgabe, können Java-Plugins dieselben HTML-Vorschauen wie Lua nutzen: `viewer.HtmlPreviewContent` und `editorpreview.HtmlEditorPreview`.
 
