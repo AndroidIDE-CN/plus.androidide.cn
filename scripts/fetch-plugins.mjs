@@ -25,6 +25,21 @@ function pick(text) {
 }
 
 /**
+ * 插件支持的语言：语言服务器、清单声明的高亮，以及目录里注明的由代码注册的语言；名称相同的合并。
+ * @param m 清单
+ * @param registered 目录项的 languages，files 是 *.aidl 这样的文件名
+ */
+function languages(m, registered) {
+    const found = new Map()
+    const add = (name, files) => found.set(name, [...new Set([...(found.get(name) || []), ...files])])
+    for (const l of [...(m.languageServers || []), ...(m.languages || [])]) {
+        if (l.name) add(l.name, [...(l.extensions || []).map(e => '.' + e.replace(/^\./, '')), ...(l.fileNames || [])])
+    }
+    for (const l of registered || []) add(l.name, (l.files || []).map(f => f.replace(/^\*\./, '.')))
+    return [...found].map(([name, files]) => ({name, files}))
+}
+
+/**
  * 读取插件仓库的全部发布，按插件 id 汇总下载次数与历史版本。标签形如 <id>-<versionCode>。
  * 失败时（例如匿名请求被限流）沿用上次快照里的数据，没有则返回 null，页面不显示这两项。
  */
@@ -90,7 +105,9 @@ async function load(file, official) {
             homepage: String(m.homepage || '').startsWith('https://') ? m.homepage : '',
             sha256: p.sha256 || '',
             notes: p.notes || '',
-            languages: (m.languageServers || []).map(s => ({name: s.name, extensions: s.extensions || []})),
+            languages: languages(m, p.languages),
+            access: Array.isArray(p.access) ? p.access : null,
+            advisory: p.advisory?.below > 0 && p.advisory.text ? {below: p.advisory.below, text: {...pick(p.advisory.texts), en: p.advisory.text}} : null,
             templates: (m.templates || []).map(t => ({
                 name: {...pick(t.names), en: t.name},
                 description: {...pick(t.descriptions), en: t.description || ''}

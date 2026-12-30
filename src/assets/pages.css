@@ -1146,6 +1146,33 @@ input:focus-visible,
   margin-top: 12px;
 }
 
+.pd-advisory {
+  margin-bottom: 12px;
+}
+
+.pd-advisory .v-alert-title {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.pd-access {
+  margin: 0 0 6px;
+  padding-inline-start: 20px;
+}
+
+.pd-body .pd-note {
+  margin-top: 6px;
+  font-size: .8125rem;
+  color: var(--text-medium);
+}
+
+.plugin-unsafe {
+  margin: 0;
+  font-size: .8125rem;
+  font-weight: 500;
+  color: rgb(var(--v-theme-error));
+}
+
 .pd-language {
   display: flex;
   flex-wrap: wrap;

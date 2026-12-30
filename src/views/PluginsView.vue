@@ -2,7 +2,7 @@
 import {computed, onMounted, ref} from "vue"
 import {useRoute, useRouter} from "vue-router"
 import {useI18n} from "vue-i18n"
-import {fetchPlugins, PLUGIN_CATEGORIES, pluginCategory, pluginName} from "@/api/plugins"
+import {fetchPlugins, isUnsafe, PLUGIN_CATEGORIES, pluginCategory, pluginName} from "@/api/plugins"
 import type {Plugin} from "@/api/plugins"
 import {PLUGINS_REPO_URL} from "@/config"
 import MirrorSelect from "@/components/MirrorSelect.vue"
@@ -108,6 +108,7 @@ onMounted(load)
           <v-btn class="plugin-download" icon="file_download" variant="text" size="small" :href="downloadUrl(p.url)" rel="noopener"
                  :aria-label="$t('plugins.download', {name: pluginName(p, locale)})" :title="$t('plugins.download', {name: pluginName(p, locale)})"></v-btn>
         </div>
+        <p v-if="isUnsafe(p)" class="plugin-unsafe">{{ $t('plugins.detail.advisory') }}</p>
         <p class="plugin-desc">{{ description(p) }}</p>
         <p class="plugin-meta">
           <span>{{ p.version }}</span>

@@ -26,7 +26,12 @@ export interface Plugin {
     sha256: string
     /** 本版更新说明，一般是英文 */
     notes: string
-    languages: { name: string, extensions: string[] }[]
+    /** files 是 .aidl 这样的扩展名或完整的文件名 */
+    languages: { name: string, files: string[] }[]
+    /** 代码里用到的接口，目录没有登记时为 null */
+    access: string[] | null
+    /** 安全公告：versionCode 小于 below 的版本有严重问题 */
+    advisory: { below: number, text: Texts } | null
     templates: { name: Texts, description: Texts }[]
     settings: { title: Texts, summary: Texts }[]
     /** 全部版本的下载次数，构建时取不到则为 null */
@@ -38,6 +43,18 @@ export interface Plugin {
     published: string
     url: string
     icon: string
+}
+
+/** 会联网、运行程序、改文件等要留意的接口，与应用的 PluginAccess 一致；其余是 AIDE+ 自己的功能 */
+export const SENSITIVE_ACCESS = ['ai', 'network', 'process', 'server', 'terminal', 'files', 'code', 'reflection', 'clipboard', 'apps']
+export const FEATURE_ACCESS = ['edit', 'project', 'build', 'editor', 'preview', 'actions', 'mcp', 'language', 'content']
+
+/**
+ * 目录里的最新版本自己有没有安全问题（还没有修好的版本）。
+ * @param plugin 插件
+ */
+export function isUnsafe(plugin: Plugin): boolean {
+    return !!plugin.advisory && plugin.versionCode < plugin.advisory.below
 }
 
 export type PluginCategory = 'language' | 'preview' | 'build' | 'tools'

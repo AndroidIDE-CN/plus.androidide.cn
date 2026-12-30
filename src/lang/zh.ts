@@ -137,7 +137,36 @@ export default {
       times: '{n} 次下载',
       sort: '排序',
       sorts: {name: '名称', date: '最近更新', downloads: '下载最多'},
-      downloadFile: '下载 .aplug'
+      downloadFile: '下载 .aplug',
+      advisory: '安全公告',
+      fixed: '{version} 已经修复，装了旧版的请尽快更新。',
+      noFix: '还没有修好的版本，建议先不要安装。',
+      comma: '、',
+      access: '代码里用到的接口',
+      accessNote: '由扫描插件包得出，包括它带的库；运行时才拼出的调用可能看不到。插件始终拥有 AIDE+ 的全部权限。',
+      accessNone: '没有发现要说明的接口',
+      accessFeatures: 'AIDE+ 功能：{list}'
+    },
+    access: {
+      ai: '调用你配置的 AI 模型',
+      network: '联网',
+      process: '在设备上运行程序',
+      server: '启动语言服务器程序',
+      terminal: '使用终端或控制台',
+      files: '写入或删除文件（可能只是它自己的数据）',
+      code: '加载其他代码或原生库',
+      reflection: '用反射访问内部接口',
+      clipboard: '使用剪贴板',
+      apps: '查看或安装应用',
+      edit: '提出对项目文件的修改',
+      project: '读取项目结构',
+      build: '参与构建',
+      editor: '编辑器操作、补全与高亮',
+      preview: '文件预览',
+      actions: '菜单操作与跳转',
+      mcp: '给 AI 助手与 MCP 用的工具',
+      language: '语言支持与反编译',
+      content: '项目模板与课程'
     }
   },
   shots: {

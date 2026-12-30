@@ -2,7 +2,7 @@
 import {computed, ref, watch} from "vue"
 import {useI18n} from "vue-i18n"
 import {useDisplay} from "vuetify"
-import {pluginCategory, pluginName} from "@/api/plugins"
+import {FEATURE_ACCESS, isUnsafe, pluginCategory, pluginName, SENSITIVE_ACCESS} from "@/api/plugins"
 import type {Plugin, Texts} from "@/api/plugins"
 import {translateAll} from "@/api/translate"
 import type {Translation} from "@/api/translate"
@@ -36,12 +36,15 @@ const uiTag = computed(() => locale.value === 'zh' ? 'zh-CN' : locale.value)
 const tag = computed(() => target.value ?? uiTag.value)
 const service = computed(() => translations.value.values().next().value?.service)
 
+const sensitive = computed(() => SENSITIVE_ACCESS.filter(a => shown.value?.access?.includes(a)))
+const features = computed(() => FEATURE_ACCESS.filter(a => shown.value?.access?.includes(a)))
+
 /** 弹窗里能翻译的全部文字 */
 const texts = computed<Texts[]>(() => {
   const p = shown.value
   if (!p) return []
   return [
-    {...p.descriptions, en: p.description}, {en: p.notes},
+    {...p.descriptions, en: p.description}, {en: p.notes}, p.advisory?.text ?? {},
     ...p.templates.flatMap(t => [t.name, t.description]),
     ...p.settings.flatMap(s => [s.title, s.summary])
   ].filter(t => t.en)
@@ -137,6 +140,10 @@ watch(locale, showOriginal)
             <span v-else-if="service">{{ $t('plugins.detail.translated', {service}) }}</span>
             <v-btn variant="text" size="small" color="primary" @click="showOriginal">{{ $t('plugins.detail.original') }}</v-btn>
           </p>
+          <v-alert v-if="shown.advisory" type="error" variant="tonal" density="compact" class="pd-advisory" :title="$t('plugins.detail.advisory')">
+            {{ text(shown.advisory.text) }}
+            {{ isUnsafe(shown) ? $t('plugins.detail.noFix') : $t('plugins.detail.fixed', {version: shown.version}) }}
+          </v-alert>
           <p class="pd-desc">{{ text({...shown.descriptions, en: shown.description}) }}</p>
 
           <template v-if="shown.notes">
@@ -146,11 +153,21 @@ watch(locale, showOriginal)
           <v-btn v-if="!target && missing.length" class="pd-quick" variant="outlined" size="small" color="primary" prepend-icon="translate"
                  @click="translate(uiTag)">{{ $t('plugins.detail.translateTo', {lang: LANGUAGES.find(l => l.tag === uiTag)?.name}) }}</v-btn>
 
+          <template v-if="shown.access">
+            <h3>{{ $t('plugins.detail.access') }}</h3>
+            <ul v-if="sensitive.length" class="pd-access">
+              <li v-for="a in sensitive" :key="a">{{ $t(`plugins.access.${a}`) }}</li>
+            </ul>
+            <p v-if="features.length">{{ $t('plugins.detail.accessFeatures', {list: features.map(a => $t(`plugins.access.${a}`)).join($t('plugins.detail.comma'))}) }}</p>
+            <p v-if="!sensitive.length && !features.length">{{ $t('plugins.detail.accessNone') }}</p>
+            <p class="pd-note">{{ $t('plugins.detail.accessNote') }}</p>
+          </template>
+
           <template v-if="shown.languages.length">
             <h3>{{ $t('plugins.detail.languages') }}</h3>
             <div v-for="l in shown.languages" :key="l.name" class="pd-language">
               <strong>{{ l.name }}</strong>
-              <code v-for="e in l.extensions" :key="e">.{{ e }}</code>
+              <code v-for="f in l.files" :key="f">{{ f }}</code>
             </div>
           </template>
 

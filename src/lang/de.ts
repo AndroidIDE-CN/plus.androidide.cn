@@ -137,7 +137,36 @@ export default {
       times: '{n} Downloads',
       sort: 'Sortieren',
       sorts: {name: 'Name', date: 'Zuletzt aktualisiert', downloads: 'Meiste Downloads'},
-      downloadFile: '.aplug herunterladen'
+      downloadFile: '.aplug herunterladen',
+      advisory: 'Sicherheitshinweis',
+      fixed: 'Version {version} behebt das. Bitte ältere Versionen aktualisieren.',
+      noFix: 'Es gibt noch keine korrigierte Version. Bitte vorerst nicht installieren.',
+      comma: ', ',
+      access: 'Vom Code genutzte Schnittstellen',
+      accessNote: 'Durch Prüfen des Pakets samt seiner Bibliotheken ermittelt. Erst zur Laufzeit gebildete Aufrufe können fehlen. Ein Plugin hat immer alle Rechte von AIDE+.',
+      accessNone: 'Keine nennenswerten Schnittstellen gefunden',
+      accessFeatures: 'AIDE+-Funktionen: {list}'
+    },
+    access: {
+      ai: 'Dein eingerichtetes KI-Modell nutzen',
+      network: 'Auf das Netzwerk zugreifen',
+      process: 'Programme auf dem Gerät ausführen',
+      server: 'Einen Sprachserver starten',
+      terminal: 'Terminal oder Konsole nutzen',
+      files: 'Dateien schreiben oder löschen (evtl. nur eigene Daten)',
+      code: 'Weiteren Code oder native Bibliotheken laden',
+      reflection: 'Interne Schnittstellen per Reflection nutzen',
+      clipboard: 'Zwischenablage nutzen',
+      apps: 'Apps anzeigen oder installieren',
+      edit: 'Änderungen an Projektdateien vorschlagen',
+      project: 'Projektstruktur lesen',
+      build: 'am Build mitwirken',
+      editor: 'Editoraktionen, Vervollständigung und Hervorhebung',
+      preview: 'Dateivorschau',
+      actions: 'Menüaktionen und Navigation',
+      mcp: 'Werkzeuge für KI-Assistent und MCP',
+      language: 'Sprachunterstützung und Decompiler',
+      content: 'Projektvorlagen und Kurse'
     }
   },
   shots: {

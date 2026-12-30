@@ -137,7 +137,36 @@ export default {
       times: '{n} downloads',
       sort: 'Sort by',
       sorts: {name: 'Name', date: 'Recently updated', downloads: 'Most downloaded'},
-      downloadFile: 'Download .aplug'
+      downloadFile: 'Download .aplug',
+      advisory: 'Security notice',
+      fixed: 'Version {version} fixes this. Update if you have an older one.',
+      noFix: 'There is no fixed version yet. Avoid installing it for now.',
+      comma: ', ',
+      access: 'Interfaces its code uses',
+      accessNote: 'Found by scanning the package, including libraries in it. Calls built at run time may be missed. A plugin always has every permission AIDE+ has.',
+      accessNone: 'No notable interfaces found',
+      accessFeatures: 'AIDE+ features: {list}'
+    },
+    access: {
+      ai: 'Use the AI model you set up',
+      network: 'Access the network',
+      process: 'Run programs on the device',
+      server: 'Start a language server',
+      terminal: 'Use the terminal or console',
+      files: 'Write or delete files (possibly only its own data)',
+      code: 'Load more code or native libraries',
+      reflection: 'Reach internal interfaces by reflection',
+      clipboard: 'Use the clipboard',
+      apps: 'View or install apps',
+      edit: 'propose changes to project files',
+      project: 'read the project structure',
+      build: 'take part in builds',
+      editor: 'editor actions, completion and highlighting',
+      preview: 'file previews',
+      actions: 'menu actions and navigation',
+      mcp: 'tools for the AI assistant and MCP',
+      language: 'language support and decompilers',
+      content: 'project templates and courses'
     }
   },
   shots: {
